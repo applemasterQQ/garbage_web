@@ -1,6 +1,6 @@
 # 兩個日期相差幾天？含首尾又差在哪裡？
 
-[試算工具](https://daily-tools-tw.pages.dev/age)
+[試算工具](https://garbagetools.com/age)
 
 ## 準備資料
 

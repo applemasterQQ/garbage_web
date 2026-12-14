@@ -1,6 +1,6 @@
 # 民國年份怎麼換？春節前的生肖又怎麼看？
 
-[試算工具](https://daily-tools-tw.pages.dev/roc)
+[試算工具](https://garbagetools.com/roc)
 
 ## 準備資料
 

@@ -1,6 +1,6 @@
 # 預產期和孕週從哪一天開始算？
 
-[試算工具](https://daily-tools-tw.pages.dev/due)
+[試算工具](https://garbagetools.com/due)
 
 ## 準備資料
 

@@ -1,6 +1,6 @@
 # 房貸寬限期結束後，每月要多繳多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/mortgage)
+[試算工具](https://garbagetools.com/mortgage)
 
 ## 準備資料
 

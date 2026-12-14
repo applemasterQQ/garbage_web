@@ -1,6 +1,6 @@
 # 自駕來回，油錢和停車費怎麼平分？
 
-[試算工具](https://daily-tools-tw.pages.dev/fuel)
+[試算工具](https://garbagetools.com/fuel)
 
 ## 準備資料
 

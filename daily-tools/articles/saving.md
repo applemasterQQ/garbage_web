@@ -1,6 +1,6 @@
 # 一年存到旅行基金，每月要留多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/saving)
+[試算工具](https://garbagetools.com/saving)
 
 ## 準備資料
 

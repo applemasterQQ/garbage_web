@@ -1,6 +1,6 @@
 # 月薪和時薪如何放在相同基準比較？
 
-[試算工具](https://daily-tools-tw.pages.dev/salary)
+[試算工具](https://garbagetools.com/salary)
 
 ## 準備資料
 

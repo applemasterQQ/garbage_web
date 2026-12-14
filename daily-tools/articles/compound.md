@@ -1,6 +1,6 @@
 # 每月定投，怎麼區分本金與複利？
 
-[試算工具](https://daily-tools-tw.pages.dev/compound)
+[試算工具](https://garbagetools.com/compound)
 
 ## 準備資料
 

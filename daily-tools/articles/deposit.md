@@ -1,6 +1,6 @@
 # 半年定存怎麼把年利率換成實領前的利息？
 
-[試算工具](https://daily-tools-tw.pages.dev/deposit)
+[試算工具](https://garbagetools.com/deposit)
 
 ## 準備資料
 

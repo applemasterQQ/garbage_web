@@ -1,6 +1,6 @@
 # 寶寶月底出生，怎麼查滿月與疫苗提醒？
 
-[試算工具](https://daily-tools-tw.pages.dev/vaccine)
+[試算工具](https://garbagetools.com/vaccine)
 
 ## 準備資料
 

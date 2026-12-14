@@ -1,6 +1,6 @@
 # BMI、基礎代謝與每日消耗怎麼讀？
 
-[試算工具](https://daily-tools-tw.pages.dev/health)
+[試算工具](https://garbagetools.com/health)
 
 ## 準備資料
 

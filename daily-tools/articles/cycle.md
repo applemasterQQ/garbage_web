@@ -1,6 +1,6 @@
 # 如何從月經紀錄估算下一個週期？
 
-[試算工具](https://daily-tools-tw.pages.dev/cycle)
+[試算工具](https://garbagetools.com/cycle)
 
 ## 準備資料
 

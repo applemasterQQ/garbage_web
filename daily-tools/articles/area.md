@@ -1,6 +1,6 @@
 # 不規則房間怎麼從長寬估坪數？
 
-[試算工具](https://daily-tools-tw.pages.dev/area)
+[試算工具](https://garbagetools.com/area)
 
 ## 準備資料
 

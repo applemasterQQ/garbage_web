@@ -1,6 +1,6 @@
 # 交件前還有幾個工作天？
 
-[試算工具](https://daily-tools-tw.pages.dev/workdays)
+[試算工具](https://garbagetools.com/workdays)
 
 ## 準備資料
 

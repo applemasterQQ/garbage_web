@@ -1,6 +1,6 @@
 # 金額中的零、角、分，怎麼寫成國字？
 
-[試算工具](https://daily-tools-tw.pages.dev/amount)
+[試算工具](https://garbagetools.com/amount)
 
 ## 準備資料
 

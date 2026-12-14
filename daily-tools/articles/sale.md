@@ -1,6 +1,6 @@
 # 第二件半價和全單八折，買三件哪個省？
 
-[試算工具](https://daily-tools-tw.pages.dev/sale)
+[試算工具](https://garbagetools.com/sale)
 
 ## 準備資料
 

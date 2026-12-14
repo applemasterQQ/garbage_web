@@ -1,6 +1,6 @@
 # 房貸寬限期結束後，每月要多繳多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/mortgage)
+[試算工具](https://garbagetools.com/mortgage)
 
 ## 準備資料
 
@@ -28,7 +28,7 @@
 
 # 每月定投，怎麼區分本金與複利？
 
-[試算工具](https://daily-tools-tw.pages.dev/compound)
+[試算工具](https://garbagetools.com/compound)
 
 ## 準備資料
 
@@ -56,7 +56,7 @@
 
 # 股票賣得比買價高，為什麼仍會虧？
 
-[試算工具](https://daily-tools-tw.pages.dev/stock)
+[試算工具](https://garbagetools.com/stock)
 
 ## 準備資料
 
@@ -84,7 +84,7 @@ https://accessibility.twse.com.tw/zh/about/company/guide.html
 
 # 半年定存怎麼把年利率換成實領前的利息？
 
-[試算工具](https://daily-tools-tw.pages.dev/deposit)
+[試算工具](https://garbagetools.com/deposit)
 
 ## 準備資料
 
@@ -112,7 +112,7 @@ https://accessibility.twse.com.tw/zh/about/company/guide.html
 
 # 一年存到旅行基金，每月要留多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/saving)
+[試算工具](https://garbagetools.com/saving)
 
 ## 準備資料
 
@@ -140,7 +140,7 @@ https://accessibility.twse.com.tw/zh/about/company/guide.html
 
 # 月薪和時薪如何放在相同基準比較？
 
-[試算工具](https://daily-tools-tw.pages.dev/salary)
+[試算工具](https://garbagetools.com/salary)
 
 ## 準備資料
 
@@ -168,7 +168,7 @@ https://accessibility.twse.com.tw/zh/about/company/guide.html
 
 # 平日多工作三小時，為何要分兩段算？
 
-[試算工具](https://daily-tools-tw.pages.dev/overtime)
+[試算工具](https://garbagetools.com/overtime)
 
 ## 準備資料
 
@@ -196,7 +196,7 @@ https://www.mol.gov.tw/1607/28162/28166/28180/81521/81529/post
 
 # 冷氣多開一小時，電費會增加多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/power)
+[試算工具](https://garbagetools.com/power)
 
 ## 準備資料
 
@@ -224,7 +224,7 @@ https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%
 
 # 第二件半價和全單八折，買三件哪個省？
 
-[試算工具](https://daily-tools-tw.pages.dev/sale)
+[試算工具](https://garbagetools.com/sale)
 
 ## 準備資料
 
@@ -252,7 +252,7 @@ https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%
 
 # 自駕來回，油錢和停車費怎麼平分？
 
-[試算工具](https://daily-tools-tw.pages.dev/fuel)
+[試算工具](https://garbagetools.com/fuel)
 
 ## 準備資料
 
@@ -280,7 +280,7 @@ https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%
 
 # BMI、基礎代謝與每日消耗怎麼讀？
 
-[試算工具](https://daily-tools-tw.pages.dev/health)
+[試算工具](https://garbagetools.com/health)
 
 ## 準備資料
 
@@ -308,7 +308,7 @@ https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9736
 
 # 預產期和孕週從哪一天開始算？
 
-[試算工具](https://daily-tools-tw.pages.dev/due)
+[試算工具](https://garbagetools.com/due)
 
 ## 準備資料
 
@@ -336,7 +336,7 @@ https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/
 
 # 如何從月經紀錄估算下一個週期？
 
-[試算工具](https://daily-tools-tw.pages.dev/cycle)
+[試算工具](https://garbagetools.com/cycle)
 
 ## 準備資料
 
@@ -364,7 +364,7 @@ https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/
 
 # 寶寶月底出生，怎麼查滿月與疫苗提醒？
 
-[試算工具](https://daily-tools-tw.pages.dev/vaccine)
+[試算工具](https://garbagetools.com/vaccine)
 
 ## 準備資料
 
@@ -392,7 +392,7 @@ https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA
 
 # 公分換英吋，為什麼不能用同一招換溫度？
 
-[試算工具](https://daily-tools-tw.pages.dev/units)
+[試算工具](https://garbagetools.com/units)
 
 ## 準備資料
 
@@ -420,7 +420,7 @@ https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA
 
 # 民國年份怎麼換？春節前的生肖又怎麼看？
 
-[試算工具](https://daily-tools-tw.pages.dev/roc)
+[試算工具](https://garbagetools.com/roc)
 
 ## 準備資料
 
@@ -448,7 +448,7 @@ https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA
 
 # 兩個日期相差幾天？含首尾又差在哪裡？
 
-[試算工具](https://daily-tools-tw.pages.dev/age)
+[試算工具](https://garbagetools.com/age)
 
 ## 準備資料
 
@@ -476,7 +476,7 @@ https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA
 
 # 四歲半的貓和大型犬，換算結果差多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/pet)
+[試算工具](https://garbagetools.com/pet)
 
 ## 準備資料
 
@@ -504,7 +504,7 @@ https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA
 
 # 交件前還有幾個工作天？
 
-[試算工具](https://daily-tools-tw.pages.dev/workdays)
+[試算工具](https://garbagetools.com/workdays)
 
 ## 準備資料
 
@@ -532,7 +532,7 @@ https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA
 
 # 金額中的零、角、分，怎麼寫成國字？
 
-[試算工具](https://daily-tools-tw.pages.dev/amount)
+[試算工具](https://garbagetools.com/amount)
 
 ## 準備資料
 
@@ -560,7 +560,7 @@ https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA
 
 # 不規則房間怎麼從長寬估坪數？
 
-[試算工具](https://daily-tools-tw.pages.dev/area)
+[試算工具](https://garbagetools.com/area)
 
 ## 準備資料
 

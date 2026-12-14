@@ -1,6 +1,6 @@
 # 公分換英吋，為什麼不能用同一招換溫度？
 
-[試算工具](https://daily-tools-tw.pages.dev/units)
+[試算工具](https://garbagetools.com/units)
 
 ## 準備資料
 

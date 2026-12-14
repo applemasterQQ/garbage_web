@@ -1,6 +1,6 @@
 # 股票賣得比買價高，為什麼仍會虧？
 
-[試算工具](https://daily-tools-tw.pages.dev/stock)
+[試算工具](https://garbagetools.com/stock)
 
 ## 準備資料
 

@@ -1,6 +1,6 @@
 # 冷氣多開一小時，電費會增加多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/power)
+[試算工具](https://garbagetools.com/power)
 
 ## 準備資料
 

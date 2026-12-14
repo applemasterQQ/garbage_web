@@ -5,7 +5,7 @@
       "id": "mortgage",
       "name": "房貸攤還",
       "category": "理財投資",
-      "url": "https://daily-tools-tw.pages.dev/mortgage",
+      "url": "https://garbagetools.com/mortgage",
       "description": "寬限期、每月還款與逐期餘額",
       "inputs": [
         {
@@ -57,14 +57,14 @@
       },
       "limits": "寬限期只繳利息，包含在總年期內。按固定利率逐月試算，未計手續費與利率變動。",
       "article": "房貸寬限期結束後，每月要多繳多少？",
-      "html": "https://daily-tools-tw.pages.dev/guide-mortgage",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/mortgage.md"
+      "html": "https://garbagetools.com/guide-mortgage",
+      "markdown": "https://garbagetools.com/articles/mortgage.md"
     },
     {
       "id": "compound",
       "name": "複利與定期投入",
       "category": "理財投資",
-      "url": "https://daily-tools-tw.pages.dev/compound",
+      "url": "https://garbagetools.com/compound",
       "description": "比較投入本金與累積收益",
       "inputs": [
         {
@@ -117,14 +117,14 @@
       },
       "limits": "按名目年率和複利頻率折算等效月率，每月底投入。報酬率為假設值，未扣稅費。",
       "article": "每月定投，怎麼區分本金與複利？",
-      "html": "https://daily-tools-tw.pages.dev/guide-compound",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/compound.md"
+      "html": "https://garbagetools.com/guide-compound",
+      "markdown": "https://garbagetools.com/articles/compound.md"
     },
     {
       "id": "stock",
       "name": "台股交易成本",
       "category": "理財投資",
-      "url": "https://daily-tools-tw.pages.dev/stock",
+      "url": "https://garbagetools.com/stock",
       "description": "手續費、稅金與損益兩平價",
       "inputs": [
         {
@@ -196,15 +196,15 @@
       },
       "limits": "手續費按買賣兩邊分計。賣出稅率依選項為 0.3%、0.15%、0.1%。損平價未套用跳動單位及取整規則，以券商成交單為準。",
       "article": "股票賣得比買價高，為什麼仍會虧？",
-      "html": "https://daily-tools-tw.pages.dev/guide-stock",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/stock.md",
+      "html": "https://garbagetools.com/guide-stock",
+      "markdown": "https://garbagetools.com/articles/stock.md",
       "reference": "https://accessibility.twse.com.tw/zh/about/company/guide.html"
     },
     {
       "id": "deposit",
       "name": "定存利息",
       "category": "理財投資",
-      "url": "https://daily-tools-tw.pages.dev/deposit",
+      "url": "https://garbagetools.com/deposit",
       "description": "估算每月利息及到期金額",
       "inputs": [
         {
@@ -239,14 +239,14 @@
       },
       "limits": "每月利息以本金乘年率再除以 12。採單利、稅前估算，實際日數與解約條件依銀行契約。",
       "article": "半年定存怎麼把年利率換成實領前的利息？",
-      "html": "https://daily-tools-tw.pages.dev/guide-deposit",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/deposit.md"
+      "html": "https://garbagetools.com/guide-deposit",
+      "markdown": "https://garbagetools.com/articles/deposit.md"
     },
     {
       "id": "saving",
       "name": "存錢目標",
       "category": "理財投資",
-      "url": "https://daily-tools-tw.pages.dev/saving",
+      "url": "https://garbagetools.com/saving",
       "description": "倒推每月應存多少錢",
       "inputs": [
         {
@@ -290,14 +290,14 @@
       },
       "limits": "以不計利息的方式估算。每月建議金額向上取整，避免最後一個月存不夠。",
       "article": "一年存到旅行基金，每月要留多少？",
-      "html": "https://daily-tools-tw.pages.dev/guide-saving",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/saving.md"
+      "html": "https://garbagetools.com/guide-saving",
+      "markdown": "https://garbagetools.com/articles/saving.md"
     },
     {
       "id": "salary",
       "name": "薪資換算",
       "category": "工作薪資",
-      "url": "https://daily-tools-tw.pages.dev/salary",
+      "url": "https://garbagetools.com/salary",
       "description": "時薪、日薪、月薪與年薪",
       "inputs": [
         {
@@ -343,14 +343,14 @@
       },
       "limits": "採一年 52 週、12 個月平均分配，不含獎金、扣款及休假差異。此處的平均時薪不適用法定加班費。",
       "article": "月薪和時薪如何放在相同基準比較？",
-      "html": "https://daily-tools-tw.pages.dev/guide-salary",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/salary.md"
+      "html": "https://garbagetools.com/guide-salary",
+      "markdown": "https://garbagetools.com/articles/salary.md"
     },
     {
       "id": "overtime",
       "name": "加班費",
       "category": "工作薪資",
-      "url": "https://daily-tools-tw.pages.dev/overtime",
+      "url": "https://garbagetools.com/overtime",
       "description": "平日、休息日與國定假日",
       "inputs": [
         {
@@ -385,15 +385,15 @@
       },
       "limits": "一般月薪制、每日正常工時 8 小時，以月薪除 240。平日前兩小時按 4/3、後兩小時按 5/3。休息日第 3 至 8 小時按 5/3，其後按 8/3。國定假日出勤 8 小時內加發一日，超出部分按平日延時。僅估額外工資。",
       "article": "平日多工作三小時，為何要分兩段算？",
-      "html": "https://daily-tools-tw.pages.dev/guide-overtime",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/overtime.md",
+      "html": "https://garbagetools.com/guide-overtime",
+      "markdown": "https://garbagetools.com/articles/overtime.md",
       "reference": "https://www.mol.gov.tw/1607/28162/28166/28180/81521/81529/post"
     },
     {
       "id": "power",
       "name": "住宅與冷氣電費",
       "category": "日常開支",
-      "url": "https://daily-tools-tw.pages.dev/power",
+      "url": "https://garbagetools.com/power",
       "description": "分段電價與新增電器成本",
       "inputs": [
         {
@@ -454,15 +454,15 @@
       },
       "limits": "台電 2025/10/1 住宅非時間電價版本。單月分界 120、330、500、700、1000 度，雙月加倍。自動模式依當月判定 6–9 月夏月，跨季請分開估算。電器視為額外負載，未計公設、優惠與其他調整。",
       "article": "冷氣多開一小時，電費會增加多少？",
-      "html": "https://daily-tools-tw.pages.dev/guide-power",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/power.md",
+      "html": "https://garbagetools.com/guide-power",
+      "markdown": "https://garbagetools.com/articles/power.md",
       "reference": "https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%E8%A1%A8.pdf?mediaDL=true#page=3"
     },
     {
       "id": "sale",
       "name": "折扣計算",
       "category": "日常開支",
-      "url": "https://daily-tools-tw.pages.dev/sale",
+      "url": "https://garbagetools.com/sale",
       "description": "第二件優惠、買一送一與滿額折抵",
       "inputs": [
         {
@@ -525,14 +525,14 @@
       },
       "limits": "同價商品每兩件配對，落單一件按原價。買一送一的件數包含贈品。滿額折抵只套用一次。",
       "article": "第二件半價和全單八折，買三件哪個省？",
-      "html": "https://daily-tools-tw.pages.dev/guide-sale",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/sale.md"
+      "html": "https://garbagetools.com/guide-sale",
+      "markdown": "https://garbagetools.com/articles/sale.md"
     },
     {
       "id": "fuel",
       "name": "旅程油錢",
       "category": "日常開支",
-      "url": "https://daily-tools-tw.pages.dev/fuel",
+      "url": "https://garbagetools.com/fuel",
       "description": "單程、來回油耗與多人分攤",
       "inputs": [
         {
@@ -601,14 +601,14 @@
       },
       "limits": "油量乘以每公升價格得到油費，再加上全程雜費後均分。塞車與怠速會影響實際用量。",
       "article": "自駕來回，油錢和停車費怎麼平分？",
-      "html": "https://daily-tools-tw.pages.dev/guide-fuel",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/fuel.md"
+      "html": "https://garbagetools.com/guide-fuel",
+      "markdown": "https://garbagetools.com/articles/fuel.md"
     },
     {
       "id": "health",
       "name": "成人 BMI 與熱量",
       "category": "健康育兒",
-      "url": "https://daily-tools-tw.pages.dev/health",
+      "url": "https://garbagetools.com/health",
       "description": "參考體重、基礎代謝與每日消耗",
       "inputs": [
         {
@@ -664,15 +664,15 @@
       },
       "limits": "台灣成人 BMI 健康區間 18.5 至未滿 24。以 BMI 22 作參考，非個人目標。Mifflin–St Jeor 靜息耗能乘活動係數 1.2 至 1.9 估算每日消耗。非飲食處方，不適用孕哺期或特殊疾病。",
       "article": "BMI、基礎代謝與每日消耗怎麼讀？",
-      "html": "https://daily-tools-tw.pages.dev/guide-health",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/health.md",
+      "html": "https://garbagetools.com/guide-health",
+      "markdown": "https://garbagetools.com/articles/health.md",
       "reference": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9736"
     },
     {
       "id": "due",
       "name": "預產期與孕週",
       "category": "健康育兒",
-      "url": "https://daily-tools-tw.pages.dev/due",
+      "url": "https://garbagetools.com/due",
       "description": "從末次月經推估孕期階段",
       "inputs": [
         {
@@ -702,15 +702,15 @@
       },
       "limits": "末次月經首日加 280 天，再依週期與 28 天的差值調整。週期不規律或人工生殖請以產檢定年為準。",
       "article": "預產期和孕週從哪一天開始算？",
-      "html": "https://daily-tools-tw.pages.dev/guide-due",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/due.md",
+      "html": "https://garbagetools.com/guide-due",
+      "markdown": "https://garbagetools.com/articles/due.md",
       "reference": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"
     },
     {
       "id": "cycle",
       "name": "生理期與排卵",
       "category": "健康育兒",
-      "url": "https://daily-tools-tw.pages.dev/cycle",
+      "url": "https://garbagetools.com/cycle",
       "description": "查看未來六個週期的估計日期",
       "inputs": [
         {
@@ -742,15 +742,15 @@
       },
       "limits": "以下次月經前約 14 天推算排卵，列出前 5 天至隔日的估計區間。實際日期可能偏移，不能用於避孕或確認懷孕。",
       "article": "如何從月經紀錄估算下一個週期？",
-      "html": "https://daily-tools-tw.pages.dev/guide-cycle",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/cycle.md",
+      "html": "https://garbagetools.com/guide-cycle",
+      "markdown": "https://garbagetools.com/articles/cycle.md",
       "reference": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"
     },
     {
       "id": "vaccine",
       "name": "幼兒月齡與疫苗",
       "category": "健康育兒",
-      "url": "https://daily-tools-tw.pages.dev/vaccine",
+      "url": "https://garbagetools.com/vaccine",
       "description": "從生日推算台灣接種時程",
       "inputs": [
         {
@@ -769,15 +769,15 @@
       },
       "limits": "台灣常規公費接種月齡提醒，適用一般新生兒。列出各階段起始日，不代表已接種或必須當天施打。卡介苗通常 5–8 個月，肺炎鏈球菌追加通常 12–15 個月。特殊風險、疫苗替代、補種與實際間隔請持兒童手冊洽醫師。",
       "article": "寶寶月底出生，怎麼查滿月與疫苗提醒？",
-      "html": "https://daily-tools-tw.pages.dev/guide-vaccine",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/vaccine.md",
+      "html": "https://garbagetools.com/guide-vaccine",
+      "markdown": "https://garbagetools.com/articles/vaccine.md",
       "reference": "https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA"
     },
     {
       "id": "units",
       "name": "常用單位換算",
       "category": "日期換算",
-      "url": "https://daily-tools-tw.pages.dev/units",
+      "url": "https://garbagetools.com/units",
       "description": "長度、重量、面積及溫度",
       "inputs": [
         {
@@ -818,14 +818,14 @@
       },
       "limits": "選取來源後一次列出全部換算值。台斤按 600 公克，面積以台灣常用坪制計算，溫度最低為絕對零度。",
       "article": "公分換英吋，為什麼不能用同一招換溫度？",
-      "html": "https://daily-tools-tw.pages.dev/guide-units",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/units.md"
+      "html": "https://garbagetools.com/guide-units",
+      "markdown": "https://garbagetools.com/articles/units.md"
     },
     {
       "id": "roc",
       "name": "民國與西元",
       "category": "日期換算",
-      "url": "https://daily-tools-tw.pages.dev/roc",
+      "url": "https://garbagetools.com/roc",
       "description": "雙向換算、農曆生肖與星座",
       "inputs": [
         {
@@ -858,14 +858,14 @@
       },
       "limits": "民國元年為西元 1912 年。生肖以農曆春節分界，星座按常見國曆日期分界，交界日僅供參考。",
       "article": "民國年份怎麼換？春節前的生肖又怎麼看？",
-      "html": "https://daily-tools-tw.pages.dev/guide-roc",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/roc.md"
+      "html": "https://garbagetools.com/guide-roc",
+      "markdown": "https://garbagetools.com/articles/roc.md"
     },
     {
       "id": "age",
       "name": "年齡與日期差",
       "category": "日期換算",
-      "url": "https://daily-tools-tw.pages.dev/age",
+      "url": "https://garbagetools.com/age",
       "description": "足歲、完整週數與天數",
       "inputs": [
         {
@@ -887,14 +887,14 @@
       },
       "limits": "以完整年月計算足歲，月底不足時取月底。相差天數不含起日，另列包含首尾的結果。",
       "article": "兩個日期相差幾天？含首尾又差在哪裡？",
-      "html": "https://daily-tools-tw.pages.dev/guide-age",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/age.md"
+      "html": "https://garbagetools.com/guide-age",
+      "markdown": "https://garbagetools.com/articles/age.md"
     },
     {
       "id": "pet",
       "name": "毛孩年齡",
       "category": "日期換算",
-      "url": "https://daily-tools-tw.pages.dev/pet",
+      "url": "https://garbagetools.com/pet",
       "description": "貓咪與不同體型犬的人類年齡",
       "inputs": [
         {
@@ -931,14 +931,14 @@
       },
       "limits": "趣味估算採首年 15 歲、次年累計 24 歲，之後依貓、小、中、大、巨型犬每年加 4、4、5、6、7 歲。品種與健康差異大，不能代替獸醫評估。",
       "article": "四歲半的貓和大型犬，換算結果差多少？",
-      "html": "https://daily-tools-tw.pages.dev/guide-pet",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/pet.md"
+      "html": "https://garbagetools.com/guide-pet",
+      "markdown": "https://garbagetools.com/articles/pet.md"
     },
     {
       "id": "workdays",
       "name": "工作天數",
       "category": "日期換算",
-      "url": "https://daily-tools-tw.pages.dev/workdays",
+      "url": "https://garbagetools.com/workdays",
       "description": "排除週末及額外假期",
       "inputs": [
         {
@@ -975,14 +975,14 @@
       },
       "limits": "逐日排除週六、週日。未自動扣除台灣國定假日，請只填落在工作日的額外假期。",
       "article": "交件前還有幾個工作天？",
-      "html": "https://daily-tools-tw.pages.dev/guide-workdays",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/workdays.md"
+      "html": "https://garbagetools.com/guide-workdays",
+      "markdown": "https://garbagetools.com/articles/workdays.md"
     },
     {
       "id": "amount",
       "name": "中文大寫金額",
       "category": "日期換算",
-      "url": "https://daily-tools-tw.pages.dev/amount",
+      "url": "https://garbagetools.com/amount",
       "description": "新台幣元、角、分轉國字",
       "inputs": [
         {
@@ -1000,14 +1000,14 @@
       },
       "limits": "金額最多到千億，保留角分。可複製結果，填寫支票及正式文件前請確認收件方格式。",
       "article": "金額中的零、角、分，怎麼寫成國字？",
-      "html": "https://daily-tools-tw.pages.dev/guide-amount",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/amount.md"
+      "html": "https://garbagetools.com/guide-amount",
+      "markdown": "https://garbagetools.com/articles/amount.md"
     },
     {
       "id": "area",
       "name": "坪數換算",
       "category": "日期換算",
-      "url": "https://daily-tools-tw.pages.dev/area",
+      "url": "https://garbagetools.com/area",
       "description": "平方公尺快速換算台坪",
       "inputs": [
         {
@@ -1024,8 +1024,8 @@
       },
       "limits": "平方公尺乘 0.3025 換算為坪。",
       "article": "不規則房間怎麼從長寬估坪數？",
-      "html": "https://daily-tools-tw.pages.dev/guide-area",
-      "markdown": "https://daily-tools-tw.pages.dev/articles/area.md"
+      "html": "https://garbagetools.com/guide-area",
+      "markdown": "https://garbagetools.com/articles/area.md"
     }
   ]
 }

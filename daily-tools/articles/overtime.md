@@ -1,6 +1,6 @@
 # 平日多工作三小時，為何要分兩段算？
 
-[試算工具](https://daily-tools-tw.pages.dev/overtime)
+[試算工具](https://garbagetools.com/overtime)
 
 ## 準備資料
 

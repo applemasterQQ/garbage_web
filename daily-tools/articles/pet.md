@@ -1,6 +1,6 @@
 # 四歲半的貓和大型犬，換算結果差多少？
 
-[試算工具](https://daily-tools-tw.pages.dev/pet)
+[試算工具](https://garbagetools.com/pet)
 
 ## 準備資料
 
