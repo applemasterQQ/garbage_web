@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>坪數換算｜平方公尺換算坪數 ‧ 日常算算</title><meta name="description" content="把平方公尺乘以 0.3025，就能換算成坪。50 平方公尺約為 15.13 坪。比較租屋物件時，先確認兩筆面積是否都只計室內空間。"><link rel="stylesheet" href="style.css"><header><a href="index.html"><b>◩ 日常算算</b></a><nav><a href="area.html" aria-current="page">坪數換算</a><a href="sale.html" >折扣計算</a><a href="fuel.html" >油錢估算</a></nav></header><main><h1>平方公尺換算坪數</h1><section><form><label>面積（平方公尺）<input required type="number" step="any" min="0"  value="50"></label><button type="reset">還原範例</button></form><aside>計算結果<output aria-live="polite"></output></aside></section><article><h2>怎麼算？</h2>把平方公尺乘以 0.3025，就能換算成坪。<p>50 平方公尺約為 15.13 坪。比較租屋物件時，先確認兩筆面積是否都只計室內空間。</p><h2>想從坪換回平方公尺？</h2>將坪數除以 0.3025。例如 12.1 坪就是 40 平方公尺。</article></main><footer>日常算算　／　輸入資料只在你的瀏覽器內計算，結果最多顯示兩位小數。</footer><script>const f=document.querySelector('form'),o=document.querySelector('output');
+function update(){
+const [x,y,z]=Array.from(f.querySelectorAll('input'),e=>e.valueAsNumber);
+const result=x*0.3025;
+o.textContent=f.checkValidity()&&Number.isFinite(result)?result.toLocaleString('zh-TW',{maximumFractionDigits:2})+' 坪':'請檢查輸入值';
+}
+f.oninput=update;f.onreset=()=>setTimeout(update,0);f.onsubmit=e=>e.preventDefault();update()</script></html>

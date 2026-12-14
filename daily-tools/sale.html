@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>折扣計算｜打折後要付多少？ ‧ 日常算算</title><meta name="description" content="原價乘以折數再除以 10，就是折後價。1,280 元打 8.5 折，結帳金額為 1,088 元，省下 192 元。"><link rel="stylesheet" href="style.css"><header><a href="index.html"><b>◩ 日常算算</b></a><nav><a href="area.html" >坪數換算</a><a href="sale.html" aria-current="page">折扣計算</a><a href="fuel.html" >油錢估算</a></nav></header><main><h1>打折後要付多少？</h1><section><form><label>原價（元）<input required type="number" step="any" min="0"  value="1280"></label><label>折數（0 至 10）<input required type="number" step="any" min="0" max="10" value="8.5"></label><button type="reset">還原範例</button></form><aside>計算結果<output aria-live="polite"></output></aside></section><article><h2>怎麼算？</h2>原價乘以折數再除以 10，就是折後價。<p>1,280 元打 8.5 折，結帳金額為 1,088 元，省下 192 元。</p><h2>第二件半價等於幾折？</h2>兩件同價時，總價是原本的 75%，也就是 7.5 折。若商品價格不同，請先確認哪件享半價。</article></main><footer>日常算算　／　輸入資料只在你的瀏覽器內計算，結果最多顯示兩位小數。</footer><script>const f=document.querySelector('form'),o=document.querySelector('output');
+function update(){
+const [x,y,z]=Array.from(f.querySelectorAll('input'),e=>e.valueAsNumber);
+const result=x*y/10;
+o.textContent=f.checkValidity()&&Number.isFinite(result)?result.toLocaleString('zh-TW',{maximumFractionDigits:2})+' 元':'請檢查輸入值';
+}
+f.oninput=update;f.onreset=()=>setTimeout(update,0);f.onsubmit=e=>e.preventDefault();update()</script></html>
