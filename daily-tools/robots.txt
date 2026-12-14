@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daily-tools-tw.pages.dev/sitemap.xml
