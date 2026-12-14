@@ -3,6 +3,7 @@
 > 台灣生活計算工具與範例。結果供參考，請保留各工具限制與原始來源。
 
 ## 索引
+- [21 篇教學全文](https://daily-tools-tw.pages.dev/llms-full.txt)
 - [欄位、範例與結果](https://daily-tools-tw.pages.dev/tools.json)
 
 ## 教學
