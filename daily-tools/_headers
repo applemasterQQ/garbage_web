@@ -1,0 +1,5 @@
+/articles/*
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/tools.json
+  X-Robots-Tag: noindex

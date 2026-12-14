@@ -1,0 +1,1031 @@
+{
+  "language": "zh-Hant-TW",
+  "tools": [
+    {
+      "id": "mortgage",
+      "name": "房貸攤還",
+      "category": "理財投資",
+      "url": "https://daily-tools-tw.pages.dev/mortgage",
+      "description": "寬限期、每月還款與逐期餘額",
+      "inputs": [
+        {
+          "label": "貸款（萬元）",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 120
+        },
+        {
+          "label": "年利率 %",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 2
+        },
+        {
+          "label": "年期",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "step": "1",
+          "example": 11
+        },
+        {
+          "label": "寬限年數",
+          "type": "number",
+          "min": 0,
+          "max": 49,
+          "step": "1",
+          "example": 1
+        },
+        {
+          "label": "方式",
+          "options": [
+            "本息平均",
+            "本金平均"
+          ],
+          "example": "本金平均"
+        }
+      ],
+      "exampleResult": {
+        "攤還首月": "12,000 元",
+        "寬限期月付": "2,000 元",
+        "利息合計": "145,000 元",
+        "總支出": "1,345,000 元"
+      },
+      "limits": "寬限期只繳利息，包含在總年期內。按固定利率逐月試算，未計手續費與利率變動。",
+      "article": "房貸寬限期結束後，每月要多繳多少？",
+      "html": "https://daily-tools-tw.pages.dev/guide-mortgage",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/mortgage.md"
+    },
+    {
+      "id": "compound",
+      "name": "複利與定期投入",
+      "category": "理財投資",
+      "url": "https://daily-tools-tw.pages.dev/compound",
+      "description": "比較投入本金與累積收益",
+      "inputs": [
+        {
+          "label": "起始本金",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 100000
+        },
+        {
+          "label": "每月加碼",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 5000
+        },
+        {
+          "label": "年利率 %",
+          "type": "number",
+          "min": -99,
+          "max": 100,
+          "step": "any",
+          "example": 6
+        },
+        {
+          "label": "年期",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "step": "1",
+          "example": 1
+        },
+        {
+          "label": "複利頻率",
+          "options": [
+            "每月",
+            "每季",
+            "每半年",
+            "每年"
+          ],
+          "example": "每月"
+        }
+      ],
+      "exampleResult": {
+        "期末資產": "167,845.59 元",
+        "累計本金": "160,000 元",
+        "收益": "7,845.59 元"
+      },
+      "limits": "按名目年率和複利頻率折算等效月率，每月底投入。報酬率為假設值，未扣稅費。",
+      "article": "每月定投，怎麼區分本金與複利？",
+      "html": "https://daily-tools-tw.pages.dev/guide-compound",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/compound.md"
+    },
+    {
+      "id": "stock",
+      "name": "台股交易成本",
+      "category": "理財投資",
+      "url": "https://daily-tools-tw.pages.dev/stock",
+      "description": "手續費、稅金與損益兩平價",
+      "inputs": [
+        {
+          "label": "買價",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 50
+        },
+        {
+          "label": "賣價",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 50.2
+        },
+        {
+          "label": "股數",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "step": "1",
+          "example": 100
+        },
+        {
+          "label": "手續費倍率（六折填 0.6）",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": "any",
+          "example": 1
+        },
+        {
+          "label": "交易",
+          "options": [
+            "一般股票",
+            "符合減稅的現股當沖",
+            "股票型 ETF"
+          ],
+          "example": "一般股票"
+        },
+        {
+          "label": "單筆最低費用",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 20
+        },
+        {
+          "label": "手續費率 %",
+          "type": "number",
+          "min": 0,
+          "max": 5,
+          "step": "any",
+          "example": 0.1425
+        }
+      ],
+      "exampleResult": {
+        "淨損益": "-35.06 元",
+        "報酬率": "-0.7%",
+        "損平價約": "50.5517",
+        "買入支出": "5,020 元",
+        "賣出實收": "4,984.94 元",
+        "買／賣手續費": "20 元／20 元",
+        "證交稅": "15.06 元"
+      },
+      "limits": "手續費按買賣兩邊分計。賣出稅率依選項為 0.3%、0.15%、0.1%。損平價未套用跳動單位及取整規則，以券商成交單為準。",
+      "article": "股票賣得比買價高，為什麼仍會虧？",
+      "html": "https://daily-tools-tw.pages.dev/guide-stock",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/stock.md",
+      "reference": "https://accessibility.twse.com.tw/zh/about/company/guide.html"
+    },
+    {
+      "id": "deposit",
+      "name": "定存利息",
+      "category": "理財投資",
+      "url": "https://daily-tools-tw.pages.dev/deposit",
+      "description": "估算每月利息及到期金額",
+      "inputs": [
+        {
+          "label": "本金",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 200000
+        },
+        {
+          "label": "年利率 %",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 1.8
+        },
+        {
+          "label": "存期（月）",
+          "type": "number",
+          "min": 1,
+          "max": 1200,
+          "step": "1",
+          "example": 6
+        }
+      ],
+      "exampleResult": {
+        "到期本利和": "201,800 元",
+        "總利息": "1,800 元",
+        "每月平均": "300 元"
+      },
+      "limits": "每月利息以本金乘年率再除以 12。採單利、稅前估算，實際日數與解約條件依銀行契約。",
+      "article": "半年定存怎麼把年利率換成實領前的利息？",
+      "html": "https://daily-tools-tw.pages.dev/guide-deposit",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/deposit.md"
+    },
+    {
+      "id": "saving",
+      "name": "存錢目標",
+      "category": "理財投資",
+      "url": "https://daily-tools-tw.pages.dev/saving",
+      "description": "倒推每月應存多少錢",
+      "inputs": [
+        {
+          "label": "目標金額",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 85000
+        },
+        {
+          "label": "已有存款",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 20000
+        },
+        {
+          "label": "剩餘月數",
+          "type": "number",
+          "min": 1,
+          "max": 1200,
+          "step": "1",
+          "example": 12
+        },
+        {
+          "label": "預計每月存入",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 5000
+        }
+      ],
+      "exampleResult": {
+        "每月需存": "5,417 元",
+        "尚缺": "65,000 元",
+        "照計畫期末": "80,000 元",
+        "照計畫達標": "13 個月"
+      },
+      "limits": "以不計利息的方式估算。每月建議金額向上取整，避免最後一個月存不夠。",
+      "article": "一年存到旅行基金，每月要留多少？",
+      "html": "https://daily-tools-tw.pages.dev/guide-saving",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/saving.md"
+    },
+    {
+      "id": "salary",
+      "name": "薪資換算",
+      "category": "工作薪資",
+      "url": "https://daily-tools-tw.pages.dev/salary",
+      "description": "時薪、日薪、月薪與年薪",
+      "inputs": [
+        {
+          "label": "輸入單位",
+          "options": [
+            "月薪",
+            "時薪",
+            "日薪",
+            "年薪"
+          ],
+          "example": "月薪"
+        },
+        {
+          "label": "薪資",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 39000
+        },
+        {
+          "label": "每天工時",
+          "type": "number",
+          "min": 0.1,
+          "max": 24,
+          "step": "any",
+          "example": 8
+        },
+        {
+          "label": "每週工作天",
+          "type": "number",
+          "min": 0.1,
+          "max": 7,
+          "step": "any",
+          "example": 5
+        }
+      ],
+      "exampleResult": {
+        "月薪": "39,000 元",
+        "時薪": "225 元",
+        "日薪": "1,800 元",
+        "年薪": "468,000 元"
+      },
+      "limits": "採一年 52 週、12 個月平均分配，不含獎金、扣款及休假差異。此處的平均時薪不適用法定加班費。",
+      "article": "月薪和時薪如何放在相同基準比較？",
+      "html": "https://daily-tools-tw.pages.dev/guide-salary",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/salary.md"
+    },
+    {
+      "id": "overtime",
+      "name": "加班費",
+      "category": "工作薪資",
+      "url": "https://daily-tools-tw.pages.dev/overtime",
+      "description": "平日、休息日與國定假日",
+      "inputs": [
+        {
+          "label": "月正常工資",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 36000
+        },
+        {
+          "label": "出勤類型",
+          "options": [
+            "平日延長工時",
+            "休息日",
+            "未調移的國定假日"
+          ],
+          "example": "平日延長工時"
+        },
+        {
+          "label": "當次加班或假日出勤時數",
+          "type": "number",
+          "min": 0,
+          "max": 12,
+          "step": "any",
+          "example": 3
+        }
+      ],
+      "exampleResult": {
+        "額外工資": "650 元",
+        "平日每小時工資": "150 元"
+      },
+      "limits": "一般月薪制、每日正常工時 8 小時，以月薪除 240。平日前兩小時按 4/3、後兩小時按 5/3。休息日第 3 至 8 小時按 5/3，其後按 8/3。國定假日出勤 8 小時內加發一日，超出部分按平日延時。僅估額外工資。",
+      "article": "平日多工作三小時，為何要分兩段算？",
+      "html": "https://daily-tools-tw.pages.dev/guide-overtime",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/overtime.md",
+      "reference": "https://www.mol.gov.tw/1607/28162/28166/28180/81521/81529/post"
+    },
+    {
+      "id": "power",
+      "name": "住宅與冷氣電費",
+      "category": "日常開支",
+      "url": "https://daily-tools-tw.pages.dev/power",
+      "description": "分段電價與新增電器成本",
+      "inputs": [
+        {
+          "label": "原有用電（度）",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 110
+        },
+        {
+          "label": "帳期",
+          "options": [
+            "單月",
+            "雙月"
+          ],
+          "example": "單月"
+        },
+        {
+          "label": "季節",
+          "options": [
+            "依當月",
+            "夏月",
+            "非夏月"
+          ],
+          "example": "夏月"
+        },
+        {
+          "label": "電器功率（瓦）",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 1000
+        },
+        {
+          "label": "每日使用小時",
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "step": "any",
+          "example": 1
+        },
+        {
+          "label": "使用天數",
+          "type": "number",
+          "min": 0,
+          "max": 62,
+          "step": "1",
+          "example": 30
+        }
+      ],
+      "exampleResult": {
+        "夏月原電費": "195.8 元",
+        "電器用量": "30 度",
+        "增加電費": "68.8 元",
+        "合計": "264.6 元"
+      },
+      "limits": "台電 2025/10/1 住宅非時間電價版本。單月分界 120、330、500、700、1000 度，雙月加倍。自動模式依當月判定 6–9 月夏月，跨季請分開估算。電器視為額外負載，未計公設、優惠與其他調整。",
+      "article": "冷氣多開一小時，電費會增加多少？",
+      "html": "https://daily-tools-tw.pages.dev/guide-power",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/power.md",
+      "reference": "https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%E8%A1%A8.pdf?mediaDL=true#page=3"
+    },
+    {
+      "id": "sale",
+      "name": "折扣計算",
+      "category": "日常開支",
+      "url": "https://daily-tools-tw.pages.dev/sale",
+      "description": "第二件優惠、買一送一與滿額折抵",
+      "inputs": [
+        {
+          "label": "優惠",
+          "options": [
+            "全單打折",
+            "第二件打折",
+            "買一送一",
+            "滿額折抵"
+          ],
+          "example": "第二件打折"
+        },
+        {
+          "label": "單價",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 300
+        },
+        {
+          "label": "折數（八五折填 8.5）",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "step": "any",
+          "example": 5
+        },
+        {
+          "label": "件數",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "step": "1",
+          "example": 3
+        },
+        {
+          "label": "滿額門檻",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 1000
+        },
+        {
+          "label": "折抵金額",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 100
+        }
+      ],
+      "exampleResult": {
+        "每件平均": "250 元",
+        "結帳金額": "750 元",
+        "原價合計": "900 元",
+        "共省下": "150 元",
+        "相當於": "8.33 折"
+      },
+      "limits": "同價商品每兩件配對，落單一件按原價。買一送一的件數包含贈品。滿額折抵只套用一次。",
+      "article": "第二件半價和全單八折，買三件哪個省？",
+      "html": "https://daily-tools-tw.pages.dev/guide-sale",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/sale.md"
+    },
+    {
+      "id": "fuel",
+      "name": "旅程油錢",
+      "category": "日常開支",
+      "url": "https://daily-tools-tw.pages.dev/fuel",
+      "description": "單程、來回油耗與多人分攤",
+      "inputs": [
+        {
+          "label": "單程公里",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 90
+        },
+        {
+          "label": "行程",
+          "options": [
+            "單程",
+            "原路來回"
+          ],
+          "example": "原路來回"
+        },
+        {
+          "label": "油耗單位",
+          "options": [
+            "公里／公升",
+            "公升／百公里"
+          ],
+          "example": "公升／百公里"
+        },
+        {
+          "label": "油耗",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 8
+        },
+        {
+          "label": "每公升價格",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 30
+        },
+        {
+          "label": "過路與停車費",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 168
+        },
+        {
+          "label": "分攤人數",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "step": "1",
+          "example": 3
+        }
+      ],
+      "exampleResult": {
+        "全程油錢": "432 元",
+        "行駛距離": "180 公里",
+        "用油": "14.4 公升",
+        "總花費": "600 元",
+        "每人分攤": "200 元"
+      },
+      "limits": "油量乘以每公升價格得到油費，再加上全程雜費後均分。塞車與怠速會影響實際用量。",
+      "article": "自駕來回，油錢和停車費怎麼平分？",
+      "html": "https://daily-tools-tw.pages.dev/guide-fuel",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/fuel.md"
+    },
+    {
+      "id": "health",
+      "name": "成人 BMI 與熱量",
+      "category": "健康育兒",
+      "url": "https://daily-tools-tw.pages.dev/health",
+      "description": "參考體重、基礎代謝與每日消耗",
+      "inputs": [
+        {
+          "label": "公式參數",
+          "options": [
+            "女性",
+            "男性"
+          ],
+          "example": "女性"
+        },
+        {
+          "label": "年齡",
+          "type": "number",
+          "min": 18,
+          "max": 100,
+          "step": "1",
+          "example": 30
+        },
+        {
+          "label": "身高 cm",
+          "type": "number",
+          "min": 100,
+          "max": 250,
+          "step": "any",
+          "example": 165
+        },
+        {
+          "label": "體重 kg",
+          "type": "number",
+          "min": 20,
+          "max": 400,
+          "step": "any",
+          "example": 60
+        },
+        {
+          "label": "活動量",
+          "options": [
+            "久坐",
+            "輕量",
+            "中等",
+            "較高",
+            "極高"
+          ],
+          "example": "久坐"
+        }
+      ],
+      "exampleResult": {
+        "BMI": "22.04",
+        "參考體重": "59.89 kg",
+        "健康範圍（上限不含）": "50.37 – 65.34 kg",
+        "基礎代謝估值": "1,320 kcal／日",
+        "每日總消耗": "1,584 kcal"
+      },
+      "limits": "台灣成人 BMI 健康區間 18.5 至未滿 24。以 BMI 22 作參考，非個人目標。Mifflin–St Jeor 靜息耗能乘活動係數 1.2 至 1.9 估算每日消耗。非飲食處方，不適用孕哺期或特殊疾病。",
+      "article": "BMI、基礎代謝與每日消耗怎麼讀？",
+      "html": "https://daily-tools-tw.pages.dev/guide-health",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/health.md",
+      "reference": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9736"
+    },
+    {
+      "id": "due",
+      "name": "預產期與孕週",
+      "category": "健康育兒",
+      "url": "https://daily-tools-tw.pages.dev/due",
+      "description": "從末次月經推估孕期階段",
+      "inputs": [
+        {
+          "label": "末次月經首日",
+          "type": "YYYY-MM-DD",
+          "example": "2026-01-01"
+        },
+        {
+          "label": "平均週期（天）",
+          "type": "number",
+          "min": 21,
+          "max": 45,
+          "step": "1",
+          "example": 28
+        },
+        {
+          "label": "估算日期",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-12"
+        }
+      ],
+      "exampleResult": {
+        "預估生產日": "2026-10-08",
+        "估計孕週": "10 週 0 天",
+        "階段": "初期",
+        "距預產期": "210 天"
+      },
+      "limits": "末次月經首日加 280 天，再依週期與 28 天的差值調整。週期不規律或人工生殖請以產檢定年為準。",
+      "article": "預產期和孕週從哪一天開始算？",
+      "html": "https://daily-tools-tw.pages.dev/guide-due",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/due.md",
+      "reference": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"
+    },
+    {
+      "id": "cycle",
+      "name": "生理期與排卵",
+      "category": "健康育兒",
+      "url": "https://daily-tools-tw.pages.dev/cycle",
+      "description": "查看未來六個週期的估計日期",
+      "inputs": [
+        {
+          "label": "最近月經首日",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-29"
+        },
+        {
+          "label": "週期天數",
+          "type": "number",
+          "min": 21,
+          "max": 45,
+          "step": "1",
+          "example": 28
+        },
+        {
+          "label": "經期長度",
+          "type": "number",
+          "min": 1,
+          "max": 14,
+          "step": "1",
+          "example": 5
+        }
+      ],
+      "exampleResult": {
+        "下次月經": "2026-04-26",
+        "估計排卵日": "2026-04-12",
+        "可能易孕期": "2026-04-07 ～ 2026-04-13"
+      },
+      "limits": "以下次月經前約 14 天推算排卵，列出前 5 天至隔日的估計區間。實際日期可能偏移，不能用於避孕或確認懷孕。",
+      "article": "如何從月經紀錄估算下一個週期？",
+      "html": "https://daily-tools-tw.pages.dev/guide-cycle",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/cycle.md",
+      "reference": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"
+    },
+    {
+      "id": "vaccine",
+      "name": "幼兒月齡與疫苗",
+      "category": "健康育兒",
+      "url": "https://daily-tools-tw.pages.dev/vaccine",
+      "description": "從生日推算台灣接種時程",
+      "inputs": [
+        {
+          "label": "出生日期",
+          "type": "YYYY-MM-DD",
+          "example": "2026-01-31"
+        },
+        {
+          "label": "計算日",
+          "type": "YYYY-MM-DD",
+          "example": "2026-02-28"
+        }
+      ],
+      "exampleResult": {
+        "月齡": "1 個月 0 天"
+      },
+      "limits": "台灣常規公費接種月齡提醒，適用一般新生兒。列出各階段起始日，不代表已接種或必須當天施打。卡介苗通常 5–8 個月，肺炎鏈球菌追加通常 12–15 個月。特殊風險、疫苗替代、補種與實際間隔請持兒童手冊洽醫師。",
+      "article": "寶寶月底出生，怎麼查滿月與疫苗提醒？",
+      "html": "https://daily-tools-tw.pages.dev/guide-vaccine",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/vaccine.md",
+      "reference": "https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA"
+    },
+    {
+      "id": "units",
+      "name": "常用單位換算",
+      "category": "日期換算",
+      "url": "https://daily-tools-tw.pages.dev/units",
+      "description": "長度、重量、面積及溫度",
+      "inputs": [
+        {
+          "label": "類別",
+          "options": [
+            "長度",
+            "重量",
+            "面積",
+            "溫度"
+          ],
+          "example": "長度"
+        },
+        {
+          "label": "原始單位",
+          "options": [
+            "公尺",
+            "公分"
+          ],
+          "example": "公分"
+        },
+        {
+          "label": "數值",
+          "type": "number",
+          "min": -1000000000,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 25.4
+        }
+      ],
+      "exampleResult": {
+        "公尺": "0.254",
+        "公分": "25.4",
+        "毫米": "254",
+        "公里": "0.000254",
+        "英吋": "10",
+        "英尺": "0.833333333",
+        "英里": "0.000157828"
+      },
+      "limits": "選取來源後一次列出全部換算值。台斤按 600 公克，面積以台灣常用坪制計算，溫度最低為絕對零度。",
+      "article": "公分換英吋，為什麼不能用同一招換溫度？",
+      "html": "https://daily-tools-tw.pages.dev/guide-units",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/units.md"
+    },
+    {
+      "id": "roc",
+      "name": "民國與西元",
+      "category": "日期換算",
+      "url": "https://daily-tools-tw.pages.dev/roc",
+      "description": "雙向換算、農曆生肖與星座",
+      "inputs": [
+        {
+          "label": "國曆日期（提供月日）",
+          "type": "YYYY-MM-DD",
+          "example": "2026-01-01"
+        },
+        {
+          "label": "年份來源",
+          "options": [
+            "使用上方日期",
+            "改用民國年"
+          ],
+          "example": "改用民國年"
+        },
+        {
+          "label": "民國年份",
+          "type": "number",
+          "min": 1,
+          "max": 8088,
+          "step": "1",
+          "example": 115
+        }
+      ],
+      "exampleResult": {
+        "西元": "2026-01-01",
+        "民國": "115 年 01-01",
+        "生肖": "蛇",
+        "星座": "摩羯座"
+      },
+      "limits": "民國元年為西元 1912 年。生肖以農曆春節分界，星座按常見國曆日期分界，交界日僅供參考。",
+      "article": "民國年份怎麼換？春節前的生肖又怎麼看？",
+      "html": "https://daily-tools-tw.pages.dev/guide-roc",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/roc.md"
+    },
+    {
+      "id": "age",
+      "name": "年齡與日期差",
+      "category": "日期換算",
+      "url": "https://daily-tools-tw.pages.dev/age",
+      "description": "足歲、完整週數與天數",
+      "inputs": [
+        {
+          "label": "生日或起日",
+          "type": "YYYY-MM-DD",
+          "example": "2026-05-01"
+        },
+        {
+          "label": "結束日",
+          "type": "YYYY-MM-DD",
+          "example": "2026-05-04"
+        }
+      ],
+      "exampleResult": {
+        "足歲": "0 歲 0 個月 3 天",
+        "相差": "3 天",
+        "含首尾": "4 天",
+        "完整週數": "0 週 3 天"
+      },
+      "limits": "以完整年月計算足歲，月底不足時取月底。相差天數不含起日，另列包含首尾的結果。",
+      "article": "兩個日期相差幾天？含首尾又差在哪裡？",
+      "html": "https://daily-tools-tw.pages.dev/guide-age",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/age.md"
+    },
+    {
+      "id": "pet",
+      "name": "毛孩年齡",
+      "category": "日期換算",
+      "url": "https://daily-tools-tw.pages.dev/pet",
+      "description": "貓咪與不同體型犬的人類年齡",
+      "inputs": [
+        {
+          "label": "種類",
+          "options": [
+            "貓",
+            "小型犬",
+            "中型犬",
+            "大型犬",
+            "巨型犬"
+          ],
+          "example": "貓"
+        },
+        {
+          "label": "足歲",
+          "type": "number",
+          "min": 0,
+          "max": 45,
+          "step": "1",
+          "example": 4
+        },
+        {
+          "label": "另加月數",
+          "type": "number",
+          "min": 0,
+          "max": 11,
+          "step": "1",
+          "example": 6
+        }
+      ],
+      "exampleResult": {
+        "約當人類": "34 歲",
+        "實際月齡": "54 個月"
+      },
+      "limits": "趣味估算採首年 15 歲、次年累計 24 歲，之後依貓、小、中、大、巨型犬每年加 4、4、5、6、7 歲。品種與健康差異大，不能代替獸醫評估。",
+      "article": "四歲半的貓和大型犬，換算結果差多少？",
+      "html": "https://daily-tools-tw.pages.dev/guide-pet",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/pet.md"
+    },
+    {
+      "id": "workdays",
+      "name": "工作天數",
+      "category": "日期換算",
+      "url": "https://daily-tools-tw.pages.dev/workdays",
+      "description": "排除週末及額外假期",
+      "inputs": [
+        {
+          "label": "起日",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-02"
+        },
+        {
+          "label": "迄日",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-08"
+        },
+        {
+          "label": "計算方式",
+          "options": [
+            "含起迄日",
+            "不含起日"
+          ],
+          "example": "含起迄日"
+        },
+        {
+          "label": "另扣平日假期（天）",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "step": "1",
+          "example": 0
+        }
+      ],
+      "exampleResult": {
+        "工作天": "5 天",
+        "週末": "2 天",
+        "期間總計": "7 天"
+      },
+      "limits": "逐日排除週六、週日。未自動扣除台灣國定假日，請只填落在工作日的額外假期。",
+      "article": "交件前還有幾個工作天？",
+      "html": "https://daily-tools-tw.pages.dev/guide-workdays",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/workdays.md"
+    },
+    {
+      "id": "amount",
+      "name": "中文大寫金額",
+      "category": "日期換算",
+      "url": "https://daily-tools-tw.pages.dev/amount",
+      "description": "新台幣元、角、分轉國字",
+      "inputs": [
+        {
+          "label": "新台幣金額",
+          "type": "number",
+          "min": 0,
+          "max": 999999999999.99,
+          "step": "0.01",
+          "example": 12005.06
+        }
+      ],
+      "exampleResult": {
+        "國字大寫": "壹萬貳仟零伍元零陸分",
+        "原金額": "12,005.06 元"
+      },
+      "limits": "金額最多到千億，保留角分。可複製結果，填寫支票及正式文件前請確認收件方格式。",
+      "article": "金額中的零、角、分，怎麼寫成國字？",
+      "html": "https://daily-tools-tw.pages.dev/guide-amount",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/amount.md"
+    },
+    {
+      "id": "area",
+      "name": "坪數換算",
+      "category": "日期換算",
+      "url": "https://daily-tools-tw.pages.dev/area",
+      "description": "平方公尺快速換算台坪",
+      "inputs": [
+        {
+          "label": "面積（平方公尺）",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 15
+        }
+      ],
+      "exampleResult": {
+        "面積": "4.54 坪"
+      },
+      "limits": "平方公尺乘 0.3025 換算為坪。",
+      "article": "不規則房間怎麼從長寬估坪數？",
+      "html": "https://daily-tools-tw.pages.dev/guide-area",
+      "markdown": "https://daily-tools-tw.pages.dev/articles/area.md"
+    }
+  ]
+}
