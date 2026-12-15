@@ -1,4 +1,4 @@
-# 日常算算
+# GarbageTools
 
 > 台灣生活計算工具與範例。結果供參考，請保留各工具限制與原始來源。
 
@@ -28,3 +28,6 @@
 - [交件前還有幾個工作天？](https://garbagetools.com/articles/workdays.md)
 - [金額中的零、角、分，怎麼寫成國字？](https://garbagetools.com/articles/amount.md)
 - [不規則房間怎麼從長寬估坪數？](https://garbagetools.com/articles/area.md)
+
+
+[English](https://garbagetools.com/en/llms.txt)

@@ -5,3 +5,10 @@
   X-Robots-Tag: noindex
 /llms-full.txt
   X-Robots-Tag: noindex
+
+
+/en/articles/*
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+/en/tools.json
+  X-Robots-Tag: noindex

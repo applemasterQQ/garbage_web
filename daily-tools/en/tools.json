@@ -1,0 +1,1031 @@
+{
+  "language": "en",
+  "tools": [
+    {
+      "id": "mortgage",
+      "name": "Mortgage payments",
+      "category": "Money",
+      "url": "https://garbagetools.com/en/mortgage",
+      "description": "What happens after the interest-only period?",
+      "inputs": [
+        {
+          "label": "Loan (NT$10,000 units)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 120
+        },
+        {
+          "label": "Annual rate %",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 2
+        },
+        {
+          "label": "Term in years",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "step": "1",
+          "example": 11
+        },
+        {
+          "label": "Interest-only years",
+          "type": "number",
+          "min": 0,
+          "max": 49,
+          "step": "1",
+          "example": 1
+        },
+        {
+          "label": "Method",
+          "options": [
+            "Level payments",
+            "Equal principal"
+          ],
+          "example": "Equal principal"
+        }
+      ],
+      "exampleResult": {
+        "First regular payment": "12,000 TWD",
+        "Interest-only payment": "2,000 TWD",
+        "Total interest": "145,000 TWD",
+        "Total paid": "1,345,000 TWD"
+      },
+      "limits": "Fixed rate, no fees. The interest-only period is included in the term.",
+      "article": "What happens after the interest-only period?",
+      "html": "https://garbagetools.com/en/guide-mortgage",
+      "markdown": "https://garbagetools.com/en/articles/mortgage.md"
+    },
+    {
+      "id": "compound",
+      "name": "Compound growth",
+      "category": "Money",
+      "url": "https://garbagetools.com/en/compound",
+      "description": "How much of your balance is growth?",
+      "inputs": [
+        {
+          "label": "Initial balance",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 100000
+        },
+        {
+          "label": "Monthly contribution",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 5000
+        },
+        {
+          "label": "Annual rate %",
+          "type": "number",
+          "min": -99,
+          "max": 100,
+          "step": "any",
+          "example": 6
+        },
+        {
+          "label": "Years",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "step": "1",
+          "example": 1
+        },
+        {
+          "label": "Compounding",
+          "options": [
+            "Monthly",
+            "Quarterly",
+            "Semiannual",
+            "Annual"
+          ],
+          "example": "Monthly"
+        }
+      ],
+      "exampleResult": {
+        "Final balance": "167,845.59 TWD",
+        "Contributions": "160,000 TWD",
+        "Growth": "7,845.59 TWD"
+      },
+      "limits": "Uses an equivalent monthly rate. Returns are hypothetical and exclude taxes and fees.",
+      "article": "How much of your balance is growth?",
+      "html": "https://garbagetools.com/en/guide-compound",
+      "markdown": "https://garbagetools.com/en/articles/compound.md"
+    },
+    {
+      "id": "stock",
+      "name": "Taiwan stock fees",
+      "category": "Money",
+      "url": "https://garbagetools.com/en/stock",
+      "description": "Why can a winning trade lose money?",
+      "inputs": [
+        {
+          "label": "Buy price",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 50
+        },
+        {
+          "label": "Sell price",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 50.2
+        },
+        {
+          "label": "Shares",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "step": "1",
+          "example": 100
+        },
+        {
+          "label": "Fee multiplier (0.6 for 40% off)",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": "any",
+          "example": 1
+        },
+        {
+          "label": "Trade",
+          "options": [
+            "Ordinary stock",
+            "Eligible day trade",
+            "Equity ETF"
+          ],
+          "example": "Ordinary stock"
+        },
+        {
+          "label": "Minimum fee per order",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 20
+        },
+        {
+          "label": "Commission %",
+          "type": "number",
+          "min": 0,
+          "max": 5,
+          "step": "any",
+          "example": 0.1425
+        }
+      ],
+      "exampleResult": {
+        "Net gain": "-35.06 TWD",
+        "Return": "-0.7%",
+        "Break-even price": "50.5517",
+        "Purchase cost": "5,020 TWD",
+        "Net sale": "4,984.94 TWD",
+        "Buy / sell fees": "20 TWD / 20 TWD",
+        "Sales tax": "15.06 TWD"
+      },
+      "limits": "Estimated tax rates are 0.3%, 0.15% and 0.1% respectively. Check eligibility, price ticks and rounding with your broker.",
+      "article": "Why can a winning trade lose money?",
+      "html": "https://garbagetools.com/en/guide-stock",
+      "markdown": "https://garbagetools.com/en/articles/stock.md",
+      "reference": "https://accessibility.twse.com.tw/zh/about/company/guide.html"
+    },
+    {
+      "id": "deposit",
+      "name": "Fixed deposit",
+      "category": "Money",
+      "url": "https://garbagetools.com/en/deposit",
+      "description": "How much interest does a six-month deposit earn?",
+      "inputs": [
+        {
+          "label": "Principal",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 200000
+        },
+        {
+          "label": "Annual rate %",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 1.8
+        },
+        {
+          "label": "Months",
+          "type": "number",
+          "min": 1,
+          "max": 1200,
+          "step": "1",
+          "example": 6
+        }
+      ],
+      "exampleResult": {
+        "Maturity value": "201,800 TWD",
+        "Total interest": "1,800 TWD",
+        "Monthly average": "300 TWD"
+      },
+      "limits": "Simple interest only. Actual payment dates and early withdrawal terms depend on your bank.",
+      "article": "How much interest does a six-month deposit earn?",
+      "html": "https://garbagetools.com/en/guide-deposit",
+      "markdown": "https://garbagetools.com/en/articles/deposit.md"
+    },
+    {
+      "id": "saving",
+      "name": "Savings target",
+      "category": "Money",
+      "url": "https://garbagetools.com/en/saving",
+      "description": "Can you fund your trip in a year?",
+      "inputs": [
+        {
+          "label": "Target",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 85000
+        },
+        {
+          "label": "Current savings",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 20000
+        },
+        {
+          "label": "Months left",
+          "type": "number",
+          "min": 1,
+          "max": 1200,
+          "step": "1",
+          "example": 12
+        },
+        {
+          "label": "Planned monthly savings",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 5000
+        }
+      ],
+      "exampleResult": {
+        "Save per month": "5,417 TWD",
+        "Gap": "65,000 TWD",
+        "Projected balance": "80,000 TWD",
+        "Time needed": "13 months"
+      },
+      "limits": "Assumes no interest and equal monthly contributions.",
+      "article": "Can you fund your trip in a year?",
+      "html": "https://garbagetools.com/en/guide-saving",
+      "markdown": "https://garbagetools.com/en/articles/saving.md"
+    },
+    {
+      "id": "salary",
+      "name": "Pay converter",
+      "category": "Pay & work",
+      "url": "https://garbagetools.com/en/salary",
+      "description": "Compare monthly and hourly pay",
+      "inputs": [
+        {
+          "label": "Pay period",
+          "options": [
+            "Monthly",
+            "Hourly",
+            "Daily",
+            "Annual"
+          ],
+          "example": "Monthly"
+        },
+        {
+          "label": "Pay",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 39000
+        },
+        {
+          "label": "Hours per day",
+          "type": "number",
+          "min": 0.1,
+          "max": 24,
+          "step": "any",
+          "example": 8
+        },
+        {
+          "label": "Days per week",
+          "type": "number",
+          "min": 0.1,
+          "max": 7,
+          "step": "any",
+          "example": 5
+        }
+      ],
+      "exampleResult": {
+        "Monthly": "39,000 TWD",
+        "Hourly": "225 TWD",
+        "Daily": "1,800 TWD",
+        "Annual": "468,000 TWD"
+      },
+      "limits": "Excludes bonuses and unpaid leave. Use the overtime tool for statutory calculations.",
+      "article": "Compare monthly and hourly pay",
+      "html": "https://garbagetools.com/en/guide-salary",
+      "markdown": "https://garbagetools.com/en/articles/salary.md"
+    },
+    {
+      "id": "overtime",
+      "name": "Taiwan overtime",
+      "category": "Pay & work",
+      "url": "https://garbagetools.com/en/overtime",
+      "description": "How are three extra weekday hours paid?",
+      "inputs": [
+        {
+          "label": "Regular monthly wages",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 36000
+        },
+        {
+          "label": "Day type",
+          "options": [
+            "Weekday",
+            "Rest day",
+            "Public holiday (not moved)"
+          ],
+          "example": "Weekday"
+        },
+        {
+          "label": "Hours worked beyond normal schedule or on holiday",
+          "type": "number",
+          "min": 0,
+          "max": 12,
+          "step": "any",
+          "example": 3
+        }
+      ],
+      "exampleResult": {
+        "Additional pay": "650 TWD",
+        "Base hourly pay": "150 TWD"
+      },
+      "limits": "General eight-hour monthly schedule. Rest day hours 9–12 use 8/3. Holiday attendance up to eight hours adds a full day. Check special schedules separately.",
+      "article": "How are three extra weekday hours paid?",
+      "html": "https://garbagetools.com/en/guide-overtime",
+      "markdown": "https://garbagetools.com/en/articles/overtime.md",
+      "reference": "https://www.mol.gov.tw/1607/28162/28166/28180/81521/81529/post"
+    },
+    {
+      "id": "power",
+      "name": "Electricity cost",
+      "category": "Daily costs",
+      "url": "https://garbagetools.com/en/power",
+      "description": "What does an extra hour of air conditioning cost?",
+      "inputs": [
+        {
+          "label": "Base usage (kWh)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 110
+        },
+        {
+          "label": "Billing period",
+          "options": [
+            "One month",
+            "Two months"
+          ],
+          "example": "One month"
+        },
+        {
+          "label": "Season",
+          "options": [
+            "Current month",
+            "Summer",
+            "Other months"
+          ],
+          "example": "Summer"
+        },
+        {
+          "label": "Appliance watts",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 1000
+        },
+        {
+          "label": "Hours per day",
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "step": "any",
+          "example": 1
+        },
+        {
+          "label": "Days used",
+          "type": "number",
+          "min": 0,
+          "max": 62,
+          "step": "1",
+          "example": 30
+        }
+      ],
+      "exampleResult": {
+        "Summer base bill": "195.8 TWD",
+        "Appliance use": "30 kWh",
+        "Added cost": "68.8 TWD",
+        "Total": "264.6 TWD"
+      },
+      "limits": "Taiwan residential rates dated October 1, 2025. June through September is summer. Split mixed seasons manually. Excludes adjustments.",
+      "article": "What does an extra hour of air conditioning cost?",
+      "html": "https://garbagetools.com/en/guide-power",
+      "markdown": "https://garbagetools.com/en/articles/power.md",
+      "reference": "https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%E8%A1%A8.pdf?mediaDL=true#page=3"
+    },
+    {
+      "id": "sale",
+      "name": "Shopping discounts",
+      "category": "Daily costs",
+      "url": "https://garbagetools.com/en/sale",
+      "description": "Half off the second item or 20% off everything?",
+      "inputs": [
+        {
+          "label": "Offer",
+          "options": [
+            "All items",
+            "Second item",
+            "Buy one get one free",
+            "Threshold coupon"
+          ],
+          "example": "Second item"
+        },
+        {
+          "label": "Price per item",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 300
+        },
+        {
+          "label": "Price factor out of 10 (8.5 means 85% paid)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "step": "any",
+          "example": 5
+        },
+        {
+          "label": "Quantity including free items",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "step": "1",
+          "example": 3
+        },
+        {
+          "label": "Threshold",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 1000
+        },
+        {
+          "label": "Coupon amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 100
+        }
+      ],
+      "exampleResult": {
+        "Average per item": "250 TWD",
+        "Checkout": "750 TWD",
+        "Original": "900 TWD",
+        "Savings": "150 TWD",
+        "Price factor": "8.33 / 10"
+      },
+      "limits": "Assumes equal prices. Unpaired items stay at full price and coupons apply once.",
+      "article": "Half off the second item or 20% off everything?",
+      "html": "https://garbagetools.com/en/guide-sale",
+      "markdown": "https://garbagetools.com/en/articles/sale.md"
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel and trip costs",
+      "category": "Daily costs",
+      "url": "https://garbagetools.com/en/fuel",
+      "description": "Split a round trip fairly",
+      "inputs": [
+        {
+          "label": "One-way km",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 90
+        },
+        {
+          "label": "Trip",
+          "options": [
+            "One way",
+            "Round trip"
+          ],
+          "example": "Round trip"
+        },
+        {
+          "label": "Fuel unit",
+          "options": [
+            "km/L",
+            "L/100 km"
+          ],
+          "example": "L/100 km"
+        },
+        {
+          "label": "Consumption",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 8
+        },
+        {
+          "label": "Price per litre",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 30
+        },
+        {
+          "label": "Tolls and parking",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 168
+        },
+        {
+          "label": "People sharing",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "step": "1",
+          "example": 3
+        }
+      ],
+      "exampleResult": {
+        "Fuel cost": "432 TWD",
+        "Distance": "180 km",
+        "Fuel": "14.4 L",
+        "Trip total": "600 TWD",
+        "Each person": "200 TWD"
+      },
+      "limits": "Enter fees for the entire journey. For unequal routes enter total distance and select one way.",
+      "article": "Split a round trip fairly",
+      "html": "https://garbagetools.com/en/guide-fuel",
+      "markdown": "https://garbagetools.com/en/articles/fuel.md"
+    },
+    {
+      "id": "health",
+      "name": "Adult BMI and energy",
+      "category": "Health & family",
+      "url": "https://garbagetools.com/en/health",
+      "description": "What changes when activity increases?",
+      "inputs": [
+        {
+          "label": "Equation parameter",
+          "options": [
+            "Female",
+            "Male"
+          ],
+          "example": "Female"
+        },
+        {
+          "label": "Age",
+          "type": "number",
+          "min": 18,
+          "max": 100,
+          "step": "1",
+          "example": 30
+        },
+        {
+          "label": "Height (cm)",
+          "type": "number",
+          "min": 100,
+          "max": 250,
+          "step": "any",
+          "example": 165
+        },
+        {
+          "label": "Weight (kg)",
+          "type": "number",
+          "min": 20,
+          "max": 400,
+          "step": "any",
+          "example": 60
+        },
+        {
+          "label": "Activity",
+          "options": [
+            "Sedentary",
+            "Light",
+            "Moderate",
+            "High",
+            "Very high"
+          ],
+          "example": "Sedentary"
+        }
+      ],
+      "exampleResult": {
+        "BMI": "22.04",
+        "Reference weight": "59.89 kg",
+        "Range (upper bound excluded)": "50.37 – 65.34 kg",
+        "Resting energy": "1,320 kcal/day",
+        "Daily expenditure": "1,584 kcal"
+      },
+      "limits": "Taiwan adult BMI reference 18.5 to below 24. Mifflin–St Jeor estimates are not dietary targets or diagnoses. Not for pregnancy or breastfeeding.",
+      "article": "What changes when activity increases?",
+      "html": "https://garbagetools.com/en/guide-health",
+      "markdown": "https://garbagetools.com/en/articles/health.md",
+      "reference": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9736"
+    },
+    {
+      "id": "due",
+      "name": "Pregnancy due date",
+      "category": "Health & family",
+      "url": "https://garbagetools.com/en/due",
+      "description": "Count pregnancy weeks from the last period",
+      "inputs": [
+        {
+          "label": "First day of last period",
+          "type": "YYYY-MM-DD",
+          "example": "2026-01-01"
+        },
+        {
+          "label": "Average cycle length (days)",
+          "type": "number",
+          "min": 21,
+          "max": 45,
+          "step": "1",
+          "example": 28
+        },
+        {
+          "label": "As of",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-12"
+        }
+      ],
+      "exampleResult": {
+        "Estimated due date": "2026-10-08",
+        "Gestation": "10 weeks 0 days",
+        "Stage": "First trimester",
+        "Days to due date": "210 days"
+      },
+      "limits": "Estimated dates only. Use clinical dating for irregular cycles, uncertain dates or assisted reproduction.",
+      "article": "Count pregnancy weeks from the last period",
+      "html": "https://garbagetools.com/en/guide-due",
+      "markdown": "https://garbagetools.com/en/articles/due.md",
+      "reference": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"
+    },
+    {
+      "id": "cycle",
+      "name": "Period tracker",
+      "category": "Health & family",
+      "url": "https://garbagetools.com/en/cycle",
+      "description": "Estimate the next period from two dates",
+      "inputs": [
+        {
+          "label": "Last period start",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-29"
+        },
+        {
+          "label": "Cycle length (days)",
+          "type": "number",
+          "min": 21,
+          "max": 45,
+          "step": "1",
+          "example": 28
+        },
+        {
+          "label": "Bleeding days",
+          "type": "number",
+          "min": 1,
+          "max": 14,
+          "step": "1",
+          "example": 5
+        }
+      ],
+      "exampleResult": {
+        "Next period": "2026-04-26",
+        "Estimated ovulation": "2026-04-12",
+        "Possible fertile window": "2026-04-07 to 2026-04-13"
+      },
+      "limits": "Actual timing varies. Do not use this tool for contraception or to rule out pregnancy.",
+      "article": "Estimate the next period from two dates",
+      "html": "https://garbagetools.com/en/guide-cycle",
+      "markdown": "https://garbagetools.com/en/articles/cycle.md",
+      "reference": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"
+    },
+    {
+      "id": "vaccine",
+      "name": "Child vaccine calendar",
+      "category": "Health & family",
+      "url": "https://garbagetools.com/en/vaccine",
+      "description": "When does a baby born on the 31st reach one month?",
+      "inputs": [
+        {
+          "label": "Date of birth",
+          "type": "YYYY-MM-DD",
+          "example": "2026-01-31"
+        },
+        {
+          "label": "As of",
+          "type": "YYYY-MM-DD",
+          "example": "2026-02-28"
+        }
+      ],
+      "exampleResult": {
+        "Age": "1 month 0 days"
+      },
+      "limits": "Taiwan routine schedule estimates only. A date does not establish eligibility or completed doses. Ask a clinician about intervals and catch-up schedules.",
+      "article": "When does a baby born on the 31st reach one month?",
+      "html": "https://garbagetools.com/en/guide-vaccine",
+      "markdown": "https://garbagetools.com/en/articles/vaccine.md",
+      "reference": "https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA"
+    },
+    {
+      "id": "units",
+      "name": "Unit converter",
+      "category": "Dates & units",
+      "url": "https://garbagetools.com/en/units",
+      "description": "Why temperature needs an offset",
+      "inputs": [
+        {
+          "label": "Category",
+          "options": [
+            "Length",
+            "Weight",
+            "Area",
+            "Temperature"
+          ],
+          "example": "Length"
+        },
+        {
+          "label": "From",
+          "options": [
+            "Metres",
+            "Centimetres"
+          ],
+          "example": "Centimetres"
+        },
+        {
+          "label": "Value",
+          "type": "number",
+          "min": -1000000000,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 25.4
+        }
+      ],
+      "exampleResult": {
+        "m": "0.254",
+        "cm": "25.4",
+        "mm": "254",
+        "km": "0.000254",
+        "in": "10",
+        "ft": "0.833333333",
+        "mi": "0.000157828"
+      },
+      "limits": "One Taiwanese catty is 600 g. Area uses Taiwan ping. Temperatures cannot fall below absolute zero.",
+      "article": "Why temperature needs an offset",
+      "html": "https://garbagetools.com/en/guide-units",
+      "markdown": "https://garbagetools.com/en/articles/units.md"
+    },
+    {
+      "id": "roc",
+      "name": "Taiwan calendar",
+      "category": "Dates & units",
+      "url": "https://garbagetools.com/en/roc",
+      "description": "Convert ROC years to Gregorian years",
+      "inputs": [
+        {
+          "label": "Gregorian date for month and day",
+          "type": "YYYY-MM-DD",
+          "example": "2026-01-01"
+        },
+        {
+          "label": "Year source",
+          "options": [
+            "Use date",
+            "Use ROC year"
+          ],
+          "example": "Use ROC year"
+        },
+        {
+          "label": "ROC year",
+          "type": "number",
+          "min": 1,
+          "max": 8088,
+          "step": "1",
+          "example": 115
+        }
+      ],
+      "exampleResult": {
+        "Gregorian": "2026-01-01",
+        "ROC": "115 / 01-01",
+        "Zodiac animal": "Snake",
+        "Star sign": "Capricorn"
+      },
+      "limits": "Supported years 1901–2100. Check leap days. Western signs use approximate calendar boundaries.",
+      "article": "Convert ROC years to Gregorian years",
+      "html": "https://garbagetools.com/en/guide-roc",
+      "markdown": "https://garbagetools.com/en/articles/roc.md"
+    },
+    {
+      "id": "age",
+      "name": "Age and elapsed days",
+      "category": "Dates & units",
+      "url": "https://garbagetools.com/en/age",
+      "description": "Count nights versus days",
+      "inputs": [
+        {
+          "label": "Birth or start date",
+          "type": "YYYY-MM-DD",
+          "example": "2026-05-01"
+        },
+        {
+          "label": "End date",
+          "type": "YYYY-MM-DD",
+          "example": "2026-05-04"
+        }
+      ],
+      "exampleResult": {
+        "Age": "0 years 0 months 3 days",
+        "Elapsed": "3 days",
+        "Inclusive": "4 days",
+        "Weeks": "0 weeks 3 days"
+      },
+      "limits": "Month-end dates clamp to the final available day.",
+      "article": "Count nights versus days",
+      "html": "https://garbagetools.com/en/guide-age",
+      "markdown": "https://garbagetools.com/en/articles/age.md"
+    },
+    {
+      "id": "pet",
+      "name": "Pet age",
+      "category": "Dates & units",
+      "url": "https://garbagetools.com/en/pet",
+      "description": "Compare a cat and a large dog at four and a half",
+      "inputs": [
+        {
+          "label": "Pet",
+          "options": [
+            "Cat",
+            "Small dog",
+            "Medium dog",
+            "Large dog",
+            "Giant dog"
+          ],
+          "example": "Cat"
+        },
+        {
+          "label": "Years",
+          "type": "number",
+          "min": 0,
+          "max": 45,
+          "step": "1",
+          "example": 4
+        },
+        {
+          "label": "Additional months",
+          "type": "number",
+          "min": 0,
+          "max": 11,
+          "step": "1",
+          "example": 6
+        }
+      ],
+      "exampleResult": {
+        "Human equivalent": "34 years",
+        "Age in months": "54 months"
+      },
+      "limits": "A playful comparison only. Give your vet the actual birth date and medical history.",
+      "article": "Compare a cat and a large dog at four and a half",
+      "html": "https://garbagetools.com/en/guide-pet",
+      "markdown": "https://garbagetools.com/en/articles/pet.md"
+    },
+    {
+      "id": "workdays",
+      "name": "Working days",
+      "category": "Dates & units",
+      "url": "https://garbagetools.com/en/workdays",
+      "description": "How many days are left before a deadline?",
+      "inputs": [
+        {
+          "label": "Start date",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-02"
+        },
+        {
+          "label": "End date",
+          "type": "YYYY-MM-DD",
+          "example": "2026-03-08"
+        },
+        {
+          "label": "Counting",
+          "options": [
+            "Include both dates",
+            "Exclude start"
+          ],
+          "example": "Include both dates"
+        },
+        {
+          "label": "Additional weekday holidays",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "step": "1",
+          "example": 0
+        }
+      ],
+      "exampleResult": {
+        "Working days": "5 days",
+        "Weekend days": "2 days",
+        "Calendar days": "7 days"
+      },
+      "limits": "Taiwan holidays and make-up days are not loaded automatically. Check your work calendar.",
+      "article": "How many days are left before a deadline?",
+      "html": "https://garbagetools.com/en/guide-workdays",
+      "markdown": "https://garbagetools.com/en/articles/workdays.md"
+    },
+    {
+      "id": "amount",
+      "name": "Chinese cheque amount",
+      "category": "Dates & units",
+      "url": "https://garbagetools.com/en/amount",
+      "description": "Write cents in traditional Chinese",
+      "inputs": [
+        {
+          "label": "Amount in NT dollars",
+          "type": "number",
+          "min": 0,
+          "max": 999999999999.99,
+          "step": "0.01",
+          "example": 12005.06
+        }
+      ],
+      "exampleResult": {
+        "Traditional Chinese": "壹萬貳仟零伍元零陸分",
+        "Amount": "12,005.06 TWD"
+      },
+      "limits": "The Chinese result is intentional. Check the required format with the receiving institution.",
+      "article": "Write cents in traditional Chinese",
+      "html": "https://garbagetools.com/en/guide-amount",
+      "markdown": "https://garbagetools.com/en/articles/amount.md"
+    },
+    {
+      "id": "area",
+      "name": "Square metres to ping",
+      "category": "Dates & units",
+      "url": "https://garbagetools.com/en/area",
+      "description": "Measure an L-shaped room in ping",
+      "inputs": [
+        {
+          "label": "Area (m²)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any",
+          "example": 15
+        }
+      ],
+      "exampleResult": {
+        "Area": "4.54 ping"
+      },
+      "limits": "For flooring, measure usable space. Registered area may include shared facilities.",
+      "article": "Measure an L-shaped room in ping",
+      "html": "https://garbagetools.com/en/guide-area",
+      "markdown": "https://garbagetools.com/en/articles/area.md"
+    }
+  ]
+}
