@@ -11,7 +11,7 @@ function calculate(id,v){
  let [a,b,c,d,e,f,g]=v;
  if(id==='mortgage-grace')return mortgage(a,b,c,d);
  if(id==='weekday-overtime'){let r=a/240;return {hourly:r,first:Math.min(b,2)*r*4/3,second:Math.max(0,b-2)*r*5/3,total:r*(Math.min(b,2)*4/3+Math.max(0,b-2)*5/3)}}
- if(id==='ac-extra'){let rates=c?[1.78,2.55,3.8,5.14,6.44,8.86]:[1.78,2.26,3.13,4.24,5.27,7.03];let cost=x=>[120,210,170,200,300,Infinity].reduce((s,w,i)=>{let q=Math.min(x,w*b);x-=q;return s+q*rates[i]},0);let k=d*e*f/1000;return {kwh:k,before:cost(a),added:cost(a+k)-cost(a),total:cost(a+k)}}
+ if(id==='ac-extra'){let rates=c?[1.78,2.55,3.8,5.14,6.44,8.86]:[1.78,2.26,3.13,4.24,5.27,7.03];let cost=x=>[120,210,170,200,300,Infinity].reduce((s,w,i)=>{let q=Math.min(x,w*(b+1));x-=q;return s+q*rates[i]},0);let k=d*e*f/1000;return {kwh:k,before:cost(a),added:cost(a+k)-cost(a),total:cost(a+k)}}
  if(id==='stock-breakeven'){let [price,shares,feeRate,discount,min,tax]=v;let f=feeRate*discount/100,t=tax/100;if(f+t>=1)throw 'rate';let buy=price*shares+Math.max(min,price*shares*f);let target=Math.max((buy+min)/(1-t),buy/(1-t-f))/shares;return {buy,breakEven:target,buyFee:buy-price*shares}}
  if(id==='roc-year'){let [year,mode]=v;let roc=mode?year-1911:year,ad=mode?year:year+1911;if(roc<1||ad>9999)throw 'year';return {roc,ad}}
  if(id==='deposit-months'){let interest=a*b*c/1200;return {interest,monthly:a*b/1200,total:a+interest}}
