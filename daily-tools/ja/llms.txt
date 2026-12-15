@@ -1,0 +1,24 @@
+# GarbageTools 日本語
+
+https://garbagetools.com/ja/tools.json
+- 住宅ローン返済計算 https://garbagetools.com/ja/articles/mortgage.md
+- 複利・積立計算 https://garbagetools.com/ja/articles/compound.md
+- 台湾株の売買費用 https://garbagetools.com/ja/articles/stock.md
+- 定期預金利息 https://garbagetools.com/ja/articles/deposit.md
+- 貯蓄目標計算 https://garbagetools.com/ja/articles/saving.md
+- 給与換算 https://garbagetools.com/ja/articles/salary.md
+- 台湾の残業代 https://garbagetools.com/ja/articles/overtime.md
+- 住宅電気料金 https://garbagetools.com/ja/articles/power.md
+- 割引計算 https://garbagetools.com/ja/articles/sale.md
+- 旅行の燃料費 https://garbagetools.com/ja/articles/fuel.md
+- 成人BMI・消費熱量 https://garbagetools.com/ja/articles/health.md
+- 出産予定日・妊娠週数 https://garbagetools.com/ja/articles/due.md
+- 月経周期・排卵予測 https://garbagetools.com/ja/articles/cycle.md
+- 乳幼児ワクチン時期 https://garbagetools.com/ja/articles/vaccine.md
+- 単位換算 https://garbagetools.com/ja/articles/units.md
+- 台湾の民国暦・西暦 https://garbagetools.com/ja/articles/roc.md
+- 年齢・日数計算 https://garbagetools.com/ja/articles/age.md
+- ペット年齢換算 https://garbagetools.com/ja/articles/pet.md
+- 営業日・平日数 https://garbagetools.com/ja/articles/workdays.md
+- 台湾の金額漢数字 https://garbagetools.com/ja/articles/amount.md
+- 坪・平方メートル換算 https://garbagetools.com/ja/articles/area.md
