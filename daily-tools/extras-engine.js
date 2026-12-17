@@ -56,7 +56,7 @@ function calculate(id,v){
  if(id==='otoshidama'){let total=a*3000+b*5000+c*10000;return {totalYen:total}}
  if(id==='jp-bonus-net'){let social=a*0.15,tax=(a-social)*(b/100);return {socialIns:social,incomeTax:tax,netPay:a-social-tax}}
  if(id==='jp-moving-cost'){let total=a*(1+b+c+d)+e;return {initialTotal:total,ratioToRent:a?total/a:0}}
- if(id==='jp-medical-tax'){let threshold=c<2000000?Math.min(100000,c*0.05):100000,ded=Math.min(2000000,Math.max(0,a-b-threshold)),saved=ded*(d/100);return {deductible:ded,taxSaved:saved,threshold}}
+ if(id==='jp-medical-tax'){let threshold=d<2000000?Math.min(100000,d*0.05):100000,ded=Math.min(2000000,Math.max(0,a-b-threshold)),saved=ded*(c/100);return {deductible:ded,taxSaved:saved,threshold}}
  if(id==='hydration-calc'){let base=a*35,extra=b*500,ml=base+extra;return {dailyMl:ml,dailyLiters:ml/1000}}
  if(id==='us-sales-tax'){let disc=a*(1-b/100),tax=disc*(c/100);return {discountedPrice:disc,salesTax:tax,finalTotal:disc+tax}}
  if(id==='tip-split'){let tip=a*(b/100),total=a+tip;return {tipAmount:tip,totalWithTip:total,perPerson:c?total/c:total}}
