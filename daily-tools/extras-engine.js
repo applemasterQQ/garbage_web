@@ -43,6 +43,36 @@ function calculate(id,v){
  if(id==='roas-roi'){let rev=a*b,roas=a?rev/a:0,net=rev*(c/100)-a;return {revenue:rev,roas,netProfit:net}}
  if(id==='gpa-converter'){let g4=a>=80?4:a>=70?3:a>=60?2:a>=50?1:0,g43=a>=90?4.3:a>=85?4:a>=80?3.7:a>=77?3.3:a>=73?3:a>=70?2.7:a>=67?2.3:a>=63?2:a>=60?1.7:a>=50?1:0;return {gpa4:g4,gpa43:g43}}
  if(id==='study-planner'){let rem=Math.max(0,a-b),daily=c?rem/c:0;return {remaining:rem,perDay:daily}}
+ if(id==='gift-exchange'){let total=a*b+c,per=b?total/b:0;return {totalBudget:total,perPerson:per}}
+ if(id==='year-end-bonus'){let wh=a>=b?a*0.05:0;return {withheld:wh,netBonus:a-wh}}
+ if(id==='red-envelope'){let total=a*b+c*d;return {totalRed:total,bills1000:Math.floor(total/1000),bills100:Math.ceil((total%1000)/100)}}
+ if(id==='cny-leave-planner'){let total=a+b;return {totalDaysOff:total,efficiency:b?total/b:total}}
+ if(id==='income-tax-tw'){let net=Math.max(0,a-b-c);let tax=net<=590000?net*0.05:net<=1330000?net*0.12-41300:net<=2660000?net*0.20-147700:net<=4980000?net*0.30-413700:net*0.40-911700;return {taxableIncome:net,estimatedTax:tax,effectiveRate:a?tax/a*100:0}}
+ if(id==='dehumidifier-cost'){let kwh=(a*b*c)/1000;return {kwh,elecCost:kwh*d}}
+ if(id==='bbq-calculator'){let meat=(a*300+b*150)/1000,total=a*c+b*d,people=a+b;return {meatKg:meat,totalCost:total,perPerson:people?total/people:0}}
+ if(id==='promo-cashback'){let blocks=b?Math.floor(a/b):0,voucher=blocks*c,cardBack=a*(d/100),net=Math.max(0,a-voucher-cardBack);return {voucher,cardBack,netSpend:net,effectiveDiscount:a?net/a*10:10}}
+ if(id==='nhi-premium'){let fee=a>=b?Math.min(a,10000000)*0.0211:0;return {nhiFee:fee,netReceived:a-fee}}
+ if(id==='furusato-nozei'){let mult=b===0?0.014:b===1?0.012:0.010;let limit=Math.max(0,(a-2000000)*mult+15000);return {furusatoLimit:limit,selfBurden:2000}}
+ if(id==='otoshidama'){let total=a*3000+b*5000+c*10000;return {totalYen:total}}
+ if(id==='jp-bonus-net'){let social=a*0.15,tax=(a-social)*(b/100);return {socialIns:social,incomeTax:tax,netPay:a-social-tax}}
+ if(id==='jp-moving-cost'){let total=a*(1+b+c+d)+e;return {initialTotal:total,ratioToRent:a?total/a:0}}
+ if(id==='jp-medical-tax'){let ded=Math.max(0,a-b-100000),saved=ded*(c/100);return {deductible:ded,taxSaved:saved}}
+ if(id==='hydration-calc'){let base=a*35,extra=b*500,ml=base+extra;return {dailyMl:ml,dailyLiters:ml/1000}}
+ if(id==='us-sales-tax'){let disc=a*(1-b/100),tax=disc*(c/100);return {discountedPrice:disc,salesTax:tax,finalTotal:disc+tax}}
+ if(id==='tip-split'){let tip=a*(b/100),total=a+tip;return {tipAmount:tip,totalWithTip:total,perPerson:c?total/c:total}}
+ if(id==='us-401k'){let emp=a*(b/100),match=a*(Math.min(b,c)/100),saved=emp*(d/100);return {employeeContrib:emp,employerMatch:match,totalAnnual:emp+match,taxSaved:saved}}
+ if(id==='us-federal-tax'){let std=b?29200:14600,taxable=Math.max(0,a-std);let tax=taxable<=11600?taxable*0.1:taxable<=47150?1160+(taxable-11600)*0.12:taxable<=100525?5426+(taxable-47150)*0.22:17168.5+(taxable-100525)*0.24;return {taxableIncome:taxable,estFedTax:tax,effectiveRate:a?tax/a*100:0}}
+ if(id==='us-road-trip'){let gal=b?a/b:0,cost=gal*c;return {gallons:gal,fuelCost:cost,perPerson:d?cost/d:cost}}
+ if(id==='student-loan'){let r=b/1200,n=c*12,pmt=r?a*r/(1-Math.pow(1+r,-n)):a/n,total=pmt*n;return {monthlyPay:pmt,totalInterest:total-a,totalPay:total}}
+ if(id==='in-gst'){let gst=c?a-a/(1+b/100):a*(b/100),net=c?a-gst:a,gross=c?a:a+gst;return {netAmount:net,gstAmount:gst,grossAmount:gross}}
+ if(id==='in-emi'){let r=b/1200,n=c*12,emi=r?a*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):a/n,total=emi*n;return {monthlyEmi:emi,totalInterest:total-a,totalPayable:total}}
+ if(id==='in-sip'){let r=b/1200,n=c*12,fv=r?a*((Math.pow(1+r,n)-1)/r)*(1+r):a*n,inv=a*n;return {investedAmt:inv,estReturns:fv-inv,totalValue:fv}}
+ if(id==='uk-vat'){let vat=c?a-a/(1+b/100):a*(b/100),net=c?a-vat:a,gross=c?a:a+vat;return {netAmount:net,vatAmount:vat,grossAmount:gross}}
+ if(id==='uk-isa'){let r=b/100,fv=r?a*(Math.pow(1+r,c)-1)/r*(1+r):a*c,inv=a*c;return {investedAmt:inv,taxFreeGain:fv-inv,totalValue:fv}}
+ if(id==='au-super'){let sup=a*(b/100);return {annualSuper:sup,monthlySuper:sup/12,totalPkg:a+sup}}
+ if(id==='au-gst'){let gst=c?a-a/1.1:a*0.1,net=c?a-gst:a,gross=c?a:a+gst;return {netAmount:net,gstAmount:gst,grossAmount:gross}}
+ if(id==='ca-tfsa'){let r=b/100,fv=r?a*(Math.pow(1+r,c)-1)/r*(1+r):a*c,inv=a*c;return {investedAmt:inv,taxFreeGain:fv-inv,totalValue:fv}}
+ if(id==='ca-rrsp'){let refund=a*(b/100);return {rrspContrib:a,estRefund:refund,netCost:a-refund}}
  return {};
 }
 function hira(s){return s.normalize('NFKC').replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
