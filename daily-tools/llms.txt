@@ -91,3 +91,7 @@
 [English](https://garbagetools.com/en/llms.txt)
 
 `https://garbagetools.com/extras/holiday-image-localizer` — 節慶圖片在地化企劃器
+
+
+[Español](https://garbagetools.com/es/llms.txt)
+[Português brasileiro](https://garbagetools.com/pt/llms.txt)

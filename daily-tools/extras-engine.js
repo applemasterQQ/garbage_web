@@ -33,6 +33,7 @@ function calculate(id,v){
  if(id==='car-loan'){let loan=Math.max(0,a-b),r=c/1200,n=d*12,pmt=r?loan*r/(1-Math.pow(1+r,-n)):loan/n,totalPay=pmt*n;return {loanAmount:loan,monthlyPay:pmt,totalInterest:totalPay-loan,totalPay}}
  if(id==='shopee-fee'){let fee=a*(c/100)+d,profit=a-b-fee,margin=a?profit/a*100:0;return {platformFee:fee,netProfit:profit,netMargin:margin}}
  if(id==='currency-split'){let twd=a*b,per=twd/c;return {totalHome:twd,perPerson:per}}
+ if(id==='br-13-salary'){let months=Math.min(12,Math.max(0,b)),gross=a*months/12,remaining=Math.max(0,gross-c),net=Math.max(0,remaining-d-e);return {eligibleGross:gross,remainingGross:remaining,estimatedNetRemainder:net}}
  if(id==='luggage-allowance'){let lb=a*2.20462,sumCm=b+c+d,sumIn=sumCm/2.54;return {pounds:lb,totalCm:sumCm,totalIn:sumIn}}
  if(id==='timezone-planner'){let diff=c-b,dest=(a+diff+24)%24;return {hourDiff:diff,destHour:dest}}
  if(id==='credit-installment'){let total=a+b,rate=a?(b/a)*(12/c)*100:0;return {monthlyPay:total/c,totalPay:total,approxApr:rate}}
@@ -52,9 +53,9 @@ function calculate(id,v){
  if(id==='bbq-calculator'){let meat=(a*300+b*150)/1000,total=a*c+b*d,people=a+b;return {meatKg:meat,totalCost:total,perPerson:people?total/people:0}}
  if(id==='promo-cashback'){let blocks=b?Math.floor(a/b):0,voucher=blocks*c,cardBack=a*(d/100),net=Math.max(0,a-voucher-cardBack);return {voucher,cardBack,netSpend:net,effectiveDiscount:a?net/a*10:10}}
  if(id==='nhi-premium'){let fee=a>=b?Math.min(a,10000000)*0.0211:0;return {nhiFee:fee,netReceived:a-fee}}
- if(id==='furusato-nozei'){let mult=b===0?0.014:b===1?0.012:0.010;let limit=Math.max(0,(a-2000000)*mult+15000);return {furusatoLimit:limit,selfBurden:2000}}
+ if(id==='furusato-nozei'){let base=Math.max(0,Math.min(a*0.4,(b*0.2)/(0.9-(c/100)*1.021)));return {furusatoLimit:base+2000,selfBurden:2000}}
  if(id==='otoshidama'){let total=a*3000+b*5000+c*10000;return {totalYen:total}}
- if(id==='jp-bonus-net'){let social=a*0.15,tax=(a-social)*(b/100);return {socialIns:social,incomeTax:tax,netPay:a-social-tax}}
+ if(id==='jp-bonus-net'){let social=a*(c/100),tax=(a-social)*(b/100);return {socialIns:social,incomeTax:tax,netPay:a-social-tax}}
  if(id==='jp-moving-cost'){let total=a*(1+b+c+d)+e;return {initialTotal:total,ratioToRent:a?total/a:0}}
  if(id==='jp-medical-tax'){let threshold=d<2000000?Math.min(100000,d*0.05):100000,ded=Math.min(2000000,Math.max(0,a-b-threshold)),saved=ded*(c/100);return {deductible:ded,taxSaved:saved,threshold}}
  if(id==='hydration-calc'){let base=a*35,extra=b*500,ml=base+extra;return {dailyMl:ml,dailyLiters:ml/1000}}

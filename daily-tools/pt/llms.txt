@@ -1,0 +1,13 @@
+# GarbageTools em português do Brasil
+
+> Calculadoras públicas em português do Brasil. Os cálculos são processados no navegador; consulte as premissas e limitações de cada ferramenta.
+
+## Ferramentas
+- [Todas as ferramentas](https://garbagetools.com/pt/toolbox)
+- [Décimo terceiro salário](https://garbagetools.com/pt/extras/br-13-salary): estimativa proporcional com adiantamento e descontos informados.
+- [Divisor de despesas de viagem](https://garbagetools.com/pt/extras/currency-split): conversão de moeda e divisão entre pessoas.
+- [Comparador de descontos](https://garbagetools.com/pt/extras/discount-compare): comparação de duas ofertas de compra.
+
+## Dados estruturados
+- [Ferramentas, exemplos e limites](https://garbagetools.com/pt/tools.json)
+- [Privacidade](https://garbagetools.com/pt/privacy)
