@@ -26,6 +26,23 @@ function calculate(id,v){
  if(id==='compound-interest'){let r=c/1200,n=d*12,fv=r?a*Math.pow(1+r,n)+b*(Math.pow(1+r,n)-1)/r:a+b*n,tc=a+b*n;return {futureValue:fv,totalContrib:tc,totalInterest:fv-tc}}
  if(id==='gross-margin'){let p=b-a;return {profit:p,margin:b?p/b*100:0,markup:a?p/a*100:0}}
  if(id==='bmi-tdee'){let h=b/100,bmi=a/(h*h),bmr=10*a+6.25*b-5*c+(d?-161:5),mult=[1.2,1.375,1.55,1.725,1.9][e]||1.2;return {bmi,bmr,tdee:bmr*mult}}
+ if(id==='ac-btu'){let mult=1+(b?0.2:0)+(c?0.15:0),kw=a*0.58*mult,btu=kw*3412.14,ton=kw/2.8;return {kw,btu,ton}}
+ if(id==='jp-era'){const eras=[[2019,0],[1989,1],[1926,2]];if(b===0){let e=eras.find(x=>a>=x[0]);if(!e)throw 'era';return {ad:a,eraYear:a-e[0]+1}}let base=eras[c]?eras[c][0]:2019;return {ad:base+a-1,eraYear:a}}
+ if(id==='tax-refund'){let net=a/(1+b/100),tax=a-net,fee=a*(c/100),refund=Math.max(0,tax-fee);return {netPrice:net,taxAmount:tax,refundAmount:refund,finalCost:a-refund}}
+ if(id==='rent-vs-buy'){let loan=a*(1-b/100),r=c/1200,n=d*12,pmt=r?loan*r/(1-Math.pow(1+r,-n)):loan/n,buyTotal=a*(b/100)+pmt*n,rentTotal=e*n;return {monthlyMortgage:pmt,buyTotal,rentTotal,diff:buyTotal-rentTotal}}
+ if(id==='car-loan'){let loan=Math.max(0,a-b),r=c/1200,n=d*12,pmt=r?loan*r/(1-Math.pow(1+r,-n)):loan/n,totalPay=pmt*n;return {loanAmount:loan,monthlyPay:pmt,totalInterest:totalPay-loan,totalPay}}
+ if(id==='shopee-fee'){let fee=a*(c/100)+d,profit=a-b-fee,margin=a?profit/a*100:0;return {platformFee:fee,netProfit:profit,netMargin:margin}}
+ if(id==='currency-split'){let twd=a*b,per=twd/c;return {totalHome:twd,perPerson:per}}
+ if(id==='luggage-allowance'){let lb=a*2.20462,sumCm=b+c+d,sumIn=sumCm/2.54;return {pounds:lb,totalCm:sumCm,totalIn:sumIn}}
+ if(id==='timezone-planner'){let diff=c-b,dest=(a+diff+24)%24;return {hourDiff:diff,destHour:dest}}
+ if(id==='credit-installment'){let total=a+b,rate=a?(b/a)*(12/c)*100:0;return {monthlyPay:total/c,totalPay:total,approxApr:rate}}
+ if(id==='cbm-shipping'){let cbm=(a*b*c)/1000000,volAir=(a*b*c)/6000,billable=Math.max(d,volAir);return {cbm,volWeight:volAir,billableWeight:billable}}
+ if(id==='paint-flooring'){let sqm=a/0.3025,litres=(sqm*b)/10*(1+c/100);return {sqm,paintLitres:litres}}
+ if(id==='tpass-compare'){let mCost=a*b*c,diff=mCost-d;return {monthlyCommute:mCost,savings:diff}}
+ if(id==='ev-vs-gas'){let ev=(a/b)*c,gas=(a/d)*e;return {evCost:ev,gasCost:gas,savings:gas-ev}}
+ if(id==='roas-roi'){let rev=a*b,roas=a?rev/a:0,net=rev*(c/100)-a;return {revenue:rev,roas,netProfit:net}}
+ if(id==='gpa-converter'){let g4=a>=80?4:a>=70?3:a>=60?2:a>=50?1:0,g43=a>=90?4.3:a>=85?4:a>=80?3.7:a>=77?3.3:a>=73?3:a>=70?2.7:a>=67?2.3:a>=63?2:a>=60?1.7:a>=50?1:0;return {gpa4:g4,gpa43:g43}}
+ if(id==='study-planner'){let rem=Math.max(0,a-b),daily=c?rem/c:0;return {remaining:rem,perDay:daily}}
  return {};
 }
 function hira(s){return s.normalize('NFKC').replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
