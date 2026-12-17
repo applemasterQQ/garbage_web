@@ -47,7 +47,7 @@ function calculate(id,v){
  if(id==='year-end-bonus'){let wh=a>=b?a*0.05:0;return {withheld:wh,netBonus:a-wh}}
  if(id==='red-envelope'){let total=a*b+c*d;return {totalRed:total,bills1000:Math.floor(total/1000),bills100:Math.ceil((total%1000)/100)}}
  if(id==='cny-leave-planner'){let total=a+b;return {totalDaysOff:total,efficiency:b?total/b:total}}
- if(id==='income-tax-tw'){let net=Math.max(0,a-b-c);let tax=net<=590000?net*0.05:net<=1330000?net*0.12-41300:net<=2660000?net*0.20-147700:net<=4980000?net*0.30-413700:net*0.40-911700;return {taxableIncome:net,estimatedTax:tax,effectiveRate:a?tax/a*100:0}}
+ if(id==='income-tax-tw'){let net=Math.max(0,a-b-c);let tax=net<=610000?net*0.05:net<=1380000?net*0.12-30500:net<=2770000?net*0.20-122900:net<=5190000?net*0.30-400900:net*0.40-1126900;return {taxableIncome:net,estimatedTax:tax,effectiveRate:a?tax/a*100:0}}
  if(id==='dehumidifier-cost'){let kwh=(a*b*c)/1000;return {kwh,elecCost:kwh*d}}
  if(id==='bbq-calculator'){let meat=(a*300+b*150)/1000,total=a*c+b*d,people=a+b;return {meatKg:meat,totalCost:total,perPerson:people?total/people:0}}
  if(id==='promo-cashback'){let blocks=b?Math.floor(a/b):0,voucher=blocks*c,cardBack=a*(d/100),net=Math.max(0,a-voucher-cardBack);return {voucher,cardBack,netSpend:net,effectiveDiscount:a?net/a*10:10}}
@@ -56,12 +56,12 @@ function calculate(id,v){
  if(id==='otoshidama'){let total=a*3000+b*5000+c*10000;return {totalYen:total}}
  if(id==='jp-bonus-net'){let social=a*0.15,tax=(a-social)*(b/100);return {socialIns:social,incomeTax:tax,netPay:a-social-tax}}
  if(id==='jp-moving-cost'){let total=a*(1+b+c+d)+e;return {initialTotal:total,ratioToRent:a?total/a:0}}
- if(id==='jp-medical-tax'){let ded=Math.max(0,a-b-100000),saved=ded*(c/100);return {deductible:ded,taxSaved:saved}}
+ if(id==='jp-medical-tax'){let threshold=c<2000000?Math.min(100000,c*0.05):100000,ded=Math.min(2000000,Math.max(0,a-b-threshold)),saved=ded*(d/100);return {deductible:ded,taxSaved:saved,threshold}}
  if(id==='hydration-calc'){let base=a*35,extra=b*500,ml=base+extra;return {dailyMl:ml,dailyLiters:ml/1000}}
  if(id==='us-sales-tax'){let disc=a*(1-b/100),tax=disc*(c/100);return {discountedPrice:disc,salesTax:tax,finalTotal:disc+tax}}
  if(id==='tip-split'){let tip=a*(b/100),total=a+tip;return {tipAmount:tip,totalWithTip:total,perPerson:c?total/c:total}}
- if(id==='us-401k'){let emp=a*(b/100),match=a*(Math.min(b,c)/100),saved=emp*(d/100);return {employeeContrib:emp,employerMatch:match,totalAnnual:emp+match,taxSaved:saved}}
- if(id==='us-federal-tax'){let std=b?29200:14600,taxable=Math.max(0,a-std);let tax=taxable<=11600?taxable*0.1:taxable<=47150?1160+(taxable-11600)*0.12:taxable<=100525?5426+(taxable-47150)*0.22:17168.5+(taxable-100525)*0.24;return {taxableIncome:taxable,estFedTax:tax,effectiveRate:a?tax/a*100:0}}
+ if(id==='us-401k'){let requested=a*(b/100),limit=e===1?25500:24500,emp=Math.min(requested,limit),match=a*(Math.min(b,c)/100),saved=emp*(d/100);return {employeeContrib:emp,employerMatch:match,totalAnnual:emp+match,taxSaved:saved,contributionLimit:limit,overLimit:Math.max(0,requested-limit)}}
+ if(id==='us-federal-tax'){let std=b?32200:16100,taxable=Math.max(0,a-std),brackets=b?[[24800,.10,0],[100800,.12,2480],[211400,.22,11600],[403550,.24,35932],[512450,.32,82048],[768700,.35,116896],[Infinity,.37,206583.5]]:[[12400,.10,0],[50400,.12,1240],[105700,.22,5800],[201775,.24,17966],[256225,.32,41024],[640600,.35,58448],[Infinity,.37,192979.25]];let tax=0;for(let i=brackets.length-1;i>=0;i--){if(taxable>brackets[i][0]){tax=brackets[i][2]+(taxable-brackets[i][0])*brackets[i][1];break}}return {taxableIncome:taxable,estFedTax:tax,effectiveRate:a?tax/a*100:0}}
  if(id==='us-road-trip'){let gal=b?a/b:0,cost=gal*c;return {gallons:gal,fuelCost:cost,perPerson:d?cost/d:cost}}
  if(id==='student-loan'){let r=b/1200,n=c*12,pmt=r?a*r/(1-Math.pow(1+r,-n)):a/n,total=pmt*n;return {monthlyPay:pmt,totalInterest:total-a,totalPay:total}}
  if(id==='in-gst'){let gst=c?a-a/(1+b/100):a*(b/100),net=c?a-gst:a,gross=c?a:a+gst;return {netAmount:net,gstAmount:gst,grossAmount:gross}}
@@ -71,7 +71,7 @@ function calculate(id,v){
  if(id==='uk-isa'){let r=b/100,fv=r?a*(Math.pow(1+r,c)-1)/r*(1+r):a*c,inv=a*c;return {investedAmt:inv,taxFreeGain:fv-inv,totalValue:fv}}
  if(id==='au-super'){let sup=a*(b/100);return {annualSuper:sup,monthlySuper:sup/12,totalPkg:a+sup}}
  if(id==='au-gst'){let gst=c?a-a/1.1:a*0.1,net=c?a-gst:a,gross=c?a:a+gst;return {netAmount:net,gstAmount:gst,grossAmount:gross}}
- if(id==='ca-tfsa'){let r=b/100,fv=r?a*(Math.pow(1+r,c)-1)/r*(1+r):a*c,inv=a*c;return {investedAmt:inv,taxFreeGain:fv-inv,totalValue:fv}}
+ if(id==='ca-tfsa'){let r=b/100,fv=r?a*(Math.pow(1+r,c)-1)/r*(1+r):a*c,inv=a*c,annualLimit=d===1?7500:7000;return {investedAmt:inv,taxFreeGain:fv-inv,totalValue:fv,annualLimit}}
  if(id==='ca-rrsp'){let refund=a*(b/100);return {rrspContrib:a,estRefund:refund,netCost:a-refund}}
  return {};
 }
