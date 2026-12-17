@@ -89,3 +89,5 @@
 - [加拿大 RRSP 退稅節稅試算](https://garbagetools.com/extras/ca-rrsp)
 
 [English](https://garbagetools.com/en/llms.txt)
+
+`https://garbagetools.com/extras/holiday-image-localizer` — 節慶圖片在地化企劃器

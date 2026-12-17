@@ -22,3 +22,4 @@ https://garbagetools.com/ja/tools.json
 - 営業日・平日数 https://garbagetools.com/ja/articles/workdays.md
 - 台湾の金額漢数字 https://garbagetools.com/ja/articles/amount.md
 - 坪・平方メートル換算 https://garbagetools.com/ja/articles/area.md
+`https://garbagetools.com/ja/extras/holiday-image-localizer` — 季節画像のローカライズ企画

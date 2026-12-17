@@ -22,3 +22,4 @@ https://garbagetools.com/en/tools.json
 - [How many days are left before a deadline?](https://garbagetools.com/en/articles/workdays.md)
 - [Write cents in traditional Chinese](https://garbagetools.com/en/articles/amount.md)
 - [Measure an L-shaped room in ping](https://garbagetools.com/en/articles/area.md)
+`https://garbagetools.com/en/extras/holiday-image-localizer` — Holiday image localization planner
