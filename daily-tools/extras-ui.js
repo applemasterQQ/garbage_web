@@ -1,11 +1,11 @@
 
 const cfg=JSON.parse(document.querySelector('#tool-config').textContent),form=document.querySelector('#tool-form'),out=document.querySelector('#tool-results'),status=document.querySelector('#tool-status'),L=cfg.labels;
-const lang=cfg.lang,locale=cfg.locale||(['zh-TW','en','ja-JP','es','pt-BR'][lang]||'en'),number=new Intl.NumberFormat(locale,{maximumFractionDigits:6}),storeKey='gt_tool_'+cfg.id;
+const lang=cfg.lang,locale=cfg.locale||(['zh-TW','en','ja-JP','es','pt-BR'][lang]||'en'),number=new Intl.NumberFormat(locale,{maximumFractionDigits:6}),storeKey='gt_tool_'+cfg.id+'_'+locale;
 const money=new Intl.NumberFormat(locale,{style:'currency',currency:cfg.currency||'USD',maximumFractionDigits:2});
 function loadSaved(){try{return JSON.parse(localStorage.getItem(storeKey)||'null')}catch{return null}}
 function saveState(v){try{localStorage.setItem(storeKey,JSON.stringify(v))}catch{}}
 function show(values){out.replaceChildren();for(let [key,value] of Object.entries(values)){let row=document.createElement('span'),strong=document.createElement('strong');row.append(L[key]||key);strong.textContent=typeof value==='number'?(['roc','ad'].includes(key)?String(value):(cfg.currencyKeys||[]).includes(key)?money.format(value):number.format(value)):value;row.append(strong);out.append(row)}}
-function dateAt(offset){return new Date(Date.now()+28800000+offset*86400000).toISOString().slice(0,10)}
+function dateAt(offset){const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function addField(field){let [key,val,min,max,step,opts]=field;let label=document.createElement('label');label.append(L[key]||key);let el;
 if(opts){el=document.createElement('select');opts.forEach((o,i)=>{let opt=document.createElement('option');opt.value=i;opt.textContent=L[o]||o;opt.defaultSelected=i===val;el.append(opt)});el.value=val}
 else {el=document.createElement('input');el.required=true;if(val==='today'||val==='week'){el.type='date';let d=dateAt(val==='week'?7:0);el.defaultValue=d;el.value=d}else{el.type='number';el.inputMode='decimal';el.min=min;el.max=max;el.step=step||'any';el.defaultValue=val;el.value=val}}
