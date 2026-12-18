@@ -8,7 +8,7 @@ function mortgage(p,rate,years,grace){
  let a=calc(grace),b=calc(0);return {payment:a[0],interestOnly:a[1],totalInterest:a[2],total:a[3],noGrace:b[0],extraInterest:a[2]-b[2]}
 }
 function calculate(id,v){
- let [a,b,c,d,e,f,g]=v;
+ let [a,b,c,d,e,f,g,h]=v;
  if(id==='mortgage-grace')return mortgage(a,b,c,d);
  if(id==='weekday-overtime'){let r=a/240;return {hourly:r,first:Math.min(b,2)*r*4/3,second:Math.max(0,b-2)*r*5/3,total:r*(Math.min(b,2)*4/3+Math.max(0,b-2)*5/3)}}
  if(id==='ac-extra'){let rates=c?[1.78,2.55,3.8,5.14,6.44,8.86]:[1.78,2.26,3.13,4.24,5.27,7.03];let cost=x=>[120,210,170,200,300,Infinity].reduce((s,w,i)=>{let q=Math.min(x,w*(b+1));x-=q;return s+q*rates[i]},0);let k=d*e*f/1000;return {kwh:k,before:cost(a),added:cost(a+k)-cost(a),total:cost(a+k)}}
@@ -32,6 +32,8 @@ function calculate(id,v){
  if(id==='rent-vs-buy'){let loan=a*(1-b/100),r=c/1200,n=d*12,pmt=r?loan*r/(1-Math.pow(1+r,-n)):loan/n,buyTotal=a*(b/100)+pmt*n,rentTotal=e*n;return {monthlyMortgage:pmt,buyTotal,rentTotal,diff:buyTotal-rentTotal}}
  if(id==='car-loan'){let loan=Math.max(0,a-b),r=c/1200,n=d*12,pmt=r?loan*r/(1-Math.pow(1+r,-n)):loan/n,totalPay=pmt*n;return {loanAmount:loan,monthlyPay:pmt,totalInterest:totalPay-loan,totalPay}}
  if(id==='shopee-fee'){let fee=a*(c/100)+d,profit=a-b-fee,margin=a?profit/a*100:0;return {platformFee:fee,netProfit:profit,netMargin:margin}}
+ if(id==='thr-estimate'){if(a<1||a>12)throw 'months';return {estimatedTHR:b*Math.min(a,12)/12}}
+ if(id==='holiday-budget'){let plan=b+c+d+e+f;return {planned:plan,remaining:a-plan,perDay:g?plan/g:0,perPerson:h?plan/h:plan}}
  if(id==='currency-split'){let twd=a*b,per=twd/c;return {totalHome:twd,perPerson:per}}
  if(id==='br-13-salary'){let months=Math.min(12,Math.max(0,b)),gross=a*months/12,remaining=Math.max(0,gross-c),net=Math.max(0,remaining-d-e);return {eligibleGross:gross,remainingGross:remaining,estimatedNetRemainder:net}}
  if(id==='luggage-allowance'){let lb=a*2.20462,sumCm=b+c+d,sumIn=sumCm/2.54;return {pounds:lb,totalCm:sumCm,totalIn:sumIn}}

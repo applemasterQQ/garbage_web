@@ -95,3 +95,6 @@
 
 [Español](https://garbagetools.com/es/llms.txt)
 [Português brasileiro](https://garbagetools.com/pt/llms.txt)
+- [Bahasa Indonesia](https://garbagetools.com/id/llms.txt)
+- [Tiếng Việt](https://garbagetools.com/vi/llms.txt)
+- [ภาษาไทย](https://garbagetools.com/th/llms.txt)
