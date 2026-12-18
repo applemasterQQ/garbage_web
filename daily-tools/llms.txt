@@ -98,3 +98,9 @@
 - [Bahasa Indonesia](https://garbagetools.com/id/llms.txt)
 - [Tiếng Việt](https://garbagetools.com/vi/llms.txt)
 - [ภาษาไทย](https://garbagetools.com/th/llms.txt)
+
+## 歲末與春節
+- [聖誕交換禮物抽籤](https://garbagetools.com/extras/secret-santa) 每人送一份、收一份，保證不抽到自己。用一支手機輪流查看，名單只留在這一頁。
+- [跨年散場與元旦返家時間倒推](https://garbagetools.com/extras/midnight-trip) 輸入末班車或集合時間，扣掉步行、人潮與預留時間，算出最晚幾點離場。
+- [2027 春節台鐵、高鐵訂票日查詢](https://garbagetools.com/extras/spring-rail) 選擇返鄉日期及路線，查詢台鐵東部、跨線、西部幹線與高鐵的春節開賣日。
+- [除夕年夜飯份量與年菜預算](https://garbagetools.com/extras/reunion-dinner) 依大份、小份食量和每套年菜可供人數，算出訂幾套、總價和每人分攤。

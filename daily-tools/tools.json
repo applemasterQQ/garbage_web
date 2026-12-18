@@ -1026,6 +1026,42 @@
       "article": "不規則房間怎麼從長寬估坪數？",
       "html": "https://garbagetools.com/guide-area",
       "markdown": "https://garbagetools.com/articles/area.md"
+    },
+    {
+      "id": "secret-santa",
+      "name": "聖誕交換禮物抽籤",
+      "category": "節慶活動",
+      "url": "https://garbagetools.com/extras/secret-santa",
+      "description": "每人送一份、收一份，保證不抽到自己。用一支手機輪流查看，名單只留在這一頁。",
+      "method": "先確認名單，再依畫面提示傳手機。每人查看後按「隱藏並換人」。重新抽籤會取消整輪配對，請等大家確認再重抽。",
+      "limits": "例如四人可排成小雪 → 星星 → 阿松 → 鈴鐺 → 小雪。隨機打亂後，每人送給下一位，最後一位送給第一位。兩人參加時必然互送。"
+    },
+    {
+      "id": "midnight-trip",
+      "name": "跨年散場與元旦返家時間倒推",
+      "category": "節慶活動",
+      "url": "https://garbagetools.com/extras/midnight-trip",
+      "description": "輸入末班車或集合時間，扣掉步行、人潮與預留時間，算出最晚幾點離場。",
+      "method": "跨過午夜要選隔天。看完煙火才走的人，可以調整目標班次，看看能不能待到零點。",
+      "limits": "元旦 00:40 發車，往前扣 45 分鐘，最晚得在 12 月 31 日 23:55 離開。這是自行估算，沒有即時班次或管制資訊。"
+    },
+    {
+      "id": "spring-rail",
+      "name": "2027 春節台鐵、高鐵訂票日查詢",
+      "category": "節慶活動",
+      "url": "https://garbagetools.com/extras/spring-rail",
+      "description": "選擇返鄉日期及路線，查詢台鐵東部、跨線、西部幹線與高鐵的春節開賣日。",
+      "method": "台鐵東部及跨線涵蓋 2 月 1 至 11 日，1 月 4 日零時開賣。台鐵西部與高鐵涵蓋 2 月 2 至 11 日，均為 1 月 5 日開賣。日期均為 2027 年台灣時間。",
+      "limits": "例如 2 月 1 日搭台鐵東部可用本表，西部則須查一般預售規則。去回程請分開查。資料依 2026 年 12 月公告整理，班次異動及餘票以業者為準。"
+    },
+    {
+      "id": "reunion-dinner",
+      "name": "除夕年夜飯份量與年菜預算",
+      "category": "節慶活動",
+      "url": "https://garbagetools.com/extras/reunion-dinner",
+      "description": "依大份、小份食量和每套年菜可供人數，算出訂幾套、總價和每人分攤。",
+      "method": "小份按半人計算。把總份量除以每套人數，無條件進位，再加上運費和加菜。費用按實際人數均分。",
+      "limits": "6 人吃一般份、3 人吃半份，共需 7.5 份。每套 4 人份就訂 2 套，加 200 元共 5,800 元。請按店家的菜單份量調整。"
     }
   ]
 }
