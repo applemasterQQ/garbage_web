@@ -1,0 +1,516 @@
+{
+  "ac-extra": {
+    "market": "TW",
+    "period": "2025-10-01",
+    "status": "review-required",
+    "references": [
+      "https://www.taipower.com.tw/"
+    ],
+    "cases": [
+      [
+        [
+          0,
+          0,
+          1,
+          1000,
+          1,
+          1
+        ],
+        {
+          "added": 1.78
+        }
+      ]
+    ]
+  },
+  "annual-leave": {
+    "market": "TW",
+    "period": "unversioned",
+    "status": "review-required",
+    "references": [
+      "https://laws.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=38"
+    ],
+    "cases": [
+      [
+        [
+          10
+        ],
+        {
+          "leaveDays": 16
+        }
+      ]
+    ]
+  },
+  "weekday-overtime": {
+    "market": "TW",
+    "period": "unversioned",
+    "status": "review-required",
+    "references": [
+      "https://calcr2.mol.gov.tw/Monthly"
+    ],
+    "cases": [
+      [
+        [
+          24000,
+          3
+        ],
+        {
+          "total": 433.3333333333333
+        }
+      ]
+    ]
+  },
+  "severance-pay": {
+    "market": "TW",
+    "period": "unversioned",
+    "status": "review-required",
+    "references": [
+      "https://www.bli.gov.tw/"
+    ],
+    "cases": [
+      [
+        [
+          30000,
+          14
+        ],
+        {
+          "severance": 180000
+        }
+      ]
+    ]
+  },
+  "nhi-premium": {
+    "market": "TW",
+    "period": "unversioned",
+    "status": "review-required",
+    "references": [
+      "https://www.nhi.gov.tw/"
+    ],
+    "cases": [
+      [
+        [
+          20000,
+          20000
+        ],
+        {
+          "nhiFee": 422
+        }
+      ]
+    ]
+  },
+  "income-tax-tw": {
+    "market": "TW",
+    "period": "2026",
+    "status": "brackets-checked",
+    "references": [
+      "https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2/",
+      "https://www.ntbt.gov.tw/",
+      "https://www.dot.gov.tw/singlehtml/ch26?cntId=cf5db69f558d42409aa56c70838e8802"
+    ],
+    "cases": [
+      [
+        [
+          1464000,
+          101000,
+          363000
+        ],
+        {
+          "estimatedTax": 77300
+        }
+      ]
+    ]
+  },
+  "au-gst": {
+    "market": "AU",
+    "period": "unversioned",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          110,
+          1
+        ],
+        {
+          "gstAmount": 10
+        }
+      ]
+    ]
+  },
+  "au-super": {
+    "market": "AU",
+    "period": "2025-26",
+    "status": "review-required",
+    "references": [
+      "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+    ],
+    "cases": [
+      [
+        [
+          50000,
+          12
+        ],
+        {
+          "annualSuper": 6000
+        }
+      ]
+    ]
+  },
+  "ca-rrsp": {
+    "market": "CA",
+    "period": "2026",
+    "status": "review-required",
+    "references": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "cases": [
+      [
+        [
+          1000,
+          20
+        ],
+        {
+          "estRefund": 200
+        }
+      ]
+    ]
+  },
+  "ca-tfsa": {
+    "market": "CA",
+    "period": "2026/2027",
+    "status": "review-required",
+    "references": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
+    ],
+    "cases": [
+      [
+        [
+          1000,
+          0,
+          5,
+          0
+        ],
+        {
+          "annualLimit": 7000,
+          "totalValue": 5000
+        }
+      ],
+      [
+        [
+          1000,
+          0,
+          5,
+          1
+        ],
+        {
+          "annualLimit": 7500
+        }
+      ]
+    ]
+  },
+  "uk-isa": {
+    "market": "GB",
+    "period": "2026",
+    "status": "review-required",
+    "references": [
+      "https://www.gov.uk/individual-savings-accounts"
+    ],
+    "cases": [
+      [
+        [
+          1000,
+          0,
+          2
+        ],
+        {
+          "totalValue": 2000
+        }
+      ]
+    ]
+  },
+  "uk-vat": {
+    "market": "GB",
+    "period": "user-input",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          120,
+          20,
+          1
+        ],
+        {
+          "vatAmount": 20
+        }
+      ]
+    ]
+  },
+  "in-gst": {
+    "market": "IN",
+    "period": "2025",
+    "status": "review-required",
+    "references": [
+      "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555&lang=2&reg=3"
+    ],
+    "cases": [
+      [
+        [
+          100,
+          18,
+          0
+        ],
+        {
+          "grossAmount": 118
+        }
+      ]
+    ]
+  },
+  "in-emi": {
+    "market": "IN",
+    "period": "user-input",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          12000,
+          0,
+          1
+        ],
+        {
+          "monthlyEmi": 1000
+        }
+      ]
+    ]
+  },
+  "in-sip": {
+    "market": "IN",
+    "period": "user-input",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          1000,
+          0,
+          1
+        ],
+        {
+          "totalValue": 12000
+        }
+      ]
+    ]
+  },
+  "jp-era": {
+    "market": "JP",
+    "period": "year-only",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          2019,
+          0,
+          0
+        ],
+        {
+          "eraYear": 1
+        }
+      ]
+    ]
+  },
+  "jp-moving-cost": {
+    "market": "JP",
+    "period": "user-input",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          50000,
+          1,
+          1,
+          1,
+          5000
+        ],
+        {
+          "initialTotal": 205000
+        }
+      ]
+    ]
+  },
+  "jp-medical-tax": {
+    "market": "JP",
+    "period": "unversioned",
+    "status": "review-required",
+    "references": [
+      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm"
+    ],
+    "cases": [
+      [
+        [
+          200000,
+          0,
+          10,
+          1000000
+        ],
+        {
+          "deductible": 150000
+        }
+      ]
+    ]
+  },
+  "jp-bonus-net": {
+    "market": "JP",
+    "period": "2026",
+    "status": "review-required",
+    "references": [
+      "https://www.nta.go.jp/publication/pamph/gensen/zeigakuhyo2026/data/00.pdf",
+      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2523.htm"
+    ],
+    "cases": [
+      [
+        [
+          100000,
+          10,
+          15
+        ],
+        {
+          "netPay": 76500
+        }
+      ]
+    ]
+  },
+  "furusato-nozei": {
+    "market": "JP",
+    "period": "2026",
+    "status": "review-required",
+    "references": [
+      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"
+    ],
+    "cases": [
+      [
+        [
+          1000000,
+          45000,
+          0
+        ],
+        {
+          "furusatoLimit": 12000
+        }
+      ]
+    ]
+  },
+  "tax-refund": {
+    "market": "JP",
+    "period": "2026",
+    "status": "review-required",
+    "references": [
+      "https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
+    ],
+    "cases": [
+      [
+        [
+          110,
+          10,
+          0
+        ],
+        {
+          "refundAmount": 10
+        }
+      ]
+    ]
+  },
+  "us-road-trip": {
+    "market": "US",
+    "period": "user-input",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          100,
+          25,
+          4,
+          2
+        ],
+        {
+          "perPerson": 8
+        }
+      ]
+    ]
+  },
+  "us-sales-tax": {
+    "market": "US",
+    "period": "user-input",
+    "status": "review-required",
+    "references": [],
+    "cases": [
+      [
+        [
+          100,
+          10,
+          10
+        ],
+        {
+          "finalTotal": 99
+        }
+      ]
+    ]
+  },
+  "us-401k": {
+    "market": "US",
+    "period": "2026/2027",
+    "status": "review-required",
+    "references": [
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
+    ],
+    "cases": [
+      [
+        [
+          100000,
+          30,
+          3,
+          20,
+          0
+        ],
+        {
+          "employeeContrib": 24500
+        }
+      ],
+      [
+        [
+          100000,
+          30,
+          3,
+          20,
+          1
+        ],
+        {
+          "employeeContrib": 25500
+        }
+      ]
+    ]
+  },
+  "us-federal-tax": {
+    "market": "US",
+    "period": "2026",
+    "status": "brackets-checked",
+    "references": [
+      "https://www.irs.gov/publications/p505",
+      "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets",
+      "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers"
+    ],
+    "cases": [
+      [
+        [
+          26100,
+          0
+        ],
+        {
+          "estFedTax": 1000
+        }
+      ]
+    ]
+  }
+}

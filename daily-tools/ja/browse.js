@@ -1,1 +1,1 @@
-document.querySelector("input[type=search]").oninput=e=>{let q=e.target.value.trim().toLowerCase();document.querySelectorAll(".card").forEach(c=>c.hidden=!c.innerText.toLowerCase().includes(q));document.querySelectorAll(".group").forEach(g=>g.hidden=!g.querySelector(".card:not([hidden])"))};
+const terms = {};

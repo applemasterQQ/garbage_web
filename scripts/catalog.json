@@ -1,0 +1,186 @@
+{
+  "docs": {
+    "labels": [
+      "圖片與文件",
+      "Images & documents",
+      "画像・書類"
+    ],
+    "tools": [
+      "batch-money",
+      "business-forms",
+      "image-studio",
+      "pdf-studio"
+    ]
+  },
+  "deals": {
+    "labels": [
+      "優惠與折扣",
+      "Deals & discounts",
+      "割引・還元"
+    ],
+    "tools": [
+      "delivery-coupons",
+      "discount-compare",
+      "promo-cashback"
+    ]
+  },
+  "language": {
+    "labels": [
+      "語言與學習",
+      "Language & study",
+      "言葉・学習"
+    ],
+    "tools": [
+      "full-half-width",
+      "gpa-converter",
+      "kana-converter",
+      "number-to-chinese",
+      "random-picker",
+      "study-planner",
+      "text-counter"
+    ]
+  },
+  "date": {
+    "labels": [
+      "日期與休假",
+      "Dates & leave",
+      "日付・休暇"
+    ],
+    "tools": [
+      "annual-leave",
+      "cny-leave-planner",
+      "date-span",
+      "leave-planner",
+      "roc-year",
+      "spring-rail"
+    ]
+  },
+  "travel": {
+    "labels": [
+      "旅遊與交通",
+      "Travel & transport",
+      "旅行・交通"
+    ],
+    "tools": [
+      "currency-split",
+      "ev-vs-gas",
+      "luggage-allowance",
+      "midnight-trip",
+      "timezone-planner",
+      "tip-split",
+      "tpass-compare",
+      "trip-fuel-split"
+    ]
+  },
+  "holiday": {
+    "labels": [
+      "節慶與聚會",
+      "Holidays & events",
+      "季節のイベント"
+    ],
+    "tools": [
+      "bbq-calculator",
+      "gift-exchange",
+      "holiday-cards",
+      "holiday-image-localizer",
+      "red-envelope",
+      "reunion-dinner",
+      "secret-santa",
+      "holiday-budget"
+    ]
+  },
+  "home": {
+    "labels": [
+      "居家與健康",
+      "Home & health",
+      "暮らし・健康"
+    ],
+    "tools": [
+      "ac-btu",
+      "ac-extra",
+      "bmi-tdee",
+      "dehumidifier-cost",
+      "hydration-calc",
+      "meal-picker",
+      "paint-flooring",
+      "ping-converter"
+    ]
+  },
+  "jp": {
+    "labels": [
+      "日本生活",
+      "Japan",
+      "日本の暮らし・税金"
+    ],
+    "tools": [
+      "furusato-nozei",
+      "jp-bonus-net",
+      "jp-era",
+      "jp-medical-tax",
+      "jp-moving-cost",
+      "otoshidama"
+    ]
+  },
+  "markets": {
+    "labels": [
+      "海外市場",
+      "US, UK, Canada, Australia & India",
+      "海外の制度"
+    ],
+    "tools": [
+      "au-gst",
+      "au-super",
+      "ca-rrsp",
+      "ca-tfsa",
+      "in-emi",
+      "in-gst",
+      "in-sip",
+      "student-loan",
+      "uk-isa",
+      "uk-vat",
+      "us-401k",
+      "us-federal-tax",
+      "us-road-trip",
+      "us-sales-tax"
+    ]
+  },
+  "work": {
+    "labels": [
+      "工作與經營",
+      "Work & business",
+      "仕事・事業"
+    ],
+    "tools": [
+      "cbm-shipping",
+      "gross-margin",
+      "roas-roi",
+      "salary-hourly",
+      "severance-pay",
+      "shopee-fee",
+      "weekday-overtime",
+      "year-end-bonus"
+    ]
+  },
+  "money": {
+    "labels": [
+      "財務與稅務",
+      "Money & taxes",
+      "家計・税金"
+    ],
+    "tools": [
+      "car-loan",
+      "compound-interest",
+      "credit-installment",
+      "deposit-months",
+      "income-tax-tw",
+      "mortgage-grace",
+      "nhi-premium",
+      "rent-vs-buy",
+      "savings-target",
+      "stock-breakeven",
+      "tax-refund",
+      "br-13-salary",
+      "thr-estimate"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const vm = require('node:vm')
+const assert = require('node:assert/strict')
+const root = path.resolve(__dirname, '../daily-tools')
+const read = file => fs.readFileSync(path.join(root, file), 'utf8')
+const registry = require('./formulas.json')
+const engine = vm.createContext({})
+vm.runInContext(read('extras-engine.js'), engine)
+let checks = 0
+function check(id, input, expected) {
+  const result = engine.calculate(id, input)
+  for (const [key, value] of Object.entries(expected)) {
+    assert.ok(Number.isFinite(result[key]) && Math.abs(result[key] - value) < 1e-6,
+      id + ' ' + JSON.stringify(input) + ' ' + key + ' expected ' + value + ' got ' + result[key])
+    checks++
+  }
+}
+for (const [id, rule] of Object.entries(registry)) {
+  assert.match(rule.market, /^[A-Z]{2}$/)
+  assert.ok(rule.period && rule.cases.length)
+  assert.ok(['review-required', 'brackets-checked'].includes(rule.status))
+  if (rule.status === 'brackets-checked') assert.ok(rule.references.length)
+  for (const url of rule.references) assert.equal(new URL(url).protocol, 'https:')
+  for (const lang of ['', 'en/', 'ja/']) {
+    const file = lang + 'extras/' + id + '.html'
+    const config = JSON.parse(read(file).match(/id="tool-config">([^<]+)</)[1])
+    assert.equal(config.id, id, file)
+    for (const [input] of rule.cases) assert.equal(config.fields.length, input.length, file)
+  }
+  for (const [input, expected] of rule.cases) check(id, input, expected)
+}
+// Independent checks on either side of every tax boundary, including the top band.
+for (const [joint, deduction, limits] of [
+  [0, 16100, [12400,50400,105700,201775,256225,640600]],
+  [1, 32200, [24800,100800,211400,403550,512450,768700]]
+]) {
+  const rates = [.10,.12,.22,.24,.32,.35,.37]
+  for (const limit of [0,...limits]) for (const offset of [-1,0,1]) {
+    const net = Math.max(0, limit + offset)
+    const expected = [0,...limits].reduce((sum, start, i) =>
+      sum + rates[i] * Math.max(0, Math.min(net, limits[i] ?? Infinity) - start), 0)
+    check('us-federal-tax', [deduction + limit + offset, joint], {estFedTax:expected})
+  }
+}
+const bands = [[0,.05,0],[610000,.12,42700],[1380000,.20,153100],[2770000,.30,430100],[5190000,.40,949100]]
+for (const [limit] of bands) for (const offset of [-1,0,1]) {
+  const net = Math.max(0, limit + offset)
+  const [,rate,subtraction] = bands.findLast(([start]) => start <= net)
+  check('income-tax-tw', [limit + offset + 464000,101000,363000], {estimatedTax:net*rate-subtraction})
+}
+console.log(checks, 'numeric checks passed for', Object.keys(registry).length, 'calculators')
