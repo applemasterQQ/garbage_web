@@ -1,56 +1,6 @@
+// Existing language-specific pages share the same consent policy and event code.
 (() => {
-  if (location.hostname !== 'garbagetools.com') return;
-  const id='G-602ZEJ0Q75', key='gt.analytics.v1';
-  const url=document.querySelector('link[rel=canonical]')?.href;
-  if(!url?.startsWith('https://garbagetools.com/')) return;
-  let choice, active=false;
-  try { choice=localStorage.getItem(key); } catch {}
-  function start(){
-    if(active) return;
-    active=true;
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){window.dataLayer.push(arguments)}
-    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    gtag('js',new Date());
-    let source='';
-    try { source=new URL(document.referrer).origin } catch {}
-    gtag('config',id,{page_location:url,page_referrer:source,page_title:document.title,allow_google_signals:false,allow_ad_personalization_signals:false});
-    const tag=document.createElement('script');
-    tag.async=true;
-    tag.referrerPolicy='no-referrer';
-    tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
-    document.head.append(tag);
-  }
-  const panel=document.createElement('div');
-  panel.style.cssText='margin:12px auto 28px;max-width:960px;font:15px/1.6 system-ui;color:#153c34;background:#f3f7f4;border:1px solid #bccdc5;padding:12px 16px;border-radius:14px;box-sizing:border-box';
-  document.body.append(panel);
-  function button(text,fn){
-    const b=document.createElement('button');
-    b.type='button'; b.textContent=text; b.onclick=fn;
-    b.style.cssText='font:inherit;color:#124339;background:white;border:1px solid #637f70;border-radius:10px;cursor:pointer;padding:6px 12px;margin:4px;width:auto';
-    panel.append(b);
-  }
-  function save(v){
-    choice=v;
-    try { localStorage.setItem(key,v) } catch {}
-    if(v==='yes') start();
-    else if(active){
-      window['ga-disable-'+id]=true;
-      for(const n of ['_ga','_ga_'+id.slice(2)]) for(const domain of ['', '; Domain=garbagetools.com']) document.cookie=n+'=; Max-Age=0; Path=/'+domain;
-      location.reload();
-      return;
-    }
-    render(false);
-  }
-  function render(open){
-    panel.replaceChildren();
-    if(!open) return button('分析設定 · '+(choice==='yes'?'同意済み':'拒否済み'),()=>render(true));
-    panel.append('Google Analytics を許可しますか。許可後に Cookie を使って閲覧状況を分析します。拒否しても計算できます。設定はフッターから変更できます。');
-    const a=document.createElement('a');
-    a.href='https://policies.google.com/privacy?hl=ja'; a.textContent='Google プライバシー'; a.style.textDecoration='underline';
-    panel.append(a,document.createElement('br'));
-    button('拒否',()=>save('no')); button('同意',()=>save('yes'));
-  }
-  render(!['yes','no'].includes(choice));
-  if(choice==='yes') start();
-})();
+  const script = document.createElement('script')
+  script.src = '/gt-consent.js'
+  document.head.append(script)
+})()

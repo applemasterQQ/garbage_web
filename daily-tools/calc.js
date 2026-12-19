@@ -39,6 +39,7 @@ out.innerHTML=rows.map(([k,v])=>{
 if(Array.isArray(v)){
 extra.innerHTML='<h2>明細</h2><div class="scroll"><table><thead><tr>'+k.split(' ').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+v.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';return ''}
 return '<span>'+k+'<strong>'+v+'</strong></span>'}).join('');
-}catch(err){out.textContent=typeof err==='string'?err:'請確認輸入資料'}
+}catch(err){if(e)window.gtMetric?.('tool_error');out.textContent=typeof err==='string'?err:'請確認輸入資料';return}
+if(e)window.gtMetric?.('tool_complete')
 }
 form.oninput=render;form.onreset=()=>setTimeout(()=>render(),0);form.onsubmit=e=>e.preventDefault();render();

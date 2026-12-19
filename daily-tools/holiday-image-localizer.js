@@ -25,12 +25,13 @@
   const t=m[lang],holiday=$("holiday"),market=$("market"),subject=$("subject"),details=$("details"),style=$("style"),channel=$("channel"),greeting=$("greeting"),customEvent=$("custom-event");
   const out={concept:$("concept"),prompt:$("prompt"),alt:$("alt"),filename:$("filename")};
   function fill(s,v){return s.replace(/\{(\w+)\}/g,(_,k)=>v[k]||"")}
-  function update(){
+  function update(event){
     const r=t.market[market.value],e=t.event[holiday.value],eventName=holiday.value==="custom"?(customEvent.value.trim()||t.customEvent):e.title[market.value],g=greeting.value.trim()||e.greeting[market.value],what=subject.value.trim()||t.fallbackSubject[market.value],local=details.value.trim()||r.cues,sty=t.style[style.value],place=t.channel[channel.value];
     out.concept.textContent=fill(t.concept,{details:local,greeting:g});
     out.prompt.value=fill(t.prompt,{market:r.name,event:eventName,subject:what,details:local,style:sty,channel:place,language:r.language,greeting:g||t.emptyGreeting});
     out.alt.value=fill(r.alt,{event:eventName,subject:what,greeting:g||t.emptyGreeting});
     out.filename.value="garbagetools-"+e.slug+"-"+r.slug+"-seasonal-image.webp";
+    if(event)window.gtMetric?.("tool_complete");
   }
   function copy(value){navigator.clipboard.writeText(value).then(()=>status.textContent=t.copied).catch(()=>status.textContent=t.copyFail)}
   document.querySelectorAll("#localizer-form input,#localizer-form textarea,#localizer-form select").forEach(el=>{el.addEventListener("input",update);el.addEventListener("change",update)});

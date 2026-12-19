@@ -20,6 +20,7 @@
    const val=kata(editBox.value)
    if(!standalone&&sync===true){input.dataset.reading=val;input.dispatchEvent(new Event('input'))}
    btn.textContent=copy;btn.disabled=!/^[ァ-ヶー・]+$/.test(val);out.textContent=btn.disabled?bad:hira(val)
+   if(sync)window.gtMetric?.(btn.disabled?'tool_error':'tool_complete')
   }
   function combine(sync=false){editBox.value=Array.from(list.querySelectorAll('select'),s=>map[s.value]).join('');refresh(sync)}
   editBox.oninput=()=>refresh(true)
@@ -28,7 +29,7 @@
    const chars=split(input.value)
    list.replaceChildren();box.hidden=!chars.length||(!standalone&&(!twNameKana(input.value)||Object.hasOwn(kanaDictionary,input.value.trim())))
    if(box.hidden)return
-   if(!twNameKana(input.value)){editBox.value='';refresh();return}
+   if(!twNameKana(input.value)){editBox.value='';refresh();if(e&&standalone)window.gtMetric?.('tool_error');return}
    for(const c of chars){
     const label=document.createElement('label'),sel=document.createElement('select')
     label.textContent=c
@@ -36,6 +37,7 @@
     sel.onchange=()=>combine(true);label.append(sel);list.append(label)
    }
    combine()
+   if(e&&standalone)window.gtMetric?.('tool_complete')
   }
   input.addEventListener('beforeinput',()=>delete input.dataset.reading);input.addEventListener('input',update);
   parent.closest('form')?.querySelector('select')?.addEventListener('change',update)
