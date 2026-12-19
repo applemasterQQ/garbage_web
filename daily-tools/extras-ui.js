@@ -28,7 +28,7 @@ if(cfg.id==='kana-converter'||cfg.id==='text-counter'||cfg.id==='number-to-chine
  actions.append(button(L.example,()=>{input.value=cfg.id==='text-counter'?'Hello world\n你好世界':cfg.id==='number-to-chinese'?'128500':cfg.id==='full-half-width'?(mode.value==='toHalf'?'Ｈｅｌｌｏ　Ｗｏｒｌｄ　１２３！':'Hello World 123!'):mode.value==='dictionary'?'你好 coffee 東京':mode.value==='romaji'?'konnichiwa arigatou':'こんにちは カタカナ';update()}));
  if(cfg.id==='kana-converter'){for(let k of ['hira','kata'])actions.append(button(L[k]+' · '+L.copy,async()=>{let val=out.querySelectorAll('strong')[k==='hira'?0:1]?.textContent||'';try{await navigator.clipboard.writeText(val);status.textContent=L.copied}catch{status.textContent=L.copyFail}}))}
  else if(cfg.id!=='text-counter'){actions.append(button(L.copy,async()=>{let val=out.querySelector('strong')?.textContent||'';try{await navigator.clipboard.writeText(val);status.textContent=L.copied}catch{status.textContent=L.copyFail}}))}
-  input.oninput=update;form.onsubmit=e=>e.preventDefault();update()
+  input.oninput=e=>{update();if(e.isTrusted&&input.value.trim())window.gtMetric?.(status.textContent?'tool_error':'tool_complete')};form.onsubmit=e=>e.preventDefault();update()
  }
 else if(cfg.id==='random-picker'||cfg.id==='meal-picker'){
  let ml=document.createElement('label');ml.append(L.mode);let mode=document.createElement('select');
@@ -39,8 +39,9 @@ else if(cfg.id==='random-picker'||cfg.id==='meal-picker'){
  const meals={breakfast:L.mBreakfast,lunch:L.mLunch,tea:L.mTea,dinner:L.mDinner};
  function pick(){if(cfg.id==='random-picker'){if(mode.value==='numMode'){let r=Math.floor(Math.random()*100)+1;show({picked:r});return}let items=input.value.split(/[\n,，]+/).map(x=>x.trim()).filter(Boolean);show({picked:items.length?items[Math.floor(Math.random()*items.length)]:'-'});return}
  let arr=(meals[mode.value]||'').split('|').filter(Boolean);show({picked:arr.length?arr[Math.floor(Math.random()*arr.length)]:'-'})}
- let actions=document.createElement('div');actions.className='extra-actions';actions.append(button(L.pick,pick));form.append(actions);
- mode.onchange=pick;form.onsubmit=e=>e.preventDefault();pick()
+ let actions=document.createElement('div');actions.className='extra-actions';function choose(){pick();const empty=input&&mode.value!=='numMode'&&!/[^\s,，]/.test(input.value);window.gtMetric?.(empty?'tool_error':'tool_complete')}
+ actions.append(button(L.pick,choose));form.append(actions);
+ mode.onchange=choose;form.onsubmit=e=>e.preventDefault();pick()
 }else{
  const qVal=new URLSearchParams(location.search).get('gt');
  let saved=loadSaved();if(qVal){try{saved=JSON.parse(qVal)}catch{}}
@@ -50,6 +51,6 @@ else if(cfg.id==='random-picker'||cfg.id==='meal-picker'){
   acts.append(button(L.share||['分享連結','Share link','共有リンク'][lang]||'Share link',async()=>{let v=[...form.querySelectorAll('input,select')].map(el=>el.value);let u=location.origin+location.pathname+'?gt='+encodeURIComponent(JSON.stringify(v));try{await navigator.clipboard.writeText(u);status.textContent=L.copied||'OK'}catch{status.textContent=u}}));
  acts.append(button(L.reset,()=>{try{localStorage.removeItem(storeKey)}catch{};if(location.search)history.replaceState(null,'',location.pathname);setTimeout(numeric,0)},'reset'));
  form.append(acts);
- form.oninput=()=>{numeric();saveState([...form.querySelectorAll('input,select')].map(el=>el.value))};form.onsubmit=e=>e.preventDefault();numeric();
+ form.oninput=()=>{numeric();window.gtMetric?.(status.textContent?'tool_error':'tool_complete');saveState([...form.querySelectorAll('input,select')].map(el=>el.value))};form.onsubmit=e=>e.preventDefault();numeric();
  try{let rec=JSON.parse(localStorage.getItem('gt_recent')||'[]').filter(x=>x.u!==location.pathname);rec.unshift({u:location.pathname,t:document.querySelector('h1')?.textContent||cfg.id});localStorage.setItem('gt_recent',JSON.stringify(rec.slice(0,5)))}catch{}
 }

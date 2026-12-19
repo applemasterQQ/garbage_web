@@ -32,6 +32,7 @@
     const code = button.dataset.code;
     try { await navigator.clipboard.writeText(code); }
     catch { const field = document.createElement('textarea'); field.value = code; field.style.position = 'fixed'; field.style.opacity = '0'; document.body.append(field); field.select(); let ok=false;try{ok=document.execCommand('copy')}catch{}field.remove();if(!ok){button.textContent='請手動複製 '+code;return} }
+    window.gtMetric?.('coupon_copy');
     const old = '複製 '+code; button.textContent = '已複製'; setTimeout(() => { button.textContent = old; }, 1600);
   });
   document.addEventListener("visibilitychange", update);update();

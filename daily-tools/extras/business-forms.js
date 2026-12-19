@@ -30,7 +30,7 @@
 
   $('bf-kind').addEventListener('change', e => { $('bf-title').textContent = titles[e.target.value]; document.title = `${titles[e.target.value]}製作工具 | GarbageTools`; });
   $('bf-add').addEventListener('click', () => addItem());
-  $('bf-print').addEventListener('click', () => {if([...items.querySelectorAll('input')].every(i=>i.reportValidity()))window.print()});
+  $('bf-print').addEventListener('click', () => {if([...items.querySelectorAll('input')].every(i=>i.reportValidity())){window.gtMetric?.('tool_complete');window.print()}else window.gtMetric?.('tool_error')});
   $('bf-reset').addEventListener('click', () => {
     $('bf-kind').value = 'quote'; $('bf-title').textContent = titles.quote;
     $('bf-number').value = ''; $('bf-seller').value = ''; $('bf-client').value = ''; $('bf-memo').value = '';

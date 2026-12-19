@@ -41,7 +41,8 @@ out.innerHTML=rows.map(([k,v])=>{
 if(Array.isArray(v)){
 extra.innerHTML='<h2>内訳</h2><div class="scroll"><table><thead><tr>'+k.split(' ').map(x=>'<th>'+tr(x)+'</th>').join('')+'</tr></thead><tbody>'+v.map(r=>'<tr>'+r.map(x=>'<td>'+tr(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';return ''}
 return '<span>'+tr(k)+'<strong>'+(id==='amount'?v:tr(v))+'</strong></span>'}).join('');
-}catch(err){out.textContent=typeof err==='string'?tr(err):'入力を確認してください'}
+}catch(err){if(e)window.gtMetric?.('tool_error');out.textContent=typeof err==='string'?tr(err):'入力を確認してください';return}
+if(e)window.gtMetric?.('tool_complete')
 }
 form.oninput=render;form.onreset=()=>setTimeout(()=>render(),0);form.onsubmit=e=>e.preventDefault();render();
 

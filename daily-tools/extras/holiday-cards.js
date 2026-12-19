@@ -78,7 +78,7 @@ $('photo').onchange=async e=>{
  catch{$('status').textContent=failure}finally{URL.revokeObjectURL(im.src)}
 }
 $('removePhoto').onclick=()=>{photoVersion++;photo=null;$('photo').value='';draw()}
-$('download').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='GarbageTools-card.png';a.click()}
+$('download').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='GarbageTools-card.png';a.click();window.gtMetric?.('card_download')}
 $('share').onclick=()=>canvas.toBlob(async blob=>{
  try{const files=[new File([blob],'card.png',{type:'image/png'})]
  if(navigator.canShare?.({files}))await navigator.share({files});else $('download').click()}

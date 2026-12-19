@@ -4,6 +4,7 @@ for(let file of files.filter(x=>x.endsWith('.js')&&x!=='_worker.js'))try{new vm.
 for(const s of urls)if(!index.has(s))issue('urlMissing',s)
 for(const file of html){
 const s=read(file),url=pathToUrl(file),all=(r)=>[...s.matchAll(r)].map(m=>m[1]),attr=(tag,a)=>tag?.match(new RegExp(a+'=["\\x27]([^"\\x27]*)'))?.[1]
+if((s.match(/<script\b[^>]*src="\/(?:en\/|ja\/)?gt-consent\.js"/g)||[]).length!==1)issue('analyticsConsent',file)
 if(!urls.includes(url))issue('notMap',file)
 let canon=attr(s.match(/<link [^>]*rel="canonical"[^>]*>/)?.[0],'href')
 if(canon!==site+url)issue('canonical',file,canon)

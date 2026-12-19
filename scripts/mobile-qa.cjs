@@ -65,11 +65,78 @@ async function inspect(page, locale, width) {
   }
 }
 
+// All requests including gtag are intercepted. No event leaves this WebKit test.
+async function checkAnalytics(browser) {
+  const page=await browser.newPage({serviceWorkers:'block'})
+  page.setDefaultTimeout(6500)
+  const base='https://garbagetools.com'
+  let tagRequests=0
+  const failures=[]
+  page.on('pageerror',e=>failures.push(e.message))
+  await page.route('**/*',route=>{
+    const u=new URL(route.request().url())
+    if(u.origin!==base){
+      if(u.hostname==='www.googletagmanager.com')tagRequests++
+      return route.fulfill({status:200,contentType:'application/javascript',body:''})
+    }
+    let file=u.pathname.slice(1)
+    if(!file||file.endsWith('/'))file+='index.html'
+    if(!path.extname(file))file+='.html'
+    const p=path.resolve(root,file)
+    if(!p.startsWith(root+path.sep)||!fs.existsSync(p))return route.fulfill({status:404})
+    return route.fulfill({path:p})
+  })
+  const events=()=>page.evaluate(()=>Array.from(window.dataLayer||[]).filter(e=>e[0]==='event').map(e=>e[1]))
+  await page.goto(base+'/mortgage?gt=PRIVATE_VALUE')
+  const panel=page.locator('#gt-privacy button')
+  const input=page.locator('main form input[type=number]').first()
+  await panel.first().click()
+  await input.fill('98765')
+  assert.equal(tagRequests,0)
+  assert.deepEqual(await events(),[])
+  await panel.first().click()
+  await panel.last().click()
+  await page.waitForFunction(()=>window.dataLayer?.length>=3)
+  assert.deepEqual(await events(),[])
+  await input.fill('98761')
+  await input.fill('98762')
+  await input.fill('-1')
+  assert.deepEqual(await events(),['tool_start','tool_complete','tool_error'])
+  assert.doesNotMatch(await page.evaluate(()=>JSON.stringify(dataLayer)),/PRIVATE_VALUE|98761|98762/)
+  await page.goto(base+'/en/extras/ac-btu')
+  await page.locator('#gt-privacy').waitFor()
+  assert.deepEqual(await events(),[])
+  await page.locator('#tool-form input[type=number]').first().fill('7')
+  assert.deepEqual(await events(),['tool_start','tool_complete'])
+  await page.goto(base+'/ja/toolbox')
+  await page.locator('#gt-privacy').waitFor()
+  await page.locator('.hero input[type=search]').fill('SECRET_QUERY_ZZZ')
+  await page.waitForFunction(()=>window.dataLayer?.some(e=>e[1]==='search_no_result'))
+  assert.doesNotMatch(await page.evaluate(()=>JSON.stringify(dataLayer)),/SECRET_QUERY/)
+  await page.goto(base+'/guide-mortgage')
+  await page.evaluate(()=>document.addEventListener('click',e=>e.preventDefault(),{once:true}))
+  await page.locator('main a[href^="/mortgage"]').first().click()
+  assert.deepEqual(await events(),['article_to_tool'])
+  await panel.first().click()
+  await Promise.all([page.waitForEvent('load'),panel.first().click()])
+  await page.locator('#gt-privacy').waitFor()
+  assert.ok(tagRequests>0)
+  const prior=tagRequests
+  await page.goto(base+'/travel')
+  await page.evaluate(()=>window.gtMetric('coupon_copy'))
+  assert.equal(tagRequests,prior)
+  assert.deepEqual(await events(),[])
+  assert.deepEqual(failures,[])
+  await page.close()
+  console.log('Passed consent, revocation, minimization and user action tests')
+}
+
 async function run() {
   const browser = process.env.QA_CHANNEL
     ? await chromium.launch({ channel: process.env.QA_CHANNEL, chromiumSandbox: true, timeout: 15000 })
     : await webkit.launch()
   try {
+    await checkAnalytics(browser)
     fs.mkdirSync(screenshots, { recursive: true })
     const page = await browser.newPage({ isMobile: true, hasTouch: true, serviceWorkers: 'block' })
     page.setDefaultTimeout(6000)
