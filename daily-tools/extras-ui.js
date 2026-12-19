@@ -21,6 +21,8 @@ if(cfg.id==='kana-converter'||cfg.id==='text-counter'||cfg.id==='number-to-chine
  if(cfg.id==='number-to-chinese'){let res=s.trim()?toChineseCurrency(s):'';show({chineseAmount:res||'-'});status.textContent=s.trim()&&!res?L.invalid:'';return}
  if(cfg.id==='full-half-width'){show({converted:toFullHalf(s,mode.value)});status.textContent='';return}
  let result=mode.value==='dictionary'?dictionaryConvert(s,kanaDictionary):mode.value==='romaji'?romaji(s):{out:hira(s),unknown:[...new Set([...s.normalize('NFKC')].filter(c=>/[\p{L}]/u.test(c)&&!/[ぁ-ゖァ-ヺー]/u.test(c)))]};
+ const approx=window.twNameKana?.(s)
+ if(approx&&mode.value==='dictionary'&&!Object.hasOwn(kanaDictionary,s.trim())){result={out:input.dataset.reading||approx,unknown:[]}}
  show({hira:hira(result.out),kata:kata(result.out)});status.textContent=result.unknown.length?L.unknown+' · '+result.unknown.join(' '):''}
  if(mode){const ph=cfg.id==='kana-converter'?{dictionary:'你好 / coffee / 東京',romaji:'konnichiwa arigatou',kana:'こんにちは / カタカナ'}:{toHalf:'Ｈｅｌｌｏ　１２３！',toFull:'Hello 123!'};const setPh=()=>{input.placeholder=ph[mode.value]||''};setPh();mode.onchange=()=>{input.value='';setPh();update()}};
  actions.append(button(L.example,()=>{input.value=cfg.id==='text-counter'?'Hello world\n你好世界':cfg.id==='number-to-chinese'?'128500':cfg.id==='full-half-width'?(mode.value==='toHalf'?'Ｈｅｌｌｏ　Ｗｏｒｌｄ　１２３！':'Hello World 123!'):mode.value==='dictionary'?'你好 coffee 東京':mode.value==='romaji'?'konnichiwa arigatou':'こんにちは カタカナ';update()}));

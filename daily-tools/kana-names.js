@@ -13,7 +13,7 @@ for(let i=0xff66;i<=0xff9d;i++)for(let mark of ['','ﾞ','ﾟ']){
 function format(value){
  const raw=value.normalize('NFKC').trim().replace(/[-‐]/g,'ー')
  if(!raw)return ''
- const full=kata(romaji(raw).out)
+ const full=window.twNameKana(raw)||kata(romaji(raw).out)
  if(!/^[ァ-ヴー]+$/.test(full))return null
  return q('nameFormat').value==='h'?hira(full):q('nameFormat').value==='n'?[...full].map(k=>half.get(k)).join(''):full
 }
