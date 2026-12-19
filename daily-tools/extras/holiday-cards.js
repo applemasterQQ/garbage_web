@@ -8,10 +8,10 @@ function draw(){
  const shape=$('layout').value
  const w=canvas.width=shape==='landscape'?1680:1080,h=canvas.height=shape==='story'?1920:1080
  const side=Math.min(w,h),left=(w-side)/2,top=h-side
- if(top)ctx.drawImage(scene,0,0,1080,1,0,0,w,top+1)
+ if(top)ctx.drawImage(scene,0,0,scene.naturalWidth,1,0,0,w,top+1)
  if(left){
-  ctx.save();ctx.translate(left,0);ctx.scale(-1,1);ctx.drawImage(scene,0,0);ctx.restore()
-  ctx.save();ctx.translate(w-left,0);ctx.scale(-1,1);ctx.drawImage(scene,-1080,0);ctx.restore()
+  ctx.save();ctx.translate(left,0);ctx.scale(-1,1);ctx.drawImage(scene,0,0,side,side);ctx.restore()
+  ctx.save();ctx.translate(w-left,0);ctx.scale(-1,1);ctx.drawImage(scene,-side,0,side,side);ctx.restore()
  }
  ctx.drawImage(scene,left,top,side,side)
  const pic=photo||($('mascot').checked?mascot:null)
@@ -27,6 +27,10 @@ function draw(){
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=$('color').value
  function line(value,y,size,bold=false){
   ctx.font=(bold?'bold ':'')+size+'px '+$('font').value
+  if(selected.dataset.ink==='#fff9be'){
+   ctx.lineJoin='round';ctx.lineWidth=bold?9:5;ctx.strokeStyle='#103c2f'
+   ctx.strokeText(value,w/2,y,Math.min(w*.83,1190))
+  }
   ctx.fillText(value,w/2,y,Math.min(w*.83,1190))
  }
  const units=Array.from($('greeting').value),n=units.length>42?3:units.length>21?2:1,len=Math.ceil(units.length/n)
@@ -43,16 +47,22 @@ async function choose(btn){
   const key=id==='headline'?'title':'msg'
   if(!selected||$(id).value===selected.dataset[key])$(id).value=btn.dataset[key]
  }
- if(selected?.dataset.i!==btn.dataset.i)$('color').value=btn.dataset.i==='3'?'#762d26':'#ffffff'
+ if(selected!==btn&&btn.dataset.ink)$('color').value=btn.dataset.ink;else if(selected?.dataset.i!==btn.dataset.i)$('color').value=btn.dataset.i==='3'?'#762d26':'#ffffff'
  selected=btn;scene=null;$('download').disabled=$('share').disabled=true
  $('status').textContent='…'
- const im=new Image();im.src=btn.querySelector('img').src
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+ const im=new Image()
+ const ready=new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject})
+ im.src=btn.querySelector('img').src
  $('original').href=im.src
- try{await im.decode();if(selected!==btn)return;scene=im;draw()
+ try{await ready;if(selected!==btn)return;scene=im;draw()
  $('status').textContent=btn.textContent;$('download').disabled=$('share').disabled=false
  }catch{if(selected===btn)$('status').textContent=failure}
 }
-for(const b of choices)b.onclick=()=>choose(b)
+for(const b of choices)b.onclick=()=>{
+ choose(b)
+ if(matchMedia('(max-height:480px)').matches)canvas.scrollIntoView({block:'center'})
+}
 for(const t of tabs)t.onclick=()=>{
  for(const tab of tabs)tab.setAttribute('aria-pressed',String(t===tab))
  for(const b of choices)b.hidden=b.dataset.i!==t.dataset.group
