@@ -1,4 +1,78 @@
-(()=>{'use strict';const c=document.querySelector('#card'),x=c.getContext('2d'),$=s=>document.querySelector(s),themes={xmas:{bg:'#073b32',accent:'#d44b46',title:'聖誕快樂'},newyear:{bg:'#142c59',accent:'#edc66b',title:'迎接 2027'},lunar:{bg:'#8b1826',accent:'#f5cf79',title:'羊年大吉'}};let photo=null;const mascot=new Image();mascot.src='/mascot.png';mascot.onload=draw;mascot.onerror=draw;function crop(im,dx,dy,dw,dh){const scale=Math.max(dw/im.width,dh/im.height),sw=dw/scale,sh=dh/scale,sx=(im.width-sw)/2,sy=(im.height-sh)/2;x.drawImage(im,sx,sy,sw,sh,dx,dy,dw,dh)}function text(str,px,py,size,max){x.font=`${size}px ${$('#font').value}`;while(x.measureText(str).width>max&&size>14){size-=2;x.font=`${size}px ${$('#font').value}`}x.fillText(str,px,py,max)}function draw(){const layout=$('#layout').value;c.width=layout==='story'?900:layout==='landscape'?1400:1080;c.height=layout==='story'?1600:layout==='landscape'?900:1080;const w=c.width,h=c.height,t=themes[$('#theme').value],v=Number($('#variant').value),scale=Math.min(w,h)/1080;x.fillStyle=t.bg;x.fillRect(0,0,w,h);const rand=n=>((Math.sin(n*127.1+v*19)*43758.5453)%1+1)%1;for(let i=0;i<48;i++){const px=rand(i+1)*w,py=rand(i+84)*h,r=(3+rand(i+191)*9)*scale;x.globalAlpha=v===2?.12:.34;x.fillStyle=i%2?t.accent:'#fff';x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill()}x.globalAlpha=1;x.strokeStyle=t.accent;x.lineWidth=(v===2?5:12)*scale;x.strokeRect(32*scale,32*scale,w-64*scale,h-64*scale);const cx=w/2, top=h*.17, deco=Math.min(w,h)*.20;
-if($('#theme').value==='xmas'){x.fillStyle=t.accent;x.beginPath();x.moveTo(cx,top);x.lineTo(cx-deco*.55,top+deco*.85);x.lineTo(cx+deco*.55,top+deco*.85);x.closePath();x.fill();x.fillStyle='#72533c';x.fillRect(cx-deco*.09,top+deco*.84,deco*.18,deco*.22);for(let i=0;i<9;i++){x.fillStyle=i%2?'#fff':t.accent;x.beginPath();x.arc(cx+(rand(i+9)-.5)*deco,top+deco*(.18+rand(i+29)*.6),4*scale,0,7);x.fill()}}
-else if($('#theme').value==='newyear'){x.strokeStyle=t.accent;x.lineWidth=3*scale;for(let b=0;b<4;b++){let bx=w*(.15+b*.23),by=top+rand(b+40)*deco*.7;for(let i=0;i<12;i++){let a=i*Math.PI/6;x.beginPath();x.moveTo(bx,by);x.lineTo(bx+Math.cos(a)*deco*.23,by+Math.sin(a)*deco*.23);x.stroke()}}x.fillStyle='#101e38';x.fillRect(w*.08,top+deco*.65,w*.84,deco*.36);for(let i=0;i<12;i++){let bx=w*(.1+i*.073),bh=deco*(.12+rand(i+61)*.28);x.fillRect(bx,top+deco*.65-bh,w*.045,bh)}}else{for(let i=0;i<3;i++){let lx=w*(.28+i*.22),ly=top+deco*.35;x.fillStyle=i===1?'#d93d35':t.accent;x.beginPath();x.ellipse(lx,ly,deco*.12,deco*.17,0,0,7);x.fill();x.strokeStyle='#fbe4ac';x.lineWidth=2*scale;x.stroke();x.beginPath();x.moveTo(lx,ly-deco*.17);x.lineTo(lx,ly+deco*.17);x.stroke();x.strokeStyle=t.accent;x.beginPath();x.moveTo(lx,ly-deco*.17);x.lineTo(lx,ly-deco*.24);x.stroke()}}
-const image=photo||mascot, radius=Math.min(w,h)*.12;if(image.complete&&image.naturalWidth){x.save();x.beginPath();x.arc(cx,h*.40,radius,0,7);x.clip();crop(image,cx-radius,h*.40-radius,radius*2,radius*2);x.restore();x.strokeStyle=t.accent;x.lineWidth=5*scale;x.beginPath();x.arc(cx,h*.40,radius,0,7);x.stroke()}x.fillStyle=$('#color').value;x.textAlign='center';x.textBaseline='middle';text(t.title,cx,h*.57,Math.round(w*.064),w*.88);text($('#greeting').value,cx,h*Number($('#position').value)/100,Math.round(w*.044),w*.84);text($('#signature').value,cx,h*.88,Math.round(w*.027),w*.84)}document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',draw));$('#photo').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){$('#photoStatus').textContent='請選擇圖片檔案。';return}const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{photo=im;$('#photoStatus').textContent='已載入照片，可按「移除照片」還原吉祥物。';URL.revokeObjectURL(url);draw()};im.onerror=()=>{URL.revokeObjectURL(url);$('#photoStatus').textContent='照片無法讀取，請換一張圖片。'};im.src=url});$('#removePhoto').onclick=()=>{photo=null;$('#photo').value='';$('#photoStatus').textContent='已移除照片，改用 GarbageTools 吉祥物。';draw()};$('#download').onclick=()=>{try{const a=document.createElement('a');a.download='holiday-card.png';a.href=c.toDataURL('image/png');a.click()}catch(e){$('#photoStatus').textContent='無法匯出圖片，請重新載入頁面後再試。'}};$('#share').onclick=()=>{c.toBlob(async b=>{if(!b){$('#photoStatus').textContent='無法製作圖片，請稍後重試。';return}try{const f=new File([b],'holiday-card.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:'節慶賀卡'});else $('#download').click()}catch(e){if(e.name!=='AbortError')$('#photoStatus').textContent='分享未完成，可改用「下載 PNG」。'}},'image/png')};draw()})();
+const $=id=>document.getElementById(id),canvas=$('card'),ctx=canvas.getContext('2d')
+const choices=[...document.querySelectorAll('#gallery button')],tabs=[...document.querySelectorAll('#categories button')]
+const mascot=new Image(),lang=document.documentElement.lang.slice(0,2)
+const failure={ja:'画像を読み込めません。',en:'Unable to load image.',zh:'圖片無法載入，請重新選擇。'}[lang]
+let scene,photo,selected,photoVersion=0
+function draw(){
+ if(!scene)return
+ const shape=$('layout').value
+ const w=canvas.width=shape==='landscape'?1680:1080,h=canvas.height=shape==='story'?1920:1080
+ const side=Math.min(w,h),left=(w-side)/2,top=h-side
+ if(top)ctx.drawImage(scene,0,0,1080,1,0,0,w,top+1)
+ if(left){
+  ctx.save();ctx.translate(left,0);ctx.scale(-1,1);ctx.drawImage(scene,0,0);ctx.restore()
+  ctx.save();ctx.translate(w-left,0);ctx.scale(-1,1);ctx.drawImage(scene,-1080,0);ctx.restore()
+ }
+ ctx.drawImage(scene,left,top,side,side)
+ const pic=photo||($('mascot').checked?mascot:null)
+ if(pic?.naturalWidth){
+  const size=Math.min(pic.naturalWidth,pic.naturalHeight),d=shape==='story'?326:166
+  const x=w/2,y=shape==='story'?h*.525:h*.535
+  ctx.save();ctx.beginPath();ctx.arc(x,y,d/2,0,Math.PI*2);ctx.clip()
+  ctx.fillStyle='#fff5e6';ctx.fillRect(x-d/2,y-d/2,d,d)
+  ctx.drawImage(pic,(pic.naturalWidth-size)/2,(pic.naturalHeight-size)/2,size,size,x-d/2,y-d/2,d,d)
+  ctx.restore();ctx.lineWidth=6;ctx.strokeStyle='#ffdb91';ctx.stroke()
+ }
+ let cy=h*Number($('position').value)/100
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=$('color').value
+ function line(value,y,size,bold=false){
+  ctx.font=(bold?'bold ':'')+size+'px '+$('font').value
+  ctx.fillText(value,w/2,y,Math.min(w*.83,1190))
+ }
+ const units=Array.from($('greeting').value),n=units.length>42?3:units.length>21?2:1,len=Math.ceil(units.length/n)
+ if(pic&&shape!=='story')cy=Math.min(cy,456-n*44)
+ line($('headline').value,cy-85,88,true)
+ for(let i=0;i<n;i++)line(units.slice(i*len,i*len+len).join(''),cy+3+i*44,39)
+ line($('signature').value,cy+n*44+16,31)
+ ctx.strokeStyle=$('variant').value==='1'?'#efc57c':$('color').value;ctx.lineWidth=4
+ for(let i=0;i<Number($('variant').value);i++){const j=26+i*11;ctx.strokeRect(j,j,w-j*2,h-j*2)}
+}
+async function choose(btn){
+ for(const b of choices)b.setAttribute('aria-pressed',String(b===btn))
+ for(const id of ['headline','greeting']){
+  const key=id==='headline'?'title':'msg'
+  if(!selected||$(id).value===selected.dataset[key])$(id).value=btn.dataset[key]
+ }
+ if(selected?.dataset.i!==btn.dataset.i)$('color').value=btn.dataset.i==='3'?'#762d26':'#ffffff'
+ selected=btn;scene=null;$('download').disabled=$('share').disabled=true
+ $('status').textContent='…'
+ const im=new Image();im.src=btn.querySelector('img').src
+ $('original').href=im.src
+ try{await im.decode();if(selected!==btn)return;scene=im;draw()
+ $('status').textContent=btn.textContent;$('download').disabled=$('share').disabled=false
+ }catch{if(selected===btn)$('status').textContent=failure}
+}
+for(const b of choices)b.onclick=()=>choose(b)
+for(const t of tabs)t.onclick=()=>{
+ for(const tab of tabs)tab.setAttribute('aria-pressed',String(t===tab))
+ for(const b of choices)b.hidden=b.dataset.i!==t.dataset.group
+ $('gallery').scrollTop=0;choose(choices.find(b=>!b.hidden))
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',draw))
+mascot.onload=draw;mascot.src='/mascot.png'
+$('photo').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ const ver=++photoVersion,im=new Image();im.src=URL.createObjectURL(file)
+ try{if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error()
+ await im.decode();if(ver===photoVersion){photo=im;draw()}}
+ catch{$('status').textContent=failure}finally{URL.revokeObjectURL(im.src)}
+}
+$('removePhoto').onclick=()=>{photoVersion++;photo=null;$('photo').value='';draw()}
+$('download').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='GarbageTools-card.png';a.click()}
+$('share').onclick=()=>canvas.toBlob(async blob=>{
+ try{const files=[new File([blob],'card.png',{type:'image/png'})]
+ if(navigator.canShare?.({files}))await navigator.share({files});else $('download').click()}
+ catch(e){if(e.name!=='AbortError')$('download').click()}
+})
+if(tabs.length)tabs[0].click();else choose(choices[0])
+
