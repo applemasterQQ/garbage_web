@@ -1,0 +1,82 @@
+[
+  {
+    "platform": "Uber Eats",
+    "code": "十二來外帶",
+    "title": "外帶自取滿 179 元享 7 折",
+    "terms": "需綁定信用卡付款，每筆最多折 60 元，最多 5 次。",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "source": "https://www.uber.com/tw/zh-tw/blog/2026-dec-perk/",
+    "checked": "2026-12-19"
+  },
+  {
+    "platform": "Uber Eats",
+    "code": "聖誕來買優",
+    "title": "優市滿 899 元享 9 折",
+    "terms": "限 Uber Eats 優市，最高折 120 元。門檻按其他優惠後商品小計，運費與服務費不計。",
+    "start": "2026-11-30",
+    "end": "2026-12-24",
+    "source": "https://www.uber.com/tw/zh-tw/blog/2026-dec-perk/",
+    "checked": "2026-12-19"
+  },
+  {
+    "platform": "Uber Eats",
+    "code": "跨年來買優",
+    "title": "跨年優市滿 899 元享 9 折",
+    "terms": "限 Uber Eats 優市，最高折 500 元。門檻按其他優惠後商品小計，運費與服務費不計。",
+    "start": "2026-12-25",
+    "end": "2027-01-07",
+    "source": "https://www.uber.com/tw/zh-tw/blog/2026-dec-perk/",
+    "checked": "2026-12-19"
+  },
+  {
+    "platform": "foodpanda",
+    "code": "年末叫外送",
+    "title": "pandapro 指定餐廳滿 299 元享 85 折",
+    "terms": "會員限定，最多折 45 元。公開資訊對使用次數有出入，請查看帳戶剩餘次數。",
+    "start": "",
+    "end": "2026-12-31",
+    "source": "https://www.callingtaiwan.com.tw/foodpanda-coupon-code/",
+    "checked": "2026-12-19"
+  },
+  {
+    "platform": "foodpanda",
+    "code": "天天取天天爽",
+    "title": "自取滿 260 折 80、滿 360 折 110",
+    "terms": "限指定餐廳自取，適用帳戶與金額以結帳畫面為準。",
+    "start": "",
+    "end": "2026-12-31",
+    "source": "https://www.callingtaiwan.com.tw/foodpanda-coupon-code/",
+    "checked": "2026-12-19"
+  },
+  {
+    "platform": "foodpanda",
+    "code": "吉野家請你吃",
+    "title": "吉野家指定品項 0 元",
+    "terms": "pandapro 會員於指定專區自取，限一個品項，每人一次。",
+    "start": "",
+    "end": "2026-12-31",
+    "source": "https://www.callingtaiwan.com.tw/foodpanda-coupon-code/",
+    "checked": "2026-12-19"
+  },
+  {
+    "platform": "foodpanda",
+    "code": "psctbc612",
+    "title": "中信 LINE Pay 信用卡滿 260 折 20",
+    "terms": "限指定信用卡，每人限一次，額滿截止。",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "source": "https://tw.news.yahoo.com/foodpanda%E5%84%AA%E6%83%A0%E6%87%B6%E4%BA%BA%E5%8C%85-3%E5%A4%A7%E4%BA%BA%E6%B0%A3%E5%93%81%E7%89%8C%E5%85%8D%E8%B2%BB%E5%90%83-%E6%96%B0%E6%9C%83%E5%93%A1%E8%A8%82%E5%8D%8A%E5%B9%B4%E5%86%8D%E9%80%81%E7%BE%8E%E9%A3%9F%E9%87%91-110249367.html",
+    "checked": "2026-12-19"
+  },
+  {
+    "platform": "foodpanda",
+    "code": "年末爽買",
+    "title": "生鮮雜貨滿 300 元享 6 折",
+    "terms": "限指定用戶於活動平日領取一次，折抵上限 120 元，名額有限。",
+    "start": "2026-12-14",
+    "end": "2026-12-25",
+    "source": "https://tw.news.yahoo.com/foodpanda%E5%84%AA%E6%83%A0%E6%87%B6%E4%BA%BA%E5%8C%85-3%E5%A4%A7%E4%BA%BA%E6%B0%A3%E5%93%81%E7%89%8C%E5%85%8D%E8%B2%BB%E5%90%83-%E6%96%B0%E6%9C%83%E5%93%A1%E8%A8%82%E5%8D%8A%E5%B9%B4%E5%86%8D%E9%80%81%E7%BE%8E%E9%A3%9F%E9%87%91-110249367.html",
+    "checked": "2026-12-19"
+  }
+]
