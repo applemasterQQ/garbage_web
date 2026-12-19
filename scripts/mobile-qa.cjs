@@ -58,10 +58,9 @@ async function inspect(page, locale, width) {
   assert.ok(rect.x >= -1 && rect.x + rect.width <= width + 1, label + ' locale list clipped')
   await toggle.tap()
   await chinese.waitFor({ state: 'hidden' })
-  if (width === 390) {
+  if (width === 390 && locale) {
     await toggle.tap()
-    await chinese.tap()
-    await page.waitForURL(origin + '/toolbox')
+    await Promise.all([page.waitForURL(origin + '/toolbox'), chinese.tap()])
     assert.match(await page.locator('h1').innerText(), /工具/)
   }
 }
@@ -82,6 +81,15 @@ async function run() {
         try { await inspect(page, locale, width) }
         catch (error) { errors.push([locale || 'zh', width, error.message].join(' ')) }
       }
+    }
+    for (const locale of ['', 'en/', 'ja/', 'es/', 'pt/', 'th/', 'vi/', 'id/']) {
+      await page.goto(origin + '/' + locale)
+      const query = page.locator('.hero input[type=search]')
+      const result = page.locator('main a[href*="/extras/"]').first()
+      const slug = (await result.getAttribute('href')).split('/').pop()
+      await query.fill(slug)
+      await page.locator('main a[href$="/'+slug+'"]:visible').first().waitFor()
+      await query.clear()
     }
     for (const locale of ['', 'en/']) {
       await page.goto(origin + '/' + locale)
