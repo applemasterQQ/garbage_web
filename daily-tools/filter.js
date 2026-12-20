@@ -13,6 +13,8 @@
   let selected = 0
   function filter() {
     const input = normalize(search.value.trim())
+    const picks=document.querySelector('.gt-picks')
+    if(picks) picks.hidden=!!input||!!selected
     const words = input.split(/\s+/)
     let found = false
     function match(card) {

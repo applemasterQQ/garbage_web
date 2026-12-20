@@ -24,14 +24,16 @@ function draw(){
   ctx.restore();ctx.lineWidth=6;ctx.strokeStyle='#ffdb91';ctx.stroke()
  }
  let cy=h*Number($('position').value)/100
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=$('color').value
+ const align=['center','left','right'][$('align').selectedIndex],scale=Number($('scale').value)/100
+ const tx=align==='left'?w*.105:align==='right'?w*.895:w/2
+ ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=$('color').value
  function line(value,y,size,bold=false){
-  ctx.font=(bold?'bold ':'')+size+'px '+$('font').value
+  ctx.font=(bold?'bold ':'')+Math.round(size*scale)+'px '+$('font').value
   if(selected.dataset.ink==='#fff9be'){
    ctx.lineJoin='round';ctx.lineWidth=bold?9:5;ctx.strokeStyle='#103c2f'
-   ctx.strokeText(value,w/2,y,Math.min(w*.83,1190))
+   ctx.strokeText(value,tx,y,Math.min(w*.79,1190))
   }
-  ctx.fillText(value,w/2,y,Math.min(w*.83,1190))
+  ctx.fillText(value,tx,y,Math.min(w*.79,1190))
  }
  const units=Array.from($('greeting').value),n=units.length>42?3:units.length>21?2:1,len=Math.ceil(units.length/n)
  if(pic&&shape!=='story')cy=Math.min(cy,456-n*44)
@@ -40,6 +42,40 @@ function draw(){
  line($('signature').value,cy+n*44+16,31)
  ctx.strokeStyle=$('variant').value==='1'?'#efc57c':$('color').value;ctx.lineWidth=4
  for(let i=0;i<Number($('variant').value);i++){const j=26+i*11;ctx.strokeRect(j,j,w-j*2,h-j*2)}
+ accent($('accent').selectedIndex,w,h)
+}
+function accent(kind,w,h){
+ if(!kind)return
+ for(const x of [88,w-88]){
+  ctx.save();ctx.translate(x,85)
+  if(kind===1){
+   ctx.fillStyle='#e5ae42'
+   ctx.fillRect(-3,-85,6,55);ctx.fillRect(-24,-46,48,92);ctx.fillRect(-6,42,12,28)
+   ctx.strokeStyle='#ffd990';ctx.lineWidth=3;ctx.fillStyle='#bf291f'
+   for(const radius of [44,31,13]){
+    ctx.beginPath();ctx.ellipse(0,0,radius,40,0,0,Math.PI*2);ctx.fill();ctx.stroke()
+   }
+  }else if(kind===2){
+   ctx.fillStyle='#ca2851';ctx.strokeStyle='#fff2da';ctx.lineWidth=3
+   for(let i=0;i<5;i++){
+    ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.arc(0,-26,21,0,Math.PI*2);ctx.fill();ctx.stroke()
+   }
+   ctx.fillStyle='#ffda62';ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.fill()
+  }else{
+   ctx.strokeStyle='#f6ffff';ctx.lineWidth=6;ctx.lineCap='round';ctx.shadowColor='#2379ad';ctx.shadowBlur=5
+   for(let i=0;i<6;i++){
+    ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-46)
+    ctx.moveTo(-12,-36);ctx.lineTo(0,-25);ctx.lineTo(12,-36);ctx.stroke()
+   }
+  }
+  ctx.restore()
+ }
+}
+$('copyText').onclick=async()=>{
+ const text=['headline','greeting','signature'].map(id=>$(id).value.trim()).filter(Boolean).join('\n')
+ if(!text)return
+ try{await navigator.clipboard.writeText(text);$('status').textContent=$('copyText').dataset.done}
+ catch{window.prompt($('copyText').dataset.manual,text)}
 }
 async function choose(btn){
  for(const b of choices)b.setAttribute('aria-pressed',String(b===btn))

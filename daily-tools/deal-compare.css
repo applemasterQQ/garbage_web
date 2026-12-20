@@ -1,0 +1,16 @@
+#deal-compare{margin:18px 0;color:#16253b;font:inherit}
+#deal-compare details{border:1px solid #bbd3cc;background:#fff;border-radius:16px;padding:16px}
+#deal-compare summary{cursor:pointer;font-size:18px;font-weight:750;color:#14564f}
+#deal-compare form{display:block;padding:0;background:none;box-shadow:none;border:0}
+#deal-compare .dc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+#deal-compare fieldset{min-width:0;border:1px solid #cedbd7;border-radius:14px;padding:14px;margin:12px 0}
+#deal-compare legend{color:#155344;font-weight:800}
+#deal-compare label{display:block;margin:6px 0;font-size:15px}
+#deal-compare input:not([type=checkbox]),#deal-compare select{display:block;box-sizing:border-box;width:100%;padding:9px;font:inherit;border:1px solid #abc3bc;border-radius:8px;background:#fff;color:#17253b}
+#deal-compare input:disabled{opacity:.4}
+#deal-compare output{display:block;font-weight:800;background:#e3f6ed;color:#154c40;padding:14px;border-radius:10px}
+#deal-compare button{color:#14564f;background:white;padding:9px 12px;border:1px solid #b0ccc3;border-radius:12px;margin:10px 0}
+#deal-compare #dc-soon{width:18px;height:18px;vertical-align:middle}
+#dc-summary{font-size:14px}
+#offers article.dc-hide{display:none!important}
+#offers article.dc-urgent{box-shadow:inset 4px 0 #cf621c}
