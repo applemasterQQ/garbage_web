@@ -165,6 +165,30 @@ async function run() {
       await page.locator('a[href="/' + locale + 'mortgage"]:visible').first().waitFor()
       await field.clear()
     }
+    await page.route('**/api/**',route=>{
+      const api=new URL(route.request().url()).pathname
+      const body=api==='/api/trucks'?[{lineid:'新北1',location:'板橋測試站',latitude:25,longitude:121.4,time:'2020/01/01 09:00:00'}]:api==='/api/bikes'?[{sna:'松山測試站',latitude:25,longitude:121.6,mday:'2020-01-01 09:00:00'}]:api==='/api/toilets'?[{name:'無障礙測試點',address:'新北'}]:[]
+      return route.fulfill({json:body})
+    })
+    for(const [slug,id,word] of [['waste','trucks','板橋測試站'],['traffic','bikes','松山測試站'],['facilities','toilets','無障礙測試點'],['weather','weather',''],['fx','fx','']]){
+      await page.goto(origin+'/live/'+slug)
+      const panel=page.locator('#'+id+' .workspace')
+      await panel.locator('input, select, button').first().waitFor({timeout:5000})
+      if(word)await panel.getByText(word,{exact:false}).first().waitFor({timeout:5000})
+      if(slug==='waste'){
+        await panel.getByText('開啟地圖',{exact:true}).click()
+        assert.match(await panel.innerText(),/OpenStreetMap/)
+      }
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' overflow')
+    }
+    await page.goto(origin+'/kits/life')
+    await page.locator('#gt-return summary').click()
+    await page.locator('#gt-return .gt-star').first().click()
+    assert.match(await page.evaluate(()=>localStorage.getItem('gt_stars')),/kits\/life/)
+    assert.equal(await page.evaluate(()=>localStorage.getItem('gt_visits')),null)
+    await page.goto(origin+'/extras/tax-refund')
+    await page.locator('#tool-form input').first().evaluate(el=>{el.value='9000';el.dispatchEvent(new Event('input',{bubbles:true}))})
+    assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('gt_tool_'))),false)
     const kitTools = new Map()
     for(const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.js') && f!=='kit-ui.js')){
       require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'kits',file),'utf8'),{

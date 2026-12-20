@@ -40,7 +40,7 @@ function photo(d,mark){
  if(!f)return
  if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20000000){p.textContent='請使用 20 MB 內的 JPEG、PNG 或 WebP。';return}
  try{
- const image=await createImageBitmap(f)
+ if(f.size>25000000)throw Error("size");const image=await createImageBitmap(f)
  if(n!==serial){image.close();return}
  pic=image
  const ratio=Math.min(1,4096/Math.max(pic.width,pic.height),Math.sqrt(12000000/(pic.width*pic.height)))
