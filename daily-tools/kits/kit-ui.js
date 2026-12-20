@@ -60,6 +60,6 @@ function register(items) {
       console.error(item.id, err)
     }
   }
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  const target = document.getElementById(location.hash.slice(1))
   target?.scrollIntoView()
 }

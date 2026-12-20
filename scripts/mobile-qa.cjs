@@ -165,6 +165,27 @@ async function run() {
       await page.locator('a[href="/' + locale + 'mortgage"]:visible').first().waitFor()
       await field.clear()
     }
+    const kitTools = new Map()
+    for(const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.js') && f!=='kit-ui.js')){
+      require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'kits',file),'utf8'),{
+        register:items=>items.forEach(x=>kitTools.set(x.id,x.calc))
+      })
+    }
+    for(const [id,args,expected] of [
+      ['watt-hours',[20000,3.7],/74 Wh/],
+      ['power-bank',['華航',3],/超過每人/],
+      ['liquid',['100,101'],/瓶號：2/],
+      ['carrier',[55,45,38],/超限.*\n.*符合/],
+      ['subsidy',['臺北市',61137*12,1,0],/達到或超過/],
+      ['hotel-nights',['2028-02-28','2028-03-01',2000,1,0,2],/3 天 2 夜/],
+      ['hotel-nights',['2027-01-01','2027-01-01',0,1,0,1],/晚於/],
+      ['pull-odds',[0,3,3,0,1,20],/40.00 元/],
+      ['final',[72,40,60],/42 分/],
+      ['interest-pay',[1000000,1.8,12],/18,000/],
+      ['cashback-cap',[3,300,10000,2000],/增加回饋 0/],
+      ['unit',[99,0,10,99,10,5],/大於零/],
+      ['price',[120,30,70],/小於/]
+    ])assert.match(kitTools.get(id)(...args),expected,id)
     // Exercise all Traditional Chinese kits in a narrow browser, including lazy local QR loading.
     await page.setViewportSize({width:375,height:812})
     for (const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.html'))) {
