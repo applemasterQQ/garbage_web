@@ -166,8 +166,8 @@ async function run() {
       await field.clear()
     }
     for (const prefix of ['/', '/en/', '/ja/']) {
-      if (!prefix) {
-        await page.goto(origin + 'extras/tax-refund')
+      if (prefix === '/') {
+        await page.goto(origin + '/extras/tax-refund')
         const inputs = page.locator('#jp-receipt input')
         const refund = page.locator('#jp-total strong').nth(3)
         await inputs.nth(2).fill('60')
@@ -176,7 +176,7 @@ async function run() {
         assert.equal(await refund.textContent(),'¥0')
         await inputs.nth(0).fill('３，３００')
         assert.equal(await refund.textContent(),'¥400')
-        await page.goto(origin + 'extras/full-half-width')
+        await page.goto(origin + '/extras/full-half-width')
         await page.locator('#tool-form textarea').fill('ＡＢＣ　１２３')
         await page.locator('#tool-form select').selectOption('toFull')
         await page.locator('#tool-form select').selectOption('toHalf')
@@ -184,7 +184,7 @@ async function run() {
       }
       await page.goto(origin + prefix + 'extras/number-to-chinese')
       const amount = page.locator('#tool-form textarea')
-      if (!prefix) {
+      if (prefix === '/') {
         await amount.fill('NT$ 12,005')
         assert.equal(await page.locator('#tool-results strong').first().textContent(),'壹萬貳仟零伍元整')
       }
