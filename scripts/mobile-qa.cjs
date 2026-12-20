@@ -165,6 +165,33 @@ async function run() {
       await page.locator('a[href="/' + locale + 'mortgage"]:visible').first().waitFor()
       await field.clear()
     }
+    // Exercise all Traditional Chinese kits in a narrow browser, including lazy local QR loading.
+    await page.setViewportSize({width:375,height:812})
+    for (const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.html'))) {
+      await page.goto(origin+'/kits/'+file.slice(0,-5))
+      const issues = await page.evaluate(()=>{
+        const bad = []
+        for(const box of document.querySelectorAll('article')) {
+          const content = box.querySelector('.workspace')
+          if(!content.children.length || content.textContent.includes('無法載入，請重新整理') ||
+             /NaN|Infinity|undefined|請檢查欄位是否/.test(content.querySelector('output')?.textContent||'')) bad.push(box.id)
+          if(box.scrollWidth>box.clientWidth+5) bad.push(box.id+' overflow')
+        }
+        if(document.documentElement.scrollWidth>innerWidth+5)bad.push('page overflow')
+        return bad
+      })
+      if(issues.length)errors.push(file+' '+issues.join(','))
+      if(file==='life.html'){
+        await page.locator('#hotel-nights input').nth(1).fill('2027-01-04')
+        assert.match(await page.locator('#hotel-nights output').textContent(),/4 天 3 夜/)
+        await page.locator('#hotel-nights button[type=reset]').click()
+        await page.locator('#hotel-nights output').filter({hasText:'3 天 2 夜'}).waitFor()
+      }
+      if(file==='seller.html'){
+        await page.locator('#qr button').first().click()
+        await page.locator('#qr canvas, #qr img, #qr a[download]').first().waitFor({timeout:6000})
+      }
+    }
     for (const prefix of ['/', '/en/', '/ja/']) {
       if (prefix === '/') {
         await page.goto(origin + '/extras/tax-refund')

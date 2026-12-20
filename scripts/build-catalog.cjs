@@ -21,6 +21,7 @@ const locales = [
   ['vi/', 'Tìm công cụ', 'Không tìm thấy công cụ.','Trang chủ','Công cụ'],
   ['th/', 'ค้นหาเครื่องมือ', 'ไม่พบเครื่องมือ','หน้าแรก','เครื่องมือ']
 ]
+const kits = require('./build-kits.cjs')(root,catalog)
 const seen = new Set()
 const link = (url, text) => '<a href="' + url + '">' + text + '</a>'
 for (const [i, [lang, prompt, empty, home, tools, guides]] of locales.entries()) {
@@ -35,6 +36,7 @@ for (const [i, [lang, prompt, empty, home, tools, guides]] of locales.entries())
     entries.push([byId.get(id), prefix+'extras/'+id, title])
     seen.add(id)
   }
+  if (!lang) entries.push(...kits)
   const input = '<label>⌕<input type="search" aria-label="'+prompt+'" placeholder="'+prompt+'"></label>'
   const nav = link(prefix,home) + link(prefix+'toolbox',tools) + (guides ? link(prefix+'guides',guides) : '') + (!lang ? link('/taiwan','優惠') : '')
   for (const name of guides ? ['index','toolbox','guides'] : ['index','toolbox']) {
