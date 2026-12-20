@@ -53,7 +53,7 @@ async function api(url,ctx){
   const hit=await cache.match(key)
   if(hit)return hit
   try{
-    const upstream=await fetch(target,{redirect:'error',headers:{Accept:'application/json','User-Agent':'GarbageTools/1.0 https://garbagetools.com/about'},signal:AbortSignal.timeout(13500)})
+    const upstream=await fetch(target,{redirect:'manual',headers:{Accept:'application/json','User-Agent':'GarbageTools/1.0 https://garbagetools.com/about'}})
     if(!upstream.ok || Number(upstream.headers.get('Content-Length'))>8000000)return fail(502)
     const bytes=await upstream.arrayBuffer()
     if(bytes.byteLength>8000000||!/^\s*[[{]/.test(new TextDecoder().decode(bytes.slice(0,64))))return fail(502)
@@ -64,7 +64,8 @@ async function api(url,ctx){
     }
     const headers={'Content-Type':'application/json; charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'public, max-age='+ttl[id],'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",'Cross-Origin-Resource-Policy':'same-origin','X-Data-Fetched':new Date().toISOString()}
     const res=new Response(body,{headers})
-    ctx.waitUntil(cache.put(key,res.clone()).catch(()=>{}))
+    const write=cache.put(key,res.clone()).catch(()=>{})
+    if(ctx?.waitUntil)ctx.waitUntil(write);else await write
     return res
   }catch{return fail(503)}
 }
