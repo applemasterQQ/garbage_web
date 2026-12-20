@@ -40,8 +40,9 @@ function photo(d,mark){
  if(!f)return
  if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20000000){p.textContent='請使用 20 MB 內的 JPEG、PNG 或 WebP。';return}
  try{
- if(f.size>25000000)throw Error("size");const image=await createImageBitmap(f)
+ const image=await createImageBitmap(f)
  if(n!==serial){image.close();return}
+ if(image.width*image.height>48000000){image.close();p.textContent='圖片上限為 4800 萬像素。';return}
  pic=image
  const ratio=Math.min(1,4096/Math.max(pic.width,pic.height),Math.sqrt(12000000/(pic.width*pic.height)))
  c.width=Math.max(1,Math.round(pic.width*ratio));c.height=Math.max(1,Math.round(pic.height*ratio));c.hidden=false;c.style.display='block';draw()
