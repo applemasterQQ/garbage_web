@@ -1,5 +1,5 @@
 const feeds = {
-  oil:'https://vipmbr.cpc.com.tw/openData/MainProdListPrice',
+  oil:'https://vipmbr.cpc.com.tw/opendata/mainprodlistprice',
   road:'https://tisvcloud.freeway.gov.tw/history/motc20/LiveTraffic.xml',
   section:'https://tisvcloud.freeway.gov.tw/history/motc20/Section.xml',
   "bikes": "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json",

@@ -7,6 +7,8 @@
     asset.src='/return-tools.js'
     document.head.append(asset)
   }
+  // Keep third-party scripts out of local document, personal and location workflows.
+  const privatePage=/^\/(?:kits\/(?:digital|rent|seller|school)|extras\/(?:image-studio|pdf-studio|business-forms|batch-money)|live\/(?:waste|traffic|facilities))\/?$/.test(location.pathname)
   const id='G-602ZEJ0Q75', key='gt.analytics.v2'
   if(location.hostname!=='garbagetools.com'||document.getElementById('gt-privacy')) return
   const url=document.querySelector('link[rel=canonical]')?.href
@@ -85,7 +87,7 @@
   } catch {}
   function gtag(){ window.dataLayer.push(arguments) }
   function start(){
-    if(active) return
+    if(active || privatePage) return
     window.dataLayer=window.dataLayer||[]
     active=true
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})

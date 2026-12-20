@@ -15,7 +15,10 @@ async function liveData(path){
     const [desc,available]=await Promise.all([liveData('/api/desc'),liveData('/api/available')])
     return {desc,available}
   }
-  const response=await fetch(path,{credentials:'omit',signal:AbortSignal.timeout(22000)})
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),22000)
+  let response
+  try{response=await fetch(path,{credentials:'omit',signal:controller.signal})}finally{clearTimeout(timer)}
   if(!response.ok)throw Error('Data unavailable')
   if(['/api/available','/api/desc','/api/road','/api/section'].includes(path)){
     const text=await response.text()

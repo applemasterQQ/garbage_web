@@ -167,6 +167,7 @@ async function run() {
     }
     await page.route('**/api/**',route=>{
       const api=new URL(route.request().url()).pathname
+      if(api==='/api/available'||api==='/api/desc')return route.fulfill({body:'<?xml version="1.0"?><DATA><UPDATETIME>Sun Dec 20 22:35:00 CST 2026</UPDATETIME><PARK><ID>TPE0001</ID><NAME>市區測試停車場</NAME><TW97X>302864</TW97X><TW97Y>2771988</TW97Y><AVAILABLECAR>13</AVAILABLECAR><AVAILABLEMOTOR>-9</AVAILABLEMOTOR></PARK></DATA>'})
       const body=api==='/api/trucks'?[{lineid:'新北1',location:'板橋測試站',latitude:25,longitude:121.4,time:'2020/01/01 09:00:00'}]:api==='/api/bikes'?[{sna:'松山測試站',latitude:25,longitude:121.6,mday:'2020-01-01 09:00:00'}]:api==='/api/toilets'?[{name:'無障礙測試點',address:'新北'}]:[]
       return route.fulfill({json:body})
     })
@@ -175,6 +176,10 @@ async function run() {
       const panel=page.locator('#'+id+' .workspace')
       await panel.locator('input, select, button').first().waitFor({timeout:5000})
       if(word)await panel.getByText(word,{exact:false}).first().waitFor({timeout:5000})
+      if(slug==='traffic'){
+        await page.locator('#parking .controls button').first().click()
+        await page.locator('#parking .place').filter({hasText:'小型車 13'}).waitFor({timeout:5000})
+      }
       if(slug==='waste'){
         await panel.getByText('開啟地圖',{exact:true}).click()
         assert.match(await panel.innerText(),/OpenStreetMap/)
