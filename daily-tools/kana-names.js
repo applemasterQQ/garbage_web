@@ -10,28 +10,50 @@ for(let i=0xff66;i<=0xff9d;i++)for(let mark of ['','ﾞ','ﾟ']){
  const s=String.fromCharCode(i)+mark,k=s.normalize('NFKC')
  if(k.length===1)half.set(k,s)
 }
-function format(value){
+function readings(id) {
+ const target=q(id+'Options'), raw=q(id).value.normalize('NFKC').replace(/[s·・]/g,'')
+ target.replaceChildren()
+ if(!window.twNameKana(raw))return
+ for(const char of raw){
+  const label=document.createElement('label'),sel=document.createElement('select')
+  label.textContent=char
+  for(const [reading,kana] of window.gtKanaChoices(char))sel.add(new Option(reading.replace('v','ü')+' · '+kana,kana))
+  sel.onchange=update; label.append(sel);target.append(label)
+ }
+}
+function format(value,id){
  const raw=value.normalize('NFKC').trim().replace(/[-‐]/g,'ー')
  if(!raw)return ''
- const full=window.twNameKana(raw)||kata(romaji(raw).out)
+ const full=Array.from(q(id+'Options').querySelectorAll('select'),el=>el.value).join('')||kata(romaji(raw).out)
  if(!/^[ァ-ヴー]+$/.test(full))return null
  return q('nameFormat').value==='h'?hira(full):q('nameFormat').value==='n'?[...full].map(k=>half.get(k)).join(''):full
 }
 function update(){
  for(const id of ['family','given']){
-  const value=format(q(id).value),out=q(id+'Result'),button=q(id+'Copy')
+  const value=format(q(id).value,id),out=q(id+'Result'),button=q(id+'Copy')
   out.value=value||'';button.disabled=!value;button.textContent=copy
   q(id+'Error').textContent=value===null?invalid:''
  }
+ const names=[q('familyResult').value,q('givenResult').value]
+ const valid=names.every(Boolean)
+ if(q('nameOrder').selectedIndex)names.reverse()
+ q('combinedResult').value=valid?names.join(['　',' ',''][q('nameSpace').selectedIndex]):''
+ q('combinedCopy').disabled=!valid;q('combinedCopy').textContent=copy
+ if(valid)window.gtMetric?.('tool_complete')
 }
 for(const id of ['family','given']){
- q(id).oninput=update
+ q(id).oninput=()=>{readings(id);update()};readings(id)
  q(id+'Copy').onclick=async e=>{
   const out=q(id+'Result'),b=e.currentTarget
   try{await navigator.clipboard.writeText(out.value);b.textContent=done}catch{out.focus();out.select()}
  }
 }
-q('nameFormat').onchange=update;update()
+for(const id of ['nameOrder','nameSpace','nameFormat'])q(id).onchange=update
+q('combinedCopy').onclick=async()=>{
+ const el=q('combinedResult')
+ try{await navigator.clipboard.writeText(el.value);q('combinedCopy').textContent=done}catch{el.focus();el.select()}
+}
+update()
 const deck=Array.from('あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん')
 const queue=[],random=a=>a[Math.floor(Math.random()*a.length)]
 function question(){

@@ -8,6 +8,7 @@
  en:['Chinese name to kana','Approximate Mandarin sounds, not Japanese kanji readings. Select the intended pronunciation of each character.','Edit katakana','Unknown character. Enter kana manually below.','Copy','Copied']
  }[lang]
  const options=c=>[...new Set([c==='崴'?'wei':byChar.get(c),byChar.get(c),...others[c]||[]].filter(Boolean))]
+ window.gtKanaChoices=c=>options(c).map(k=>[k,map[k]])
  const split=v=>Array.from(v.normalize('NFKC').replace(/[\s·・]/g,''))
  window.twNameKana=v=>{const chars=split(v);return chars.length<=12&&chars.every(c=>byChar.has(c))?chars.map(c=>map[options(c)[0]]).join(''):''}
  function attach(parent,input,standalone){
