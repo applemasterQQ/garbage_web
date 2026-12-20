@@ -1,0 +1,25 @@
+(()=>{
+const n=x=>x.toFixed(2)+' 元'
+const qty=x=>Number.isInteger(x)&&x>0
+register([
+{id:'net',title:'蝦皮實收金額',intro:'依後台實際計費基礎填入。範例費率非平台公告，費用未逐項取整。',fields:[['折扣後商品款',900],['計費基礎',960],['合計費率 %',8],['其他扣款',20]],calc:(a,b,c,d)=>'平台扣款 '+n(b*c/100+d)+'，實收 '+n(a-b*c/100-d),links:[['平台費用試算','/extras/shopee-fee']]},
+{id:'price',title:'售價反推',intro:'以目標利潤占售價比率計，向上取整元。',fields:[['每件總成本',280],['抽成 %',10],['目標利潤率 %',20]],calc:(a,b,c)=>b+c>=100?'抽成與利潤率合計須小於 100%':'建議至少 '+Math.ceil(a*100/(100-b-c))+' 元'},
+{id:'ads',title:'廣告損益平衡 ROAS',intro:'每單可變成本含貨款、平台與包裝。先估每筆訂單可負擔的獲客費。',fields:[['平均訂單收入',800],['每單可變成本',500],['廣告費',3000]],calc:(a,b,c)=>a<=b?'單筆無正貢獻，先調整成本':'獲客上限 '+n(a-b)+'\n損平 ROAS '+(a/(a-b)).toFixed(2)+'，至少 '+Math.ceil(c/(a-b))+' 單',links:[['ROAS 與 ROI','/extras/roas-roi']]},
+{id:'pack',title:'包材成本',intro:'把整批材料拆成單筆成本，另加耗材。',fields:[['整批費用',750],['可包件數',100],['單件膠帶與填充物',2],['預計出貨量',300]],calc:(a,b,c,d)=>qty(b)?'每件 '+n(a/b+c)+'，本批 '+n((a/b+c)*d):'件數需為正整數'},
+{id:'parcel',title:'超商寄件尺寸檢查',intro:'上限為假設範例，請填入所選物流方案的最新限制，另查禁寄品及包裝規定。',fields:[['長 cm',30],['寬 cm',25],['高 cm',15],['重量 kg',2],['最長邊上限 cm',45],['三邊和上限 cm',105],['重量上限 kg',5]],calc:(a,b,c,d,e,f,g)=>Math.min(a,b,c,d)<=0?'請輸入有效尺寸重量':'三邊和 '+(a+b+c)+' cm\n'+([Math.max(a,b,c)>e?'長邊':'',a+b+c>f?'三邊和':'',d>g?'重量':''].filter(Boolean).join('、')||'無')+'超標'},
+{id:'volume',title:'國際集運材積重',intro:'取實重與材積重較大者，未進位。請依承運商替換除數。',fields:[['長 cm',40],['寬 cm',35],['高 cm',30],['實重 kg',5],['材積除數',6000]],calc:(a,b,c,d,e)=>e?'材積重 '+(a*b*c/e).toFixed(2)+' kg，計費重 '+Math.max(d,a*b*c/e).toFixed(2)+' kg':'請填除數',links:[['海運 CBM','/extras/cbm-shipping']]},
+{id:'taobao',title:'淘寶集運報價比較',intro:'按首公斤加每續公斤進位，請統一幣別。',fields:[['計費重量 kg',3.2],['甲首重',80],['甲續重',40],['乙首重',100],['乙續重',30]],calc:(a,b,c,d,e)=>{let x=Math.max(0,Math.ceil(a)-1);return a?'甲 '+n(b+c*x)+'，乙 '+n(d+e*x)+'，差額 '+n(Math.abs(b+c*x-d-e*x)):'請輸入重量'}},
+{id:'agent',title:'代購報價產生器',intro:'以商品換算後台幣金額計服務費，運費另加。',fields:[['商品','收納包','text'],['外幣總價',3000],['每單位外幣換台幣',0.22],['代購費率 %',10],['台幣運費',90]],calc:(s,a,b,c,d)=>s+'\n商品 '+n(a*b)+'，服務費 '+n(a*b*c/100)+'，運費 '+n(d)+'\n報價 NT$ '+(a*b*(1+c/100)+d).toFixed(2)},
+{id:'photos',title:'商品圖片批次縮放與浮水印',intro:'選取多張照片，依最長邊等比例縮小。浮水印留空即可只縮圖，透明區會轉白。',mount:d=>{
+d.innerHTML='<label>照片<input type="file" multiple accept="image/*"></label><label>最長邊 px<input type="number" value="1200"></label><label>浮水印<input type="text" maxlength="40"></label><button type="button">製作 JPEG</button><div></div>'
+const [f,w,t]=d.querySelectorAll('input'),o=d.lastChild
+o.previousSibling.onclick=async()=>{o.replaceChildren();if(!f.files.length||!(+w.value>=64&&+w.value<=4096)){o.textContent='請選圖並填 64–4096 像素';return}
+for(const file of f.files){try{const img=await createImageBitmap(file),s=Math.min(1,w.value/Math.max(img.width,img.height)),c=document.createElement('canvas'),g=c.getContext('2d');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);img.close();g.font='bold '+Math.max(1,c.width/20)+'px sans-serif';g.shadowBlur=5;g.shadowColor='black';g.fillText(t.value,c.width*.04,c.height*.92,c.width*.92);const a=document.createElement('a');a.download=file.name+'.jpg';a.href=c.toDataURL('image/jpeg',.9);a.textContent='下載 '+a.download;a.style.display='block';c.style.maxWidth='100%';o.append(c,a)}catch{o.append('無法讀取 '+file.name)}}}},links:[['更多圖片格式','/extras/image-studio']]},
+{id:'quote',title:'報價單 PDF',intro:'每行填品名、件數、單價，逗號隔開。確認後列印另存 PDF。',mount:d=>{
+d.innerHTML='<label>抬頭與有效日期<input type="text"></label><label>報價項目<textarea>收納袋,5,100\n運費,1,60</textarea></label><button type="button">預覽並列印</button><pre style="white-space:pre-wrap"></pre>'
+const p=d.lastChild;p.previousSibling.onclick=()=>{let s='報價單　'+d.querySelector('input').value+'\n\n',t=0;for(const line of d.querySelector('textarea').value.trim().split(/\n/)){let [a,b,c]=line.split(/[,，]/);if(!a||!qty(+b)||!c||!(c>=0)){p.textContent='請檢查品名、正整數件數和單價';return}t+=b*c;s+=a+'　'+b+' × '+c+' = '+n(b*c)+'\n'}p.textContent=s+'\n總計 '+n(t);const w=window.open('','_blank');if(w){w.document.title='報價單';w.document.body.append(p.cloneNode(true));w.print()}else p.append(' 請允許列印視窗')}}},
+{id:'qr',title:'QR Code 商品標籤',intro:'輸入公開商品連結或料號。由本站載入 QR 模組，在瀏覽器內編碼。列印前請實際掃描。',mount:d=>{
+d.innerHTML='<label>標籤文字<input maxlength="28" value="產品 A"></label><label>網址或料號<input maxlength="300" value="SKU-001"></label><button type="button">製作標籤</button><div></div>'
+const o=d.lastChild;o.previousSibling.onclick=async()=>{o.textContent='製作中…';try{const q=window.kitQR,[a,b]=d.querySelectorAll('input'),c=document.createElement('canvas'),g=c.getContext('2d'),qr=await q.toCanvas(b.value,{width:480,margin:4});c.width=480;c.height=540;g.fillStyle='white';g.fillRect(0,0,480,540);g.drawImage(qr,0,0);g.fillStyle='black';g.font='28px sans-serif';g.textAlign='center';g.fillText(a.value,240,514,440);c.style.maxWidth='100%';const l=document.createElement('a');l.download='label.png';l.textContent='下載標籤';l.href=c.toDataURL();o.replaceChildren(c,l)}catch{o.textContent='請輸入 1 至 1500 位元組的內容，或重新載入頁面'}}}}
+])
+})()

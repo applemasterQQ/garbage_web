@@ -165,6 +165,54 @@ async function run() {
       await page.locator('a[href="/' + locale + 'mortgage"]:visible').first().waitFor()
       await field.clear()
     }
+    const kitTools = new Map()
+    for(const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.js') && f!=='kit-ui.js')){
+      require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'kits',file),'utf8'),{
+        register:items=>items.forEach(x=>kitTools.set(x.id,x.calc))
+      })
+    }
+    for(const [id,args,expected] of [
+      ['watt-hours',[20000,3.7],/74 Wh/],
+      ['power-bank',['華航',3],/超過每人/],
+      ['liquid',['100,101'],/瓶號：2/],
+      ['carrier',[55,45,38],/超限.*\n.*符合/],
+      ['subsidy',['臺北市',61137*12,1,0],/達到或超過/],
+      ['hotel-nights',['2028-02-28','2028-03-01',2000,1,0,2],/3 天 2 夜/],
+      ['hotel-nights',['2027-01-01','2027-01-01',0,1,0,1],/晚於/],
+      ['pull-odds',[0,3,3,0,1,20],/40.00 元/],
+      ['final',[72,40,60],/42 分/],
+      ['interest-pay',[1000000,1.8,12],/18,000/],
+      ['cashback-cap',[3,300,10000,2000],/增加回饋 0/],
+      ['unit',[99,0,10,99,10,5],/大於零/],
+      ['price',[120,30,70],/小於/]
+    ])assert.match(kitTools.get(id)(...args),expected,id)
+    // Exercise all Traditional Chinese kits in a narrow browser, including lazy local QR loading.
+    await page.setViewportSize({width:375,height:812})
+    for (const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.html'))) {
+      await page.goto(origin+'/kits/'+file.slice(0,-5))
+      const issues = await page.evaluate(()=>{
+        const bad = []
+        for(const box of document.querySelectorAll('article')) {
+          const content = box.querySelector('.workspace')
+          if(!content.children.length || content.textContent.includes('無法載入，請重新整理') ||
+             /NaN|Infinity|undefined|請檢查欄位是否/.test(content.querySelector('output')?.textContent||'')) bad.push(box.id)
+          if(box.scrollWidth>box.clientWidth+5) bad.push(box.id+' overflow')
+        }
+        if(document.documentElement.scrollWidth>innerWidth+5)bad.push('page overflow')
+        return bad
+      })
+      if(issues.length)errors.push(file+' '+issues.join(','))
+      if(file==='life.html'){
+        await page.locator('#hotel-nights input').nth(1).fill('2027-01-04')
+        assert.match(await page.locator('#hotel-nights output').textContent(),/4 天 3 夜/)
+        await page.locator('#hotel-nights button[type=reset]').click()
+        await page.locator('#hotel-nights output').filter({hasText:'3 天 2 夜'}).waitFor()
+      }
+      if(file==='seller.html'){
+        await page.locator('#qr button').first().click()
+        await page.locator('#qr canvas, #qr img, #qr a[download]').first().waitFor({timeout:6000})
+      }
+    }
     for (const prefix of ['/', '/en/', '/ja/']) {
       if (prefix === '/') {
         await page.goto(origin + '/extras/tax-refund')
