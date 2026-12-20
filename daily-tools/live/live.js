@@ -1,11 +1,39 @@
 'use strict'
 async function liveData(path){
+  if(path==='/api/highway'){
+    const [road,sections]=await Promise.all([liveData('/api/road'),liveData('/api/section')])
+    const time=road.querySelector('UpdateTime')?.textContent
+    if(road.querySelector('LinkVersion')?.textContent!==sections.querySelector('LinkVersion')?.textContent)throw Error()
+    const value=(el,k)=>el.querySelector(k)?.textContent||''
+    const names=new Map(Array.from(sections.querySelectorAll('Section'),r=>[value(r,'SectionID'),value(r,'SectionName')+' '+({S:'南下',N:'北上',E:'東向',W:'西向'}[value(r,'RoadDirection')]||'')]))
+    return Array.from(road.querySelectorAll('LiveTraffic'),r=>{
+      const speed=value(r,'TravelSpeed'), t=value(r,'TravelTime')
+      return {name:names.get(value(r,'SectionID')),speed,t,time}
+    }).filter(r=>r.name)
+  }
   if(path==='/api/parking'){
     const [desc,available]=await Promise.all([liveData('/api/desc'),liveData('/api/available')])
     return {desc,available}
   }
   const response=await fetch(path,{credentials:'omit',signal:AbortSignal.timeout(22000)})
   if(!response.ok)throw Error('Data unavailable')
+  if(['/api/available','/api/desc','/api/road','/api/section'].includes(path)){
+    const text=await response.text()
+    if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error()
+    const doc=new DOMParser().parseFromString(text,'application/xml')
+    if(doc.querySelector('parsererror'))throw Error()
+    if(path==='/api/road'||path==='/api/section')return doc
+    const park=Array.from(doc.querySelectorAll('PARK'),node=>{
+      const r={}
+      for(const tag of node.children){
+        const k=tag.tagName.toLowerCase()
+        if(['id','availablecar','availablemotor','area','name','address','tw97x','tw97y','payex','chargingstation'].includes(k))
+          r[k==='chargingstation'?'ChargingStation':k]=tag.textContent.trim()
+      }
+      return r
+    })
+    return {data:{park,UPDATETIME:doc.querySelector('UPDATETIME')?.textContent}}
+  }
   const data=await response.json()
   if(path==='/api/routes'){
     const list=data.result.results
@@ -63,6 +91,11 @@ function registerLive(id,item){
   function filtered(){
     const q=norm(input.value)
     let result=data.filter(r=>(!pinned||pins.has(ref(r)))&&norm(r.name+' '+r.detail).includes(q))
+    if(id==='routes' && q && !near){
+      const today=new Date(Date.now()+28800000).toISOString().slice(11,16)
+      const schedule=r=>{const time=r.detail.match(/預定 (\d\d:\d\d)/)?.[1]||'99:99';return (time<today?'1':'0')+time}
+      result.sort((a,b)=>schedule(a).localeCompare(schedule(b)))
+    }
     if(near)result.sort((a,b)=>distance(a)-distance(b))
     return result
   }
@@ -88,6 +121,7 @@ function registerLive(id,item){
           if(pinned)draw()
         })
       }
+      if(id==='road')continue
       const a=add(el,'a',' 外部地圖 ↗')
       a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(coords(r)?r.lat+','+r.lng:r.address||r.name)
       a.rel='noopener noreferrer';a.target='_blank'

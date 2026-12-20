@@ -21,7 +21,7 @@ registerLive('trucks',{
 })
 registerLive('routes',{
  title:'臺北垃圾車清運時刻與地點',
- intro:'臺北市環保局排定的清運點與參考時間，不代表車輛目前位置。平常夜間回收車週一、五收報紙雜誌，週二、四、六收紙餐盒、牛奶盒等。停收日與臨時調整請查公告。',
+ intro:'輸入地名後依台灣時間排序，已過時段排在後方，不推定今天有班次。臺北市環保局排定的清運點與參考時間，不代表車輛目前位置。平常夜間回收車週一、五收報紙雜誌，週二、四、六收紙餐盒、牛奶盒等。停收日與臨時調整請查公告。',
  source:dataset('6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae'),data:'/api/routes',
  parse:j=>rows(j).map(r=>({name:join(r.行政區,r.里別,r.地點),detail:join(r.分隊,r.路線,r.車次&&'車次 '+r.車次,r.抵達時間&&'預定 '+clock(r.抵達時間)+(r.離開時間?' 至 '+clock(r.離開時間):'')),lat:+r.緯度,lng:+r.經度})).filter(located),
  links:[['臺北資源回收日','https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9'],['臺北市清運路線','https://www.dep-trash-can.gov.taipei/tcr/']]
@@ -57,7 +57,7 @@ registerLive('parking',{
   const live=new Map(rows(available).map(r=>[String(r.id),r]))
   return rows(desc).map(r=>{
    const v=live.get(String(r.id))
-   return {name:r.name||r.address,detail:join(v?status(v.updateTime||available?.data?.UPDATETIME||available?.UPDATETIME):'無回報','小型車 '+count(v?.availablecar),'機車 '+count(v?.availablemotor),r.area,r.address),...coords(r),time:v?stamp(v.updateTime||available?.data?.UPDATETIME||available?.UPDATETIME):''}
+   return {name:r.name||r.address,detail:join(v?status(v.updateTime||available?.data?.UPDATETIME||available?.UPDATETIME):'無回報','小型車 '+count(v?.availablecar),'機車 '+count(v?.availablemotor),r.area,r.address,r.payex),...coords(r),time:v?stamp(v.updateTime||available?.data?.UPDATETIME||available?.UPDATETIME):''}
   }).filter(located)
  },
  links:[['臺北市停車管理工程處','https://pma.gov.taipei/']]
@@ -70,9 +70,15 @@ registerLive('charging',{
  parse:j=>rows(j.desc).filter(r=>Number(r.ChargingStation)>0).map(r=>({name:r.name,detail:join('登記充電樁 '+r.ChargingStation+' 座',r.area,r.address),...coords(r),time:stamp(j.desc?.data?.UPDATETIME)})).filter(located),
  links:[['臺北市停車管理工程處','https://pma.gov.taipei/']]
 })
+registerLive('road',{
+ title:'國道路段車速查詢',intro:'輸入國道名稱或交流道，對照方向、路段與更新時間。車速為路段估計值，請勿在開車時操作。',
+ source:'https://data.gov.tw/dataset/37658',data:'/api/highway',
+ parse:records=>records.map(({name,speed,time})=>({name,time,detail:join(status(time),speed!==''&&Number(speed)>=0?speed+' km/h':'暫無速度資料')})),
+ links:[['高速公路局 1968','https://1968.freeway.gov.tw/']]
+})
 registerLive('journey',{
  title:'出門前查油價、路況與公車',
- intro:'點下方中油參考牌價，自行輸入加油站售價。示例金額不是今日油價。國道事故與壅塞請查 1968，搭公車請在大臺北公車選路線和方向查到站時間。',
+ intro:'可按中油牌價帶入或手動填寫，留意生效日期。示例金額不是今日油價。國道事故與壅塞請查 1968，搭公車請在大臺北公車選路線和方向查到站時間。',
  source:'https://vipmbr.cpc.com.tw/mbwebs/showlistprice.aspx',
  links:[['中油參考牌價','https://vipmbr.cpc.com.tw/mbwebs/showlistprice.aspx'],['高速公路 1968','https://1968.freeway.gov.tw/'],['大臺北公車','https://ebus.gov.taipei/Thb/Query'],['臺北即時交通','https://its.taipei.gov.tw/']],
  mount:div=>{
@@ -81,6 +87,27 @@ registerLive('journey',{
  f.type='number';f.step=i===4?'1':'any';f.min='0';f.value=[40,12,30,80,2,50][i]
  l.append(label,f);div.append(l);return f
  })
+ const prices=document.createElement('div')
+ div.prepend(prices)
+ const load=document.createElement('button')
+ load.type='button';load.textContent='查中油牌價並選用'
+ prices.append(load)
+ load.onclick=async()=>{
+  load.disabled=true
+  try{
+    const items=(await liveData('/api/oil')).filter(x=>x.型別名稱==='汽柴油零售'&&/公升/.test(x.計價單位)&&x.參考牌價_金額>0&&/^\d{7}$/.test(x.牌價生效日期))
+    if(!items.length)throw Error()
+    for(const x of items){
+      const b=document.createElement('button'),s=x.牌價生效日期
+      const when=(Number(s.slice(0,3))+1911)+'-'+s.slice(3,5)+'-'+s.slice(5)
+      const next=when>new Date(Date.now()+28800000).toISOString().slice(0,10)
+      b.type='button';b.textContent=x.產品名稱+' '+x.參考牌價_金額+' 元/L · '+when+(next?' 預告價':' 起生效')
+      b.onclick=()=>{inputs[2].value=x.參考牌價_金額;update()}
+      prices.append(b)
+    }
+    load.remove()
+  }catch{load.disabled=false;load.textContent='牌價暫不可用，可重試或手動填寫'}
+ }
  const out=document.createElement('output')
  out.setAttribute('aria-live','polite');div.append(out)
  function update(){

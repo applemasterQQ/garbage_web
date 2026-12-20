@@ -16,13 +16,82 @@ function grid(d,headers,rows){
  line(headers,'th');rows.forEach(r=>line(r,'td'))
 }
 function output(d){const o=el(d,'output');o.setAttribute('aria-live','polite');return o}
+const cityCoords={taipei:[25.04,121.56],newtaipei:[25.01,121.46],keelung:[25.13,121.74],taoyuan:[24.99,121.30],hsinchu:[24.80,120.97],miaoli:[24.56,120.82],taichung:[24.14,120.68],changhua:[24.08,120.54],nantou:[23.91,120.69],yunlin:[23.71,120.54],chiayi:[23.48,120.45],tainan:[22.99,120.21],kaohsiung:[22.63,120.30],pingtung:[22.67,120.49],yilan:[24.75,121.75],hualien:[23.99,121.60],taitung:[22.76,121.15],penghu:[23.57,119.57],kinmen:[24.43,118.32],matsu:[26.16,119.95]}
+function sunEvents(iso,city){
+ const [latitude,longitude]=cityCoords[city],year=Number(iso.slice(0,4))
+ const first=Date.UTC(year,0,1),n=(Date.parse(iso)-first)/86400000,days=(Date.UTC(year+1,0,1)-first)/86400000
+ const {cos,sin,tan,acos,PI}=Math,rad=PI/180,lat=latitude*rad
+ return [1,-1].map(sign=>{
+  let mins=sign===1?360:1080
+  for(let i=0;i<2;i++){
+   const g=2*PI*(n+mins/1440-.5)/days
+   const eq=229.18*(.000075+.001868*cos(g)-.032077*sin(g)-.014615*cos(2*g)-.040849*sin(2*g))
+   const dec=.006918-.399912*cos(g)+.070257*sin(g)-.006758*cos(2*g)+.000907*sin(2*g)-.002697*cos(3*g)+.00148*sin(3*g)
+   const angle=acos(cos(90.833*rad)/(cos(lat)*cos(dec))-tan(lat)*tan(dec))/rad
+   mins=1200-4*(longitude+sign*angle)-eq
+  }
+  return Math.round(mins)
+ })
+}
+function sunUI(d,city){
+ el(d,'h2','日出與日落估算')
+ const date=el(el(d,'label','查詢日期（台灣）'),'input')
+ date.type='date';date.min='1901-01-01';date.max='2099-12-31'
+ date.value=new Date(Date.now()+28800000).toISOString().slice(0,10)
+ const result=output(d)
+ el(d,'p','按 NOAA 太陽位置近似公式計算，採市區代表座標與平坦地平線。雲層、山稜、建築與大氣折射都會影響實際可見時間。')
+ function draw(){
+  if(!date.value||!date.validity.valid){result.textContent='請選擇 1901 至 2099 年間的有效日期。';return}
+  const [rise,set]=sunEvents(date.value,city.value)
+  const stamp=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')
+  result.textContent=cities[city.value]+' '+date.value+'｜日出約 '+stamp(rise)+'、日落約 '+stamp(set)+'，日照時段約 '+Math.floor((set-rise)/60)+' 小時 '+(set-rise)%60+' 分。'
+ }
+ date.oninput=draw;city.addEventListener('change',draw);draw()
+}
+function dryUI(d){
+ el(d,'h2','室內濕度與除濕機集水時間')
+ el(d,'p','用濕度計記下室內讀值，再用同一房間的實測集水量估算。例：2 小時收集 0.8 公升，即每小時 0.4 公升。')
+ const h=num(d,'室內相對濕度 %',74),goal=num(d,'希望維持的濕度 %',60),speed=num(d,'實測每小時集水量（公升）',0.4),water=num(d,'還想收集多少水（公升）',1.2),power=num(d,'平均功率 W',250)
+ h.max=goal.max='100'
+ const o=output(d),args=[h,goal,speed,water,power]
+ function estimate(){
+  const hours=+water.value/+speed.value,kwh=hours*power.value/1000,minutes=Math.ceil(hours*60-1e-8)
+  if(args.some(a=>!a.value||!a.validity.valid)||!Number.isSafeInteger(minutes)||!Number.isFinite(kwh)||!+speed.value){o.textContent='請檢查各欄位，濕度需介於 0～100%，每小時集水量需大於零。';return}
+  o.textContent=(+h.value>+goal.value?'室內高於目標 '+fmt(h.value-goal.value)+' 個百分點。':'目前未超過自訂濕度目標。')+'\n收集指定水量約需 '+Math.floor(minutes/60)+' 小時 '+minutes%60+' 分，耗電約 '+fmt(kwh,3)+' 度。'
+ }
+ args.forEach(a=>a.oninput=estimate);estimate()
+ el(d,'p','集水估時假設效率固定，無法推算何時達標。室內濕度降低時集水速度可能下降，請以現場讀值和水箱容量為準。')
+}
+function compareOffers(d,unit,direction,amount){
+ el(d,'h2','三家銀行換匯比價')
+ el(d,'p','沿用上方換算金額與方向。請輸入各銀行每 1 單位外幣的現鈔賣出價及整筆固定費。只比較用台幣購買外幣的成本，不含其他費率、面額與取整限制。')
+ const rows=['A','B','C'].map(name=>({name,rate:num(d,'銀行 '+name+' 賣出價（台幣）',''),fee:num(d,'銀行 '+name+' 固定手續費（台幣）',0)}))
+ const result=output(d)
+ function compare(){
+  const local=direction.value==='local',value=+amount.value
+  const offers=rows.filter(x=>x.rate.value||x.rate.validity.badInput)
+  if(value<=0||!amount.validity.valid||offers.some(x=>!(+x.rate.value>0)||!x.fee.value||!x.rate.validity.valid||!x.fee.validity.valid||local&&x.fee.valueAsNumber>=value)){
+   result.textContent='請確認換算金額、匯率與手續費。台幣預算必須高於固定費。';return
+  }
+  if(offers.length<2){result.textContent='請輸入至少兩家銀行的 '+unit.value+' 賣出價。';return}
+  const scored=offers.map(x=>({name:x.name,total:local?(value-x.fee.valueAsNumber)/x.rate.valueAsNumber:value*x.rate.valueAsNumber+x.fee.valueAsNumber})).sort((a,b)=>local?b.total-a.total:a.total-b.total)
+  if(scored.some(x=>!Number.isFinite(x.total))){result.textContent='數值超出範圍。';return}
+  const suffix=local?' '+unit.value:' 台幣'
+  result.textContent=(local?'扣費後可換得（由多至少）':'含費需支付（由少至多）')+'\n'+scored.map(x=>'銀行 '+x.name+'｜'+fmt(x.total,4)+suffix).join('\n')+'\n最大差額 '+fmt(Math.abs(scored[0].total-scored.at(-1).total),4)+suffix
+ }
+ unit.addEventListener('change',()=>{for(const x of rows){x.rate.value='';x.fee.value=0}compare()})
+ for(const a of [direction,amount,...rows.flatMap(x=>[x.rate,x.fee])])a.addEventListener('input',compare)
+ compare()
+}
 registerLive('weather',{title:'台灣生活天氣｜出門帶傘、曬衣與洗車時段',intro:'選擇市區代表點，查看未來 24 小時預估雨量及戶外濕度。山區、海邊與午後局部雨勢可能有明顯落差，警報請看中央氣象署。',source:'https://api.met.no/weatherapi/locationforecast/2.0/documentation',
-links:[['氣象署預報','https://www.cwa.gov.tw/'],['紫外線','https://www.cwa.gov.tw/V8/C/W/OBS_UVI.html'],['空氣品質 AQI','https://airtw.moenv.gov.tw/'],['日出日落','https://www.cwa.gov.tw/V8/C/K/astronomy_day.html'],['颱風警報','https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_WARN.html'],['停班停課','https://www.dgpa.gov.tw/typh/daily/nds.html'],['除濕機電費','/extras/dehumidifier-cost'],['冷氣電費','/extras/ac-extra'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']],
+links:[['氣象署預報','https://www.cwa.gov.tw/'],['紫外線','https://www.cwa.gov.tw/V8/C/W/OBS_UVI.html'],['空氣品質 AQI','https://airtw.moenv.gov.tw/'],['NOAA 計算公式','https://gml.noaa.gov/grad/solcalc/solareqns.PDF'],['日出日落','https://www.cwa.gov.tw/V8/C/K/astronomy_day.html'],['颱風警報','https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_WARN.html'],['停班停課','https://www.dgpa.gov.tw/typh/daily/nds.html'],['除濕機電費','/extras/dehumidifier-cost'],['冷氣電費','/extras/ac-extra'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']],
 mount(d){
  const city=menu(d,'地區（台灣時間）',cities)
  let seq=0
  button(d,'重新讀取預報',load)
- const out=output(d),panel=el(d,'div')
+ const out=output(d)
+ sunUI(d,city);dryUI(d)
+ const panel=el(d,'div')
  el(d,'p','資料來自挪威氣象研究所 MET Norway，採 CC BY 4.0 授權。本站節選逐時預報並自行計算生活提示，這些門檻為規劃範例。雨量為每小時累計毫米數，不是降雨機率。')
  async function load(){
  const n=++seq;out.textContent='讀取預報中…';panel.replaceChildren()
@@ -61,7 +130,9 @@ mount(d){
  const cash=num(d,'現鈔賣出價（台幣）',''),fixed=num(d,'換匯手續費（台幣）',0),card=num(d,'刷卡匯率（台幣）',''),pct=num(d,'海外刷卡費率 %（請自行確認）',1.5),budget=num(d,'台幣旅費預算',5000)
  const refund=num(d,'日本預估實收退款（日圓，請從退稅試算帶入）',0)
  const tip=el(d,'p','日本退稅先付含稅全額，再扣掉入帳退款估算最終負擔。假設退款同匯率，未另退刷卡費。')
- const totals=output(d),chart=el(d,'div'),table=el(d,'div')
+ const totals=output(d)
+ compareOffers(d,unit,direction,amount)
+ const chart=el(d,'div'),table=el(d,'div')
  let rates=[],seq=0
  function render(){
  const k=unit.value,r=rates.find(x=>x.quote===k),j=k==='JPY'

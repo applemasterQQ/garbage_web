@@ -17,6 +17,7 @@ async function run(){
  let requests=0
  global.fetch=async url=>{
    requests++
+   if(url.endsWith('.xml'))return new Response('<?xml version="1.0"?><DATA/>')
    assert.equal(new URL(url).protocol,'https:')
    return Response.json([{organizer:'公所',tel:'private',location:'二樓',hosp_addr:'市區'}])
  }
@@ -24,7 +25,7 @@ async function run(){
  await Promise.all(pending)
  assert.equal((await load('/api/aed')).status,200)
  assert.equal(requests,1)
- for(const p of ['weather?city=taipei','history?currency=JPY','fx','wifi','toilets','routes?page=1','available','desc','bikes','trucks']){
+ for(const p of ['weather?city=taipei','history?currency=JPY','fx','wifi','toilets','routes?page=1','available','desc','road','section','oil','bikes','trucks']){
    const res=await load('/api/'+p)
    assert.equal(res.status,200,p)
    assert.equal(res.headers.get('X-Robots-Tag'),'noindex')
