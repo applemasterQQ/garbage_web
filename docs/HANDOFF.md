@@ -49,3 +49,66 @@ git diff --check
 - 工作與範圍　整合共用目錄至 d8f03a4，新增 AGENTS.md、GEMINI.md、docs/HANDOFF.md 和 scripts/handoff.cjs，排除 ga/。44 份工具頁差異分為 18 項工具，其中 31 頁的設定資料不同。保留新版，舊稿可由本機 stash 比對。
 - 檢查結果　靜態檢查 417 頁、226 組設定，公式 25 項共 85 個案例及 Worker 語法通過。未變更正式站。
 - 下一步　比較設定時優先檢查 au-super、ca-rrsp、ca-tfsa、currency-split、furusato-nozei、income-tax-tw、jp-medical-tax、uk-isa、us-401k、us-federal-tax、number-to-chinese。其餘 7 項為 in-gst、kana-converter、luggage-allowance、tax-refund、discount-compare、jp-era、random-picker 的說明或標記差異。
+
+### 2026-12-19 15:18 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　例行檢查，未改站
+- 檢查結果　首頁、工具目錄、417 筆 Sitemap 與 robots.txt 可讀，09:00 排程啟用
+- 下一步　等下次 Search Console 報告，留意資料截止日
+
+### 2026-12-19 15:58 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　評估 Analytics Advisor 與每日 SEO 報告，唯讀
+- 檢查結果　GSC Wizard 沒有 GA4 授權，417 頁中 387 頁直接引用同意腳本，未驗證實際事件
+- 下一步　先核對文章追蹤覆蓋與 GA4 即時資料，經核准再加入不帶輸入值的完成事件
+
+### 2026-12-19 17:07 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　確認 GA4 授權與網站綁定，取代前筆未授權狀態
+- 檢查結果　GSC Wizard 已能讀取 GarbageTools Website 的 GA4 API 報表，時區 Asia/Taipei
+- 下一步　尚未更改每日排程或追蹤事件。待核對追蹤缺口及內部測試流量。
+
+### 2026-12-19 17:09 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　P5 追蹤涵蓋、事件、驗證、排程，daily-tools 和 scripts
+- 檢查結果　基準 d8f03a4，保留共用交接
+- 下一步　檢查同意與資料最小化
+
+### 2026-12-19 18:03 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 5d7f85b
+- 工作與範圍　P5.1–5 已發布 edd2d6b。八語共用 gt-consent.js，v2 保留舊拒絕、舊同意需再選。每日九點 SEO 加 GA4，週一依各事件活躍使用者列工具榜，僅建議與草稿。P5.6 等 AdSense 狀態和收益來源。
+- 檢查結果　417 頁同意程式檢查、85 個公式案例、預覽 WebKit、正式站 59 個網址比對通過。未製造 GA 流量，檢查時即時事件空白。交接資料只保留本機。
+- 下一步　tool_start/complete/error 每頁各限一次，成果代表互動後算出結果。下載是觸發，複製是成功。affiliate_click 只認 sponsored 或 data-affiliate。請觀察首批真實事件並檢查 GA4 加強型評估設定，無可驗證收益勿推估。
+
+### 2026-12-20 08:22 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 5d7f85b
+- 工作與範圍　既有工具優化與中文網址架構評估
+- 檢查結果　檢查 GSC 與首頁
+- 下一步　暫不搬遷網址
+
+### 2026-12-20 08:30 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ ef2fa13
+- 工作與範圍　32a0b25 改善中英日 amount 與 number-to-chinese，修正億萬跨組補零、全形及千分位貼上、快捷範例與複製
+- 檢查結果　10,000 筆整數交叉比對、WebKit、正式網域 13 個檔案通過，Sitemap 417 筆
+- 下一步　中文根路徑下 142 個網址含首頁，暫留原址與 x-default。首頁保留工具搜尋、品牌介紹使用 /about，中文品牌名稱尚未定案。下一批考慮假名轉換與常用姓名讀音。
+
+### 2026-12-20 08:33 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ ef2fa13
+- 工作與範圍　P6.2–P7 分工，保留中文網址，新增品牌首頁及各工具改善
+- 檢查結果　確認共用目錄
+- 下一步　各區獨立測試後整合
+
+### 2026-12-20 08:42 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ bf9eb85
+- 工作與範圍　P6.2–P7 已發布 17f48bc。三組 sub-agent 負責假名與賀卡、房貸與工作天、圖片與 PDF。主線完成優惠比較與到期篩選、品牌首頁及驗證。允許平行分工已寫入兩份助手規則。
+- 檢查結果　417 頁、85 個數值案例、預覽 WebKit、Cloudflare 部署及正式站 35 項比對通過。保留原繁中根網址和 /about，八語首頁入口導向各自工具目錄。
+- 下一步　跨國工作日限 2027，優惠為手動輸入兩張券比較。PDF 預覽視瀏覽器而定。未操作或發布 Threads。後續觀察工具互動及手機使用回饋。
