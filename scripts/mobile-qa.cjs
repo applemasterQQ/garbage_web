@@ -165,6 +165,23 @@ async function run() {
       await page.locator('a[href="/' + locale + 'mortgage"]:visible').first().waitFor()
       await field.clear()
     }
+    for (const prefix of ['/', '/en/', '/ja/']) {
+      await page.goto(origin + prefix + 'extras/number-to-chinese')
+      const amount = page.locator('#tool-form textarea')
+      await amount.fill('１００，００１，０００')
+      assert.equal(await page.locator('#tool-results strong').first().textContent(),'壹億零壹仟元整')
+      await amount.fill('12,34')
+      assert.equal(await page.locator('#tool-results strong').first().textContent(),'-')
+      await page.goto(origin + prefix + 'amount')
+      await page.getByText('10,005.06',{exact:true}).first().click()
+      assert.equal(await page.locator('main output strong').first().textContent(),'壹萬零伍元零陸分')
+      await page.locator('#amount input').first().evaluate(el=>{
+        const event=new Event('paste',{cancelable:true})
+        Object.defineProperty(event,'clipboardData',{value:{getData:()=> '１２，３４５．６７'}})
+        el.dispatchEvent(event)
+      })
+      assert.equal(await page.locator('main output strong').first().textContent(),'壹萬貳仟參佰肆拾伍元陸角柒分')
+    }
     assert.deepEqual(errors, [])
     console.log('Passed 24 mobile layouts, locale switching and home search')
   } finally {
