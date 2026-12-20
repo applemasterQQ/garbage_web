@@ -22,6 +22,8 @@ const locales = [
   ['th/', 'ค้นหาเครื่องมือ', 'ไม่พบเครื่องมือ','หน้าแรก','เครื่องมือ']
 ]
 const kits = require('./build-kits.cjs')(root,catalog)
+const live = require("./build-live.cjs")
+kits.push(...live.build(root,catalog))
 const seen = new Set()
 const link = (url, text) => '<a href="' + url + '">' + text + '</a>'
 for (const [i, [lang, prompt, empty, home, tools, guides]] of locales.entries()) {
@@ -97,3 +99,4 @@ const routes=new Set(fs.readdirSync(root,{recursive:true}).filter(p=>p.endsWith(
 const kept=xml.replace(/<url>.*?<\/url>/gs,block=>routes.delete(block.match(/<loc>([^<]+)<\/loc>/)[1])?block:'')
 const added=[...routes].sort().map(url=>'<url><loc>'+url+'</loc></url>').join('')
 write('sitemap.xml',kept.replace('</urlset>',added+'</urlset>'))
+live.finish(root)

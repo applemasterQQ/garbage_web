@@ -2,8 +2,8 @@
 const cfg=JSON.parse(document.querySelector('#tool-config').textContent),form=document.querySelector('#tool-form'),out=document.querySelector('#tool-results'),status=document.querySelector('#tool-status'),L=cfg.labels;
 const lang=cfg.lang,locale=cfg.locale||(['zh-TW','en','ja-JP','es','pt-BR'][lang]||'en'),number=new Intl.NumberFormat(locale,{maximumFractionDigits:6}),storeKey='gt_tool_'+cfg.id+'_'+locale;
 const money=new Intl.NumberFormat(locale,{style:'currency',currency:cfg.currency||'USD',maximumFractionDigits:2});
-function loadSaved(){try{return JSON.parse(localStorage.getItem(storeKey)||'null')}catch{return null}}
-function saveState(v){try{localStorage.setItem(storeKey,JSON.stringify(v))}catch{}}
+
+
 function show(values){out.replaceChildren();for(let [key,value] of Object.entries(values)){let row=document.createElement('span'),strong=document.createElement('strong');row.append(L[key]||key);strong.textContent=typeof value==='number'?(['roc','ad'].includes(key)?String(value):(cfg.currencyKeys||[]).includes(key)?money.format(value):number.format(value)):value;row.append(strong);out.append(row)}}
 function dateAt(offset){const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function addField(field){let [key,val,min,max,step,opts]=field;let label=document.createElement('label');label.append(L[key]||key);let el;
@@ -43,14 +43,14 @@ else if(cfg.id==='random-picker'||cfg.id==='meal-picker'){
  actions.append(button(L.pick,choose));form.append(actions);
  mode.onchange=choose;form.onsubmit=e=>e.preventDefault();pick()
 }else{
- const qVal=new URLSearchParams(location.search).get('gt');
- let saved=loadSaved();if(qVal){try{saved=JSON.parse(qVal)}catch{}}
+ const qVal=new URLSearchParams(location.hash.slice(1)).get('gt')||new URLSearchParams(location.search).get('gt');
+ let saved=null;if(qVal&&qVal.length<2048){try{const v=JSON.parse(qVal);if(Array.isArray(v)&&v.length<=cfg.fields.length&&v.every(x=>['string','number'].includes(typeof x)&&String(x).length<=80))saved=v}catch{}}
  cfg.fields.forEach((f,idx)=>{addField(f);if(Array.isArray(saved)&&saved[idx]!==undefined){let el=form.elements[f[0]];if(el)el.value=saved[idx]}});
  let acts=document.createElement('div');acts.className='extra-actions';
  acts.append(button(L.copy||['複製結果','Copy','コピー'][lang],async()=>{let txt=[...out.querySelectorAll('span')].map(s=>s.textContent).join('\n');try{await navigator.clipboard.writeText(txt);status.textContent=L.copied||'OK'}catch{status.textContent=L.copyFail||''}}));
-  acts.append(button(L.share||['分享連結','Share link','共有リンク'][lang]||'Share link',async()=>{let v=[...form.querySelectorAll('input,select')].map(el=>el.value);let u=location.origin+location.pathname+'?gt='+encodeURIComponent(JSON.stringify(v));try{await navigator.clipboard.writeText(u);status.textContent=L.copied||'OK'}catch{status.textContent=u}}));
- acts.append(button(L.reset,()=>{try{localStorage.removeItem(storeKey)}catch{};if(location.search)history.replaceState(null,'',location.pathname);setTimeout(numeric,0)},'reset'));
+  acts.append(button(L.share||['分享連結','Share link','共有リンク'][lang]||'Share link',async()=>{if(!confirm(['分享網址會包含所有欄位數值，確定要複製嗎？','Copy a link containing all entered values?','入力値を含むリンクをコピーしますか？'][lang]||'Copy a link containing all entered values?'))return;let v=[...form.querySelectorAll('input,select')].map(el=>el.value);let u=location.origin+location.pathname+'#gt='+encodeURIComponent(JSON.stringify(v));try{await navigator.clipboard.writeText(u);status.textContent=L.copied||'OK'}catch{status.textContent=u}}));
+ acts.append(button(L.reset,()=>{try{localStorage.removeItem(storeKey)}catch{};if(location.search||location.hash.startsWith('#gt='))history.replaceState(null,'',location.pathname);setTimeout(numeric,0)},'reset'));
  form.append(acts);
- form.oninput=()=>{numeric();window.gtMetric?.(status.textContent?'tool_error':'tool_complete');saveState([...form.querySelectorAll('input,select')].map(el=>el.value))};form.onsubmit=e=>e.preventDefault();numeric();
- try{let rec=JSON.parse(localStorage.getItem('gt_recent')||'[]').filter(x=>x.u!==location.pathname);rec.unshift({u:location.pathname,t:document.querySelector('h1')?.textContent||cfg.id});localStorage.setItem('gt_recent',JSON.stringify(rec.slice(0,5)))}catch{}
+ form.oninput=()=>{numeric();window.gtMetric?.(status.textContent?'tool_error':'tool_complete')};form.onsubmit=e=>e.preventDefault();numeric();
+
 }
