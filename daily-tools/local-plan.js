@@ -24,4 +24,4 @@
   const q=document.querySelector('.hero input[type=search]')
   q.addEventListener('input',()=>{document.querySelector('.local-plan').hidden=!!q.value.trim()})
   calculate()
-})
+})()
