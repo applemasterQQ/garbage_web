@@ -194,6 +194,25 @@ async function run() {
     await page.goto(origin+'/extras/tax-refund')
     await page.locator('#tool-form input').first().evaluate(el=>{el.value='9000';el.dispatchEvent(new Event('input',{bubbles:true}))})
     assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('gt_tool_'))),false)
+    for(const [lang,amount] of [['id','100000'],['vi','200000'],['th','500']]){
+      await page.goto(origin+'/'+lang+'/')
+      const daily=page.locator('.daily')
+      const result=daily.locator('output')
+      assert.equal((await result.innerText()).replace(/[^0-9]/g,''),amount)
+      await daily.locator('input').last().fill('0')
+      assert.equal(await result.innerText(),await daily.getAttribute('data-error'))
+      await daily.locator('button').click()
+      await page.waitForFunction(()=>document.querySelector('.daily output').textContent.match(/[0-9]/))
+      const q=page.locator('.hero input[type=search]')
+      await q.fill('date-span')
+      await page.locator('#more-tools a[href$="/date-span"]').waitFor({timeout:4000})
+      await q.clear()
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+      const title=await page.title()
+      await page.locator('.all-local').click()
+      await page.waitForURL(origin+'/'+lang+'/toolbox')
+      assert.notEqual(await page.title(),title)
+    }
     const kitTools = new Map()
     for(const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.js') && f!=='kit-ui.js')){
       require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'kits',file),'utf8'),{
