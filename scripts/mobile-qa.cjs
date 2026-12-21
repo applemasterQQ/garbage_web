@@ -203,6 +203,7 @@ async function run() {
       assert.equal(await result.innerText(),await daily.getAttribute('data-error'))
       await daily.locator('button').click()
       await page.waitForFunction(()=>document.querySelector('.daily output').textContent.match(/[0-9]/))
+      assert.equal((await result.innerText()).replace(/[^0-9]/g,''),amount)
       const q=page.locator('.hero input[type=search]')
       await q.fill('date-span')
       await page.locator('#more-tools a[href$="/date-span"]').waitFor({timeout:4000})
