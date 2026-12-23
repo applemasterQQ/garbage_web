@@ -94,7 +94,7 @@ for(const id of byId.keys()) if(!seen.has(id))throw Error('Orphan tool: '+id)
 
 // Preserve image metadata and URL order when refreshing the sitemap.
 const xml=read('sitemap.xml')
-const routes=new Set(fs.readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.html')).map(p=>
+const routes=new Set(fs.readdirSync(root,{recursive:true}).filter(p=>p!=='404.html'&&p.endsWith('.html')).map(p=>
   'https://garbagetools.com/'+p.replaceAll('\\','/').replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')))
 const kept=xml.replace(/<url>.*?<\/url>/gs,block=>routes.delete(block.match(/<loc>([^<]+)<\/loc>/)[1])?block:'')
 const added=[...routes].sort().map(url=>'<url><loc>'+url+'</loc></url>').join('')
