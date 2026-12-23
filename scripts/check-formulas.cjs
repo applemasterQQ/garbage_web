@@ -50,3 +50,19 @@ for (const [limit] of bands) for (const offset of [-1,0,1]) {
   check('income-tax-tw', [limit + offset + 464000,101000,363000], {estimatedTax:net*rate-subtraction})
 }
 console.log(checks, 'numeric checks passed for', Object.keys(registry).length, 'calculators')
+
+{
+ const qa={},assert=require('node:assert/strict')
+ require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname,'../daily-tools/qingan.js'),'utf8'),qa)
+ const d='2026-12-23', plan=qa.qPlan(d,d,1e7,480,60)
+ assert.deepEqual(Array.from(plan.rows,x=>x.rate),[1900,2025,2150,2275,2400])
+ assert.deepEqual(Array.from(plan.rows,x=>x.grace),[true,true,true,false,false])
+ assert.equal(Math.round(plan.rows[0].payment-qa.qPlan(d,d,1e7,480,60,-125).rows[0].payment),1042)
+ assert.equal(qa.qRate('2020-06-01',d),2055)
+ assert.equal(qa.qRate('2022-02-01',d),2025)
+ assert.equal(qa.qRate('2023-12-24',d),1900)
+ assert.equal(qa.qRate('2023-12-23',d),2025)
+ assert.equal(qa.qMonth('2024-02-29',36),'2027-02-28')
+ for(const g of [0,12,60])assert.ok(Math.abs(qa.qPlan(d,d,1e7,480,g).balance)<0.01)
+ console.log('Qingan rate, boundary and payoff checks passed')
+}

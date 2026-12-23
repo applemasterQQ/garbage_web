@@ -214,6 +214,12 @@ async function run() {
       await page.waitForURL(origin+'/'+lang+'/toolbox')
       assert.notEqual(await page.title(),title)
     }
+    await page.goto(origin+'/extras/qingan')
+    assert.match(await page.locator('#summary').innerText(),/1[.]90%/)
+    assert.equal(await page.locator('#stages tr').count(),5)
+    await page.locator('#grace').fill('0')
+    assert.match(await page.locator('#summary').innerText(),/本息/)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'qingan overflow')
     const kitTools = new Map()
     for(const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.js') && f!=='kit-ui.js')){
       require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'kits',file),'utf8'),{
