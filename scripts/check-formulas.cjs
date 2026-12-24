@@ -19,8 +19,8 @@ function check(id, input, expected) {
 for (const [id, rule] of Object.entries(registry)) {
   assert.match(rule.market, /^[A-Z]{2}$/)
   assert.ok(rule.period && rule.cases.length)
-  assert.ok(['review-required', 'brackets-checked'].includes(rule.status))
-  if (rule.status === 'brackets-checked') assert.ok(rule.references.length)
+  assert.ok(['review-required', 'brackets-checked', 'rule-verified', 'formula-verified'].includes(rule.status))
+  if (rule.status === 'brackets-checked' || rule.status === 'rule-verified') assert.ok(rule.references.length)
   for (const url of rule.references) assert.equal(new URL(url).protocol, 'https:')
   for (const lang of ['', 'en/', 'ja/']) {
     const file = lang + 'extras/' + id + '.html'

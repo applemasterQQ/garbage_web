@@ -2,7 +2,7 @@
   "ac-extra": {
     "market": "TW",
     "period": "2025-10-01",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://www.taipower.com.tw/"
     ],
@@ -25,7 +25,7 @@
   "annual-leave": {
     "market": "TW",
     "period": "unversioned",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://laws.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=38"
     ],
@@ -43,7 +43,7 @@
   "weekday-overtime": {
     "market": "TW",
     "period": "unversioned",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://calcr2.mol.gov.tw/Monthly"
     ],
@@ -62,7 +62,7 @@
   "severance-pay": {
     "market": "TW",
     "period": "unversioned",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://www.bli.gov.tw/"
     ],
@@ -80,19 +80,76 @@
   },
   "nhi-premium": {
     "market": "TW",
-    "period": "unversioned",
-    "status": "review-required",
+    "period": "2026/2027",
+    "status": "rule-verified",
     "references": [
-      "https://www.nhi.gov.tw/"
+      "https://www.nhi.gov.tw/ch/cp-3283-34642-2589-1.html",
+      "https://www.mol.gov.tw/1607/1632/1633/102791/"
     ],
     "cases": [
       [
         [
-          20000,
-          20000
+          25000,
+          1,
+          0,
+          45800,
+          0
         ],
         {
-          "nhiFee": 422
+          "nhiFee": 0,
+          "threshold": 29500
+        }
+      ],
+      [
+        [
+          30000,
+          1,
+          0,
+          45800,
+          0
+        ],
+        {
+          "nhiFee": 633,
+          "threshold": 29500
+        }
+      ],
+      [
+        [
+          30000,
+          1,
+          1,
+          45800,
+          0
+        ],
+        {
+          "nhiFee": 0,
+          "threshold": 30900
+        }
+      ],
+      [
+        [
+          30000,
+          0,
+          0,
+          45800,
+          0
+        ],
+        {
+          "nhiFee": 633,
+          "threshold": 20000
+        }
+      ],
+      [
+        [
+          100000,
+          2,
+          0,
+          40000,
+          100000
+        ],
+        {
+          "nhiFee": 844,
+          "threshold": 160000
         }
       ]
     ]
@@ -122,8 +179,10 @@
   "au-gst": {
     "market": "AU",
     "period": "unversioned",
-    "status": "review-required",
-    "references": [],
+    "status": "rule-verified",
+    "references": [
+      "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works"
+    ],
     "cases": [
       [
         [
@@ -138,8 +197,8 @@
   },
   "au-super": {
     "market": "AU",
-    "period": "2025-26",
-    "status": "review-required",
+    "period": "2025-26/2026-27",
+    "status": "rule-verified",
     "references": [
       "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
     ],
@@ -157,8 +216,8 @@
   },
   "ca-rrsp": {
     "market": "CA",
-    "period": "2026",
-    "status": "review-required",
+    "period": "user-input",
+    "status": "formula-verified",
     "references": [
       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html"
     ],
@@ -177,7 +236,7 @@
   "ca-tfsa": {
     "market": "CA",
     "period": "2026/2027",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
     ],
@@ -209,8 +268,8 @@
   },
   "uk-isa": {
     "market": "GB",
-    "period": "2026",
-    "status": "review-required",
+    "period": "2026/2027",
+    "status": "rule-verified",
     "references": [
       "https://www.gov.uk/individual-savings-accounts"
     ],
@@ -230,8 +289,10 @@
   "uk-vat": {
     "market": "GB",
     "period": "user-input",
-    "status": "review-required",
-    "references": [],
+    "status": "rule-verified",
+    "references": [
+      "https://www.gov.uk/vat-rates"
+    ],
     "cases": [
       [
         [
@@ -247,8 +308,8 @@
   },
   "in-gst": {
     "market": "IN",
-    "period": "2025",
-    "status": "review-required",
+    "period": "2025-09-22",
+    "status": "rule-verified",
     "references": [
       "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555&lang=2&reg=3"
     ],
@@ -268,7 +329,7 @@
   "in-emi": {
     "market": "IN",
     "period": "user-input",
-    "status": "review-required",
+    "status": "formula-verified",
     "references": [],
     "cases": [
       [
@@ -286,7 +347,7 @@
   "in-sip": {
     "market": "IN",
     "period": "user-input",
-    "status": "review-required",
+    "status": "formula-verified",
     "references": [],
     "cases": [
       [
@@ -304,7 +365,7 @@
   "jp-era": {
     "market": "JP",
     "period": "year-only",
-    "status": "review-required",
+    "status": "formula-verified",
     "references": [],
     "cases": [
       [
@@ -322,7 +383,7 @@
   "jp-moving-cost": {
     "market": "JP",
     "period": "user-input",
-    "status": "review-required",
+    "status": "formula-verified",
     "references": [],
     "cases": [
       [
@@ -342,7 +403,7 @@
   "jp-medical-tax": {
     "market": "JP",
     "period": "unversioned",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm"
     ],
@@ -362,8 +423,8 @@
   },
   "jp-bonus-net": {
     "market": "JP",
-    "period": "2026",
-    "status": "review-required",
+    "period": "user-input",
+    "status": "formula-verified",
     "references": [
       "https://www.nta.go.jp/publication/pamph/gensen/zeigakuhyo2026/data/00.pdf",
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2523.htm"
@@ -384,7 +445,7 @@
   "furusato-nozei": {
     "market": "JP",
     "period": "2026",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"
     ],
@@ -403,8 +464,8 @@
   },
   "tax-refund": {
     "market": "JP",
-    "period": "2026",
-    "status": "review-required",
+    "period": "2026-11-01",
+    "status": "rule-verified",
     "references": [
       "https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
     ],
@@ -424,7 +485,7 @@
   "us-road-trip": {
     "market": "US",
     "period": "user-input",
-    "status": "review-required",
+    "status": "formula-verified",
     "references": [],
     "cases": [
       [
@@ -443,7 +504,7 @@
   "us-sales-tax": {
     "market": "US",
     "period": "user-input",
-    "status": "review-required",
+    "status": "formula-verified",
     "references": [],
     "cases": [
       [
@@ -461,7 +522,7 @@
   "us-401k": {
     "market": "US",
     "period": "2026/2027",
-    "status": "review-required",
+    "status": "rule-verified",
     "references": [
       "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
     ],

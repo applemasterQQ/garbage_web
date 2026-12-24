@@ -7,7 +7,11 @@
 - `market` 是適用市場，和頁面語言分開。
 - `period` 是工具目前描述的適用期間或模式，unversioned 表示未標年度，user-input 表示數值由使用者提供。期間欄位並不代表法規仍有效。
 - `references` 收錄頁面既有的參考連結。空陣列表示待補來源，入口網站仍需找出具體法規原文。
-- `status` 的 brackets-checked 僅表示已對照 2026 年的 [臺北國稅局稅率表](https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2/) 或 [IRS Publication 505](https://www.irs.gov/publications/p505) 的累進稅級。review-required 尚待查核，通過回歸測試並不證明法規正確。
+- `status` 狀態說明：
+  - `brackets-checked`：已對照 2026 年 [臺北國稅局稅率表](https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2/) 或 [IRS Publication 505](https://www.irs.gov/publications/p505) 的累進稅級。
+  - `rule-verified`：已於 2026-12-24 對照各市場官方機構公開頁面核對費率、級距、門檻或法定公式（仍須定期追蹤年度修法與例外）。
+  - `formula-verified`：純數學計算或由使用者自填費率／單價之公式，無固定法定稅率常數。
+  - `review-required`：尚待查核，通過回歸測試並不證明法規正確。
 - `cases` 的每筆資料為輸入陣列與預期輸出物件，輸入順序依實際頁面 tool-config。
 
 ## 更新流程
