@@ -302,3 +302,15 @@ git diff --check
 - 工作與範圍　新增 scripts/daily-seo-report.mjs（零相依性，使用 Node 內建 crypto/fetch 串接 GSC API 與 Gemini/OpenAI API，輸出 docs/reports/latest.md 與 GITHUB_STEP_SUMMARY）與 .github/workflows/daily-seo-report.yml（每日 09:00 台北時間、支援 SMTP 寄信、Artifact 保留 30 天、COMMIT_REPORT=true 才提交至 repo）。
 - 檢查結果　不含金鑰／憑證／個資；git diff --check 通過；本機無 node，尚未實際執行腳本或推送。
 - 下一步　使用者需於本機終端機執行 git push origin feature/daily-tools-tw（先推送 6010236 與本批檔案），並在 GitHub Secrets 設定 GSC_SERVICE_ACCOUNT_JSON、GEMINI_API_KEY（或 OPENAI_API_KEY）、SMTP_USERNAME/SMTP_PASSWORD/REPORT_EMAIL_TO。若 repo 為 Private 且希望 Codex/Gemini 直接讀取 repo 內日報，可將 GitHub Variable COMMIT_REPORT 設為 true。
+
+### 2026-12-25 10:45 台北時間 · Gemini · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ ef4616b
+- 工作與範圍　依 scripts/formulas.json 盤點 17 項法規／稅務工具 × 3 語（共 51 頁），補齊缺少的官方權威來源連結（8 頁：en/ja nhi-premium、三語 au-gst、三語 uk-vat）。
+
+### 2026-12-25 10:45 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ ef4616b
+- 工作與範圍　補齊 daily-tools/{en,ja}/extras/nhi-premium.html（勞動部 2027 新制）、daily-tools/{,en/,ja/}extras/au-gst.html（ATO）、daily-tools/{,en/,ja/}extras/uk-vat.html（GOV.UK），皆附 rel="noopener"。
+- 檢查結果　重新盤點 51 頁官方參考連結，缺漏歸零；git diff --check 通過。
+- 下一步　待使用者推送至 origin/feature/daily-tools-tw。
