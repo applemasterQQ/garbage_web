@@ -288,3 +288,17 @@ git diff --check
 - 工作與範圍　修改 daily-tools/extras-engine.js、scripts/formulas.json、daily-tools/{,en/,ja/}extras/nhi-premium.html（升級為 5 欄位：單筆金額、所得類型、給付年度 2026/2027、當月投保金額、已領累計獎金，保留 2 參數相容；腳本升至 ?v=9 / ?v=8）、daily-tools/extras/salary-hourly.html、daily-tools/extras/weekday-overtime.html、daily-tools/ja/extras/jp-era.html、daily-tools/extras/number-to-chinese.html、daily-tools/extras/kana-converter.html、新增 daily-tools/blog/pdf-merge-selected-pages.html、更新 daily-tools/sitemap.xml（438 → 439）。
 - 檢查結果　JSON（formulas.json 與三語 nhi-premium tool-config）、sitemap.xml（439 筆）與 git diff --check 驗證通過；本機無 node，未執行 check-formulas.cjs 與 audit-site.cjs。
 - 下一步　建議在有 Node 的環境或 CI 跑完整公式與 WebKit 測試後推送；未動項目：元旦客運優惠（tpass-compare）、income-tax-tw 116 年度選項、GSC 曝光下降追蹤、GA4 事件驗證。AdSense 審查中勿重送。
+
+### 2026-12-25 08:50 台北時間 · Gemini · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 6010236
+- 工作與範圍　新增不消耗 Codex/Plus 額度的每日 GSC SEO 日報自動化：scripts/daily-seo-report.mjs 與 .github/workflows/daily-seo-report.yml。支援 Gemini/OpenAI 輕量 API 產生唯讀建議摘要、Email 寄送（SMTP 或 Resend Secrets）、GitHub Actions Summary，以及可選的 docs/reports/latest.md（由 COMMIT_REPORT 變數控制，預設關閉避免公開原始數據）。
+- 檢查結果　不含任何金鑰或帳號資訊；前次 commit 6010236 尚未推送（背景 push 因等待認證取消）。
+- 下一步　建立腳本與 workflow 並完成語法與 diff 檢查。
+
+### 2026-12-25 08:51 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 6010236
+- 工作與範圍　新增 scripts/daily-seo-report.mjs（零相依性，使用 Node 內建 crypto/fetch 串接 GSC API 與 Gemini/OpenAI API，輸出 docs/reports/latest.md 與 GITHUB_STEP_SUMMARY）與 .github/workflows/daily-seo-report.yml（每日 09:00 台北時間、支援 SMTP 寄信、Artifact 保留 30 天、COMMIT_REPORT=true 才提交至 repo）。
+- 檢查結果　不含金鑰／憑證／個資；git diff --check 通過；本機無 node，尚未實際執行腳本或推送。
+- 下一步　使用者需於本機終端機執行 git push origin feature/daily-tools-tw（先推送 6010236 與本批檔案），並在 GitHub Secrets 設定 GSC_SERVICE_ACCOUNT_JSON、GEMINI_API_KEY（或 OPENAI_API_KEY）、SMTP_USERNAME/SMTP_PASSWORD/REPORT_EMAIL_TO。若 repo 為 Private 且希望 Codex/Gemini 直接讀取 repo 內日報，可將 GitHub Variable COMMIT_REPORT 設為 true。
