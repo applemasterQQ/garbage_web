@@ -19,6 +19,13 @@ registerLive('trucks',{
  parse:j=>rows(j).map(r=>({name:join(r.lineid&&'路線 '+r.lineid,r.car)||'清運車',detail:join(status(r.time),r.location||'未提供地址'),lat:+r.latitude,lng:+r.longitude,time:stamp(r.time)})).filter(located),
  links:[['新北清運路線與地圖','https://crd-rubbish.epd.ntpc.gov.tw/disppagebox/ntpcepd/NtpMP.aspx?ddsPageID=MAP']]
 })
+registerLive('hsinchu',{
+ title:'新竹市垃圾車時刻與新竹縣清運查詢',
+ intro:'新竹市東區、北區、香山區可輸入路名查預定時間。回收日數字代表星期幾，不代表垃圾車出勤日。要看車在哪，請開啟市府「清運動態」，允許定位或手動選點。竹北、竹東等地請選新竹縣。',
+ source:'https://data.gov.tw/dataset/67582',data:'/live/hsinchu.json',
+ parse:j=>j.stops.map(r=>({name:r.stop,address:'新竹市'+r.stop,detail:join(r.route,'預定 '+r.arrival.slice(0,5)+(r.departure?' 至 '+r.departure.slice(0,5):''),r.recycling&&'回收日 '+r.recycling)})),
+ links:[['新竹市｜開啟官方清運動態地圖 ↗','https://7966.hccg.gov.tw/'],['新竹縣｜各鄉鎮清運查詢 ↗','https://www.hcepb.gov.tw/convenience/garbase-removal']]
+})
 registerLive('routes',{
  title:'臺北垃圾車清運時刻與地點',
  intro:'輸入地名後依台灣時間排序，已過時段排在後方，不推定今天有班次。臺北市環保局排定的清運點與參考時間，不代表車輛目前位置。平常夜間回收車週一、五收報紙雜誌，週二、四、六收紙餐盒、牛奶盒等。停收日與臨時調整請查公告。',

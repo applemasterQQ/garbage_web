@@ -175,6 +175,14 @@ async function run() {
       await page.goto(origin+'/live/'+slug)
       const panel=page.locator('#'+id+' .workspace')
       await panel.locator('input, select, button').first().waitFor({timeout:5000})
+      if(id==='trucks'){
+        const city=page.locator('#hsinchu')
+        await city.locator('input').fill('光復路')
+        await city.locator('.place').first().waitFor({timeout:5000})
+        assert.match(await city.locator('.place').first().innerText(),/光復路/)
+        await panel.getByText('每 2 分鐘更新車輛位置').click()
+        await panel.getByText('停止自動更新').click()
+      }
       if(word)await panel.getByText(word,{exact:false}).first().waitFor({timeout:5000})
       if(slug==='traffic'){
         await page.locator('#parking .controls button').first().click()

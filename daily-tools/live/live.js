@@ -55,10 +55,12 @@ function registerLive(id,item){
   const add=(p,t,s='')=>{const a=document.createElement(t);a.textContent=s;p.append(a);return a}
   function button(p,label,action){const a=add(p,'button',label);a.type='button';a.onclick=action;return a}
   if(item.mount){item.mount(root);return}
+  if(id==='hsinchu')root.before(card.querySelector('.refs'))
   const bar=add(root,'div');bar.className='controls'
   let data=[],near=null,limit=12,pinned=false
   const input=add(add(root,'label','搜尋地名、路線或設施'),'input')
   input.type='search';input.placeholder='例如：板橋、信義、車站';input.maxLength=60
+  if(id==='hsinchu')input.placeholder='例如：光復路、關東路、南大路'
   const key='gt_places_'+id
   let pins=new Set()
   try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))pins=new Set(saved.slice(0,50))}catch{}
@@ -71,30 +73,51 @@ function registerLive(id,item){
   const norm=s=>String(s).toLowerCase().replaceAll('臺','台').replaceAll(' ','')
   const coords=r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng)
   const distance=r=>coords(r)&&near?Math.hypot((r.lat-near.latitude)*111,(r.lng-near.longitude)*101):Infinity
-  const refresh=button(bar,'載入最新資料',async()=>{
+  let tracking=false,mapOpen=false,timer
+  const refresh=button(bar,id==='hsinchu'?'載入時刻表':'載入最新資料',()=>load(false))
+  async function load(auto){
+    if(refresh.disabled)return
+    const previous=map.querySelector('select')?.selectedIndex
+    const selected=previous>=0?map.dataset['point'+previous]:null
     state.textContent='載入中…';refresh.disabled=true
-    window.gtMetric?.('tool_start')
+    if(!auto)window.gtMetric?.('tool_start')
     try{
       const raw=await liveData(item.data)
       data=item.parse(raw)
-      limit=12;draw();window.gtMetric?.('tool_complete')
+      if(!auto)limit=12
+      draw(selected)
+      if(id==='hsinchu')note.textContent='新竹市環保局時刻表擷取日 '+raw.snapshot+'。臨時停收請查官方公告。外部地圖會收到所選地址。'
+      if(!auto)window.gtMetric?.('tool_complete')
     }catch{
       data=[];draw();state.textContent='目前無法取得資料，請稍後重試或使用下方官方連結。'
-      window.gtMetric?.('tool_error')
+      if(!auto)window.gtMetric?.('tool_error')
     }finally{refresh.disabled=false;refresh.textContent='重新整理'}
-  })
+  }
+  if(id==='trucks'){
+    const toggle=button(bar,'每 2 分鐘更新車輛位置',()=>{
+      tracking=!tracking
+      toggle.textContent=tracking?'停止自動更新':'每 2 分鐘更新車輛位置'
+      toggle.setAttribute('aria-pressed',String(tracking))
+      clearInterval(timer)
+      if(tracking){
+        load(true)
+        timer=setInterval(()=>{if(!document.hidden)load(true)},120000)
+      }
+    })
+    document.addEventListener('visibilitychange',()=>{if(tracking&&!document.hidden)load(true)})
+  }
   const locate=button(bar,'依距離排序',()=>{
     if(near){near=null;locate.textContent='依距離排序';draw();return}
     if(!navigator.geolocation){note.textContent='裝置未提供定位，仍可搜尋地名。';return}
     navigator.geolocation.getCurrentPosition(pos=>{near=pos.coords;locate.textContent='停止使用位置';draw()},()=>note.textContent='未取得位置，請手動查詢。',{timeout:9000})
   })
   const savedOnly=button(bar,'只看收藏',()=>{pinned=!pinned;savedOnly.textContent=pinned?'顯示全部':'只看收藏';draw()})
-  const view=button(bar,'開啟地圖',()=>{map.replaceChildren();window.showLocalMap(map,filtered().filter(coords).slice(0,25))})
+  const view=button(bar,'開啟地圖',()=>{mapOpen=!mapOpen;view.textContent=mapOpen?'關閉地圖':'開啟地圖';draw()})
   locate.hidden=view.hidden=true
   function filtered(){
     const q=norm(input.value)
     let result=data.filter(r=>(!pinned||pins.has(ref(r)))&&norm(r.name+' '+r.detail).includes(q))
-    if(id==='routes' && q && !near){
+    if((id==='routes'||id==='hsinchu') && q && !near){
       const today=new Date(Date.now()+28800000).toISOString().slice(11,16)
       const schedule=r=>{const time=r.detail.match(/預定 (\d\d:\d\d)/)?.[1]||'99:99';return (time<today?'1':'0')+time}
       result.sort((a,b)=>schedule(a).localeCompare(schedule(b)))
@@ -102,12 +125,20 @@ function registerLive(id,item){
     if(near)result.sort((a,b)=>distance(a)-distance(b))
     return result
   }
-  function draw(){
+  function draw(selected){
     list.replaceChildren();map.replaceChildren()
     const rows=filtered()
     state.textContent=!data.length?'來源目前無可用紀錄。':rows.length+' 筆符合，顯示前 '+Math.min(rows.length,limit)+' 筆。'
     locate.hidden=view.hidden=!rows.some(coords)
-    note.textContent=view.hidden?'點選外部地圖才會送出所選地址。':'定位只在裝置計算約略直線距離。開啟地圖會向 OpenStreetMap 載入所選區域圖磚，最多標示 25 筆。'
+    if(mapOpen&&!view.hidden){
+      const points=rows.filter(coords).slice(0,25)
+      points.forEach((p,i)=>map.dataset['point'+i]=p.name)
+      window.showLocalMap(map,points)
+      const picker=map.querySelector('select')
+      const idx=points.findIndex(p=>p.name===selected)
+      if(picker&&idx>=0){picker.selectedIndex=idx;picker.onchange()}
+    }else window.clearLocalMap?.(map)
+    if(id!=='hsinchu')note.textContent=view.hidden?'點選外部地圖才會送出所選地址。':'定位只在裝置計算約略直線距離。開啟地圖會向 OpenStreetMap 載入所選區域圖磚，最多標示 25 筆。'
     more.hidden=rows.length<=limit
     for(const r of rows.slice(0,limit)){
       const el=add(list,'div');el.className='place'
@@ -132,6 +163,6 @@ function registerLive(id,item){
   }
   savedOnly.hidden=id==='trucks'
   input.oninput=()=>{limit=12;draw()}
-  if(card===document.querySelector('main article')||location.hash==='#'+id)refresh.click()
+  if(id==='hsinchu'||(card===document.querySelector('main article')&&!location.hash)||location.hash==='#'+id)refresh.click()
   else state.textContent='按「載入最新資料」查詢。'
 }

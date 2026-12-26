@@ -14,6 +14,7 @@
    b.type='button';b.addEventListener('click',fn)
    return b
  }
+ window.clearLocalMap=div=>{cleanups.get(div)?.();cleanups.delete(div)}
  window.showLocalMap=(div,rows)=>{
    cleanups.get(div)?.()
    div.replaceChildren()
