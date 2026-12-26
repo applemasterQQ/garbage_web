@@ -1,60 +1,20 @@
-name: Daily SEO Report (Zero-Codex-Quota)
-
+name: SEO report offline checks
 on:
-  schedule:
-    # 01:00 UTC = 09:00 Asia/Taipei
-    - cron: '0 1 * * *'
-  workflow_dispatch:
-
+  push:
+    branches: [feature/daily-tools-tw]
+    paths:
+      - scripts/daily-seo-report.mjs
+      - .github/workflows/daily-seo-report.yml
 permissions:
-  contents: write
-
+  contents: read
 jobs:
-  report:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: '22'
-
-      - name: Generate GSC daily SEO report
-        env:
-          GSC_SITE_URL: ${{ vars.GSC_SITE_URL || 'sc-domain:garbagetools.com' }}
-          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: node scripts/daily-seo-report.mjs
-
-      - name: Upload report artifact (for agents & manual review)
-        uses: actions/upload-artifact@v4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
-          name: daily-seo-report
-          path: docs/reports/latest.md
-          retention-days: 30
-
-      - name: Send email report (SMTP)
-        if: ${{ secrets.SMTP_USERNAME != '' && secrets.SMTP_PASSWORD != '' && secrets.REPORT_EMAIL_TO != '' }}
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: ${{ vars.SMTP_SERVER || 'smtp.gmail.com' }}
-          server_port: ${{ vars.SMTP_PORT || '465' }}
-          secure: true
-          username: ${{ secrets.SMTP_USERNAME }}
-          password: ${{ secrets.SMTP_PASSWORD }}
-          subject: "GarbageTools 每日 SEO 報告"
-          to: ${{ secrets.REPORT_EMAIL_TO }}
-          from: "GarbageTools SEO Bot <${{ secrets.SMTP_USERNAME }}>"
-          body: file://docs/reports/latest.md
-
-      - name: Commit latest.md to repo (opt-in for private repos)
-        if: ${{ vars.COMMIT_REPORT == 'true' }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/reports/latest.md
-          git diff --cached --quiet || git commit -m "Update docs/reports/latest.md (daily SEO report)"
-          git push
+          node-version: '24'
+      - run: node scripts/daily-seo-report.mjs --test
