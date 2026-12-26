@@ -24,6 +24,8 @@ const locales = [
 const kits = require('./build-kits.cjs')(root,catalog)
 const live = require("./build-live.cjs")
 kits.push(...live.build(root,catalog))
+catalog.focus={labels:['遊戲、科技與生活專題'],tools:[]}
+kits.push(...require('./gt-build.cjs')(root))
 const seen = new Set()
 const link = (url, text) => '<a href="' + url + '">' + text + '</a>'
 for (const [i, [lang, prompt, empty, home, tools, guides]] of locales.entries()) {

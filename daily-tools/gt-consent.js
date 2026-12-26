@@ -75,7 +75,7 @@
   const [settings,no,yes,policy,description]=copy[locale]||copy.en
   const path=new URL(url).pathname.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/')
   const basic=new Set('mortgage compound stock deposit saving salary overtime power sale fuel health due cycle vaccine units roc age pet workdays amount area'.split(' '))
-  const isTool=p=>/^\/(?:extras|kits|live)\/[a-z0-9-]+$/.test(p)||basic.has(p.slice(1))
+  const isTool=p=>['/games','/ai','/cars','/entertainment'].includes(p)||/^\/(?:extras|kits|live)\/[a-z0-9-]+$/.test(p)||basic.has(p.slice(1))
   const article=/^\/(guide-|blog\/)/.test(path)
   const tool=isTool(path)
   const events=new Set(['tool_start','tool_complete','tool_error','file_export','card_download','coupon_copy','article_to_tool','affiliate_click','search_no_result'])

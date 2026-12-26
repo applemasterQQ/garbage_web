@@ -42,7 +42,8 @@ module.exports = (root, catalog) => {
       cards.push('<article id="'+id+'"><h2>'+esc(title)+'</h2><p>'+esc(help)+'</p><div class="workspace"></div><div class="refs">'+links.map(([label,href])=>a(label,href)).join('')+'</div><a class="back" href="#topics">回到本頁目錄 ↑</a></article>')
     }
     const html='<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'工具｜'+esc(items.slice(0,2).map(x=>x.title).join('、'))+' | GarbageTools</title><meta name="description" content="'+esc(intro)+'"><link rel="canonical" href="'+url+'"><link rel="icon" href="/mascot.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/kits/kit.css"><script defer src="/gt-consent.js"></script><script defer src="/kits/kit-ui.js"></script>'+(['seller','digital'].includes(slug)?'<script defer src="/qr-render.js"></script>':'')+'<script defer src="'+route+'.js"></script></head><body class="kits">'+header+'<main><a href="/toolbox">所有工具</a>　/　台灣生活<h1>'+name+'</h1><p>'+intro+'</p><div id="topics" class="jump">'+jump.join('')+'</div><noscript>請啟用 JavaScript 使用互動工具。</noscript>'+cards.join('\n')+'<p>資料核對日 2026-12-20　·　範例數字可修改</p></main><footer><a href="/toolbox">免費工具專區</a><a href="/privacy">隱私政策</a></footer></body></html>'
-    fs.writeFileSync(root+route+'.html',html)
+    const more={games:['games','時之笛攻略與練等試算'],concert:['entertainment','演唱會準備工具'],commute:['cars','汽機車工具'],digital:['tech','數位操作教學'],money:['finance','房貸與理財']}[slug]
+    fs.writeFileSync(root+route+'.html',more?html.replace('</h1>','</h1><p>'+a(more[1],'/'+more[0])+'</p>'):html)
   }
   return entries
 }

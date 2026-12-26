@@ -66,3 +66,14 @@ console.log(checks, 'numeric checks passed for', Object.keys(registry).length, '
  for(const g of [0,12,60])assert.ok(Math.abs(qa.qPlan(d,d,1e7,480,g).balance)<0.01)
  console.log('Qingan rate, boundary and payoff checks passed')
 }
+
+{
+ const assert=require('node:assert/strict')
+ const all=Object.values({...require('./gt-tools.cjs'),...require('./gt-life.cjs')}).flat()
+ const target=[82,15,21,4,2400,114,8,1590,723,2968,.08,1584,51000,2.4,12,3.725290298461914,64,10,1500,800,9600/32000,2000,60*60/90,400/30,2,3,64,200,7.875]
+ assert.equal(all.length,target.length)
+ all.forEach(({fields,calc,id},i)=>assert.ok(Math.abs(calc(...fields.map(x=>x[1]))[0][1]-target[i])<1e-7,id))
+ assert.throws(()=>all.find(x=>x.id==='chunks').calc(500,10,10))
+ assert.equal(all.find(x=>x.id==='loot').calc(100,90)[0][1],1)
+ console.log('29 field calculators and boundary checks passed')
+}

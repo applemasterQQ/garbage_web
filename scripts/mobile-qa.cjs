@@ -220,6 +220,26 @@ async function run() {
     await page.locator('#grace').fill('0')
     assert.match(await page.locator('#summary').innerText(),/本息/)
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'qingan overflow')
+    for(const [route,n] of [['games',10],['ai',8],['cars',6],['entertainment',5]]){
+      await page.goto(origin+'/'+route)
+      assert.equal(await page.locator('form[data-calc]').count(),n)
+      assert.equal(await page.locator('form[data-calc] output:empty').count(),0)
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route)
+      const f=page.locator('form[data-calc]').first()
+      await f.locator('button[type=submit]').click()
+      assert.ok(await f.locator('output strong').count())
+    }
+    await page.goto(origin+'/blog/scarecrow-song')
+    await page.locator('.check input').first().check()
+    await page.reload()
+    assert.ok(await page.locator('.check input').first().isChecked())
+    await page.locator('.check button').click()
+    assert.ok(!await page.locator('.check input').first().isChecked())
+    await page.goto(origin+'/en/extras/car-loan')
+    await page.locator('#term-compare input').last().fill('0')
+    assert.match(await page.locator('#term-compare output').innerText(),/0[.]00 interest/)
+    await page.goto(origin+'/ja/extras/jp-era')
+    assert.match(await page.locator('#japan-today').innerText(),/年/)
     const kitTools = new Map()
     for(const file of fs.readdirSync(path.join(root,'kits')).filter(f=>f.endsWith('.js') && f!=='kit-ui.js')){
       require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'kits',file),'utf8'),{
