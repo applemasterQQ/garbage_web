@@ -20,7 +20,7 @@ module.exports=root=>{
  const s='<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | GarbageTools</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+canonical+'"><link rel="icon" href="/mascot.png"><link rel="stylesheet" href="/fieldnotes.css"><script defer src="/gt-consent.js"></script>'+(path==='/geo'?'<link rel="stylesheet" href="/geo.css"><script defer src="/geo.js"></script>':'')+(calc?'<script defer src="/field-formulas.js"></script>':'')+'<script defer src="/fieldnotes.js"></script></head><body><header><a class="brand" href="/"><img width="44" height="44" src="/mascot.png" alt="">Garbage<b>Tools</b></a><nav><a href="/toolbox">工具</a><a href="/games">遊戲</a><a href="/ai">AI</a><a href="/tech">科技</a><a href="/blog/">專欄</a></nav></header><main><div class="banner"><small>'+kicker+'</small><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div>'+body+'</main><footer><a href="/">首頁</a><a href="/guides">教學專欄</a><a href="/authors">作者</a><a href="/about">關於本站</a><a href="/privacy">隱私權政策</a></footer></body></html>'
  save(path.slice(1)+(path.endsWith('/')?'index':'')+'.html',s)
  }
- const hubs=[['/geo','GEO 與 AI 搜尋'],['/games','遊戲攻略與試算'],['/ai','AI 用量與成本'],['/tech','科技實作教學'],['/cars','汽機車'],['/entertainment','演唱會與追星'],['/finance','理財與房貸'],['/blog/','全部文章']]
+ const hubs=[['/points','點數急救中心｜會員到期清單'],['/geo','GEO 與 AI 搜尋'],['/games','遊戲攻略與試算'],['/ai','AI 用量與成本'],['/tech','科技實作教學'],['/cars','汽機車'],['/entertainment','演唱會與追星'],['/finance','理財與房貸'],['/blog/','全部文章']]
  const browse='<h2>更多主題</h2>'+cards(hubs)
  for(const [key,tools] of Object.entries(sets)){
   const [title,desc,url,label]=meta[key]
@@ -39,6 +39,7 @@ module.exports=root=>{
   page('/'+key,title,desc,'在瀏覽器內計算　／　'+tools.length+' 項工具',body+browse,true)
  }
  save('field-formulas.js','window.gtFormulas={'+formulas.join(',\n')+'}\n')
+ page('/points','點數急救中心｜台灣會員點數到期查詢','查高鐵 TGo、台鐵、寶雅、超商、電信和航空哩程。從 45 項服務找出你用的 App，查完一個就勾一個。','台灣生活　／　點數與優惠',require('./build-points.cjs')(esc)+browse)
  page('/geo','GEO 生成式搜尋優化工具與教學','檢查文章能否獨立回答問題，計算 AI 回答中的品牌提及率和引用率，再為文章建立結構化資料。','搜尋實驗室　／　GEO',geoTools+'<h2 id="learn">從讀者問題到引用追蹤</h2>'+cards(geo.map(note))+browse)
  for(const series of [z,tech,geo])for(const [i,x] of series.entries()){
   const game=series===z,hub=series===geo?'/geo':game?'/games':'/tech'

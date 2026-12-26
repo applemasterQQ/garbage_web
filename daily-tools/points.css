@@ -1,0 +1,22 @@
+.ptbox,#ptlist article{background:white;border:1px solid var(--edge);border-radius:20px;padding:20px;margin:10px 0}
+.ptbox{background:#e0f4eb}
+.ptbox h2,#ptlist h2{font-size:1.32rem;margin:.35em 0}
+.ptbox p,#ptlist p{margin:6px 0 14px}
+.ptrow,#ptfilters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:15px}
+.ptbox .ptrow{margin-top:12px}
+#pttotal{display:block;font-size:1.15rem;font-weight:800;color:#085a47}
+#ptfilters{margin:20px 0 12px}
+#ptfilters :is(input,select),#ptlist details input{font:inherit;font-size:16px;padding:10px;min-width:0;max-width:100%;border:1px solid #92a6a8;border-radius:12px;background:white;color:var(--ink);min-height:46px}
+#ptfilters>*{flex:1 1 145px}
+#ptfilters #ptq{flex:2 1 250px}
+#ptlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:14px;margin-top:12px;align-items:start}
+#ptlist article{margin:0;min-width:0;scroll-margin:16px}
+#ptlist article:target{outline:3px solid #087762}
+#ptlist .ptrow span{font-weight:bold;color:#805001;background:#fff3d8;padding:3px 9px;border-radius:8px}
+#ptlist article:has(:checked){background:#f2faf5}
+#ptlist input[type=checkbox]{accent-color:var(--green);width:21px;height:21px;vertical-align:middle}
+#ptlist summary,#ptlist label{cursor:pointer;padding:6px 0}
+#ptlist details{border-top:1px solid var(--edge);margin-top:12px;font-size:16px}
+#ptlist details input{display:block;width:100%;margin:4px 0 10px}
+.ptdue{color:#834511;font-size:15px}
+#ptmsg{display:block}
