@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="每日抽一張塔羅牌，從 78 張中選牌翻開正逆位解讀。可切換星月彩色與手繪貓咪，心情筆記只存在自己的瀏覽器。"><link rel="canonical" href="https://garbagetools.com/tarot"><link rel="icon" href="/mascot.png">
+<title>每日一張塔羅｜GarbageTools</title><link rel="stylesheet" href="/tarot.css"><script defer src="/gt-consent.js"></script><script defer src="/tarot-art.js"></script><script defer src="/tarot.js"></script></head><body><main><header><a href="/">☽　GarbageTools</a> <span id="count"></span></header>
+<div class="skins" role="group" aria-label="選擇牌面"><button id="classic" aria-pressed="true">✦ 星月彩色</button><button id="cat" aria-pressed="false">手繪貓咪</button></div><div id="date"></div><h1 id="title">今天，哪張牌吸引你？</h1><p id="hint">想著一件在意的事，左右滑動，選一張牌。</p>
+<div id="notice" role="status"></div>
+<section id="choose"><div id="fan" aria-label="牌堆"></div><nav><button id="prev" aria-label="上一組">‹</button><span id="range" aria-live="polite"></span><button id="next" aria-label="下一組">›</button></nav><button id="mix" class="primary">⟳　重新洗牌</button></section>
+<section id="picked" hidden><button id="big" aria-label="翻開這張牌"><span id="back"></span><span id="front"></span></button><div id="controls"><button id="turn" class="primary">翻開我的牌</button> <button id="again">重選</button></div></section>
+<section class="panel" id="reading" hidden><div aria-live="polite"><h2 id="name"></h2><div id="tags"></div><p id="message"></p><h3>今天試試看</h3><p id="tip"></p></div><label>今天的心情筆記<textarea autocomplete="off" spellcheck="false" rows="3" maxlength="2000" id="note" placeholder="寫給自己的一句話…"></textarea></label><div class="row"><small id="saveState" role="status"></small><button id="save">儲存筆記</button></div></section>
+<details><summary>我的抽牌紀錄</summary><div id="list"></div><button id="clear">清除本機所有塔羅紀錄</button></details>
+<details><summary>塔羅圖鑑 · 78 張牌</summary><select id="suit" aria-label="選擇牌組"><option>大阿爾克那</option><option>權杖</option><option>聖杯</option><option>寶劍</option><option>錢幣</option></select><div id="gallery"></div><div id="detail" aria-live="polite"></div></details>
+<footer>每天一張，台北時間午夜換日。僅供娛樂與自我探索。<br>牌、連續天數和筆記只存於這台裝置的這個瀏覽器，不上傳。共用裝置的人可能看見。清除網站資料、使用無痕模式或更換瀏覽器可能遺失紀錄。</footer></main>
+<noscript>請開啟 JavaScript 來洗牌和抽牌。</noscript></body></html>
