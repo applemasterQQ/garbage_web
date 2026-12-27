@@ -4,7 +4,7 @@
 
 ## 協作流程
 
-- 專案根目錄就是含 AGENTS.md、GEMINI.md 的 Git 工作目錄。Cloudflare Pages 發布 daily-tools/。只在 feature/daily-tools-tw 整合。確認分支與差異後再開始，不能因另一位助手修改中就直接重設檔案。
+- 專案根目錄就是含 AGENTS.md、GEMINI.md 的 Git 工作目錄。Cloudflare Pages 發布 daily-tools/。每個新功能或修復從最新 develop 各開一支 feature/<主題>，以同庫 PR 合併至 develop。正式版只接受同庫 develop → main 的 PR。等待 PR source 與 site 通過，再由授權維護者合併。禁止強推或刪除受保護分支。管理員緊急處置後須補交接紀錄。舊 feature/daily-tools-tw 不再接受開發。確認分支與差異後再開始，不能因另一位助手修改中就直接重設檔案。
 - 每項工作在開始與結束時分別追加紀錄。開始時列出要動的路徑，結束時寫明驗證、是否提交與部署、下一步。讀取最後幾筆即可接續，先前工作若被取代請追加更正。兩邊若同時執行，避免編輯相同檔案。可從根目錄執行以下指令，也可以手動追加。
 
 ~~~sh

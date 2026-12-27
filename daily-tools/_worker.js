@@ -16,6 +16,10 @@ const feeds = {
 const cities = {taipei:[25.04,121.56],newtaipei:[25.01,121.46],keelung:[25.13,121.74],taoyuan:[24.99,121.30],hsinchu:[24.80,120.97],miaoli:[24.56,120.82],taichung:[24.14,120.68],changhua:[24.08,120.54],nantou:[23.91,120.69],yunlin:[23.71,120.54],chiayi:[23.48,120.45],tainan:[22.99,120.21],kaohsiung:[22.63,120.30],pingtung:[22.67,120.49],yilan:[24.75,121.75],hualien:[23.99,121.60],taitung:[22.76,121.15],penghu:[23.57,119.57],kinmen:[24.43,118.32],matsu:[26.16,119.95]}
 const ttl = {oil:3600,road:60,section:86400,bikes:60,trucks:120,available:120,desc:3600,routes:21600,toilets:21600,aed:21600,wifi:21600,weather:1800,fx:3600,history:21600}
 const inline = {"/age":"'sha256-/zUvx1cILYucr4rD4Vlc3CfvwICDvwHQecHyH+oNMPw='","/amount":"'sha256-KCUKI7jcHacyJ6rozK+lNfTTrk1O2o5w7WezLxsGwks='","/area":"'sha256-9d3RdvvAyICYEx0sWSegeYS0LIrng87WKE6sNxCV0fc=' 'sha256-PxQfK2Y/7o6PO8ow2l45wxt2dMu8cG6ZUyljW72MhlE='","/compound":"'sha256-8YYXlFbkKJxFkxmfmAUjNFdPTLe74kj/Qwb3I/1fKgI='","/cycle":"'sha256-IUS+YV3n/MRoz9RRjxEhUux2GoI/aQ53ter4A0CAuI8='","/deposit":"'sha256-DpBtVvtBghTi0b8hEod1Z8m6mzXX7ktZkEOxkSOdRPQ='","/due":"'sha256-UnWA4QHXFCHo3+9bqVBaHHtw9QYCKyYNvEGdbthe4y0='","/en/age":"'sha256-/zUvx1cILYucr4rD4Vlc3CfvwICDvwHQecHyH+oNMPw='","/en/amount":"'sha256-KCUKI7jcHacyJ6rozK+lNfTTrk1O2o5w7WezLxsGwks='","/en/area":"'sha256-JjCEVEL9owAoe68aLGxdFpCuyoLQMPukWvfMUzdchV8=' 'sha256-PxQfK2Y/7o6PO8ow2l45wxt2dMu8cG6ZUyljW72MhlE='","/en/compound":"'sha256-8YYXlFbkKJxFkxmfmAUjNFdPTLe74kj/Qwb3I/1fKgI='","/en/cycle":"'sha256-IUS+YV3n/MRoz9RRjxEhUux2GoI/aQ53ter4A0CAuI8='","/en/deposit":"'sha256-DpBtVvtBghTi0b8hEod1Z8m6mzXX7ktZkEOxkSOdRPQ='","/en/due":"'sha256-UnWA4QHXFCHo3+9bqVBaHHtw9QYCKyYNvEGdbthe4y0='","/en/fuel":"'sha256-iHcoTMOKmsiPz0Q15dXK2t1XUQKuUGxyId2bYd/MQgs='","/en/health":"'sha256-MngjCfoaqVEuJBHRkappxJI0r8itjJxdXH248NfmZ2k='","/en/mortgage":"'sha256-YBGfTzLKduIWbePh43q5CGxjW5E2ScPMqu+yW45UpBc='","/en/overtime":"'sha256-xmPpyaXbuAmNHcmZURiNzwMisn3JKZTf+/15V1TC4vs='","/en/pet":"'sha256-Bq4sWSIn9C6tLuRVUUb7yyHHC3JGqyC7D99ZQsKHeOA='","/en/power":"'sha256-yJass1dr4GzTTSqTMfkbORr2ixenXdkNFt8gZ9YVHuc='","/en/roc":"'sha256-/7COGPFKLh8YnzinKED0iTYVWMZV7NOlDL1SN7wHIsY='","/en/salary":"'sha256-f6TnenELkUXEFUyVi++jrT2WJf2amtoN4nim/T4UPGM='","/en/sale":"'sha256-jCsndUB+s121KlgkcITgkUkEJ9b34p1zzLEPzkgj6Q8='","/en/saving":"'sha256-ves52tguKpW0zSz26l0R8gDpKMHBJ801Lk18I3mvZsE='","/en/stock":"'sha256-3mDx9wyoHQdA5cav6zW6LtsJ34mAbpjT2YuYKWU93sA='","/en/units":"'sha256-Djo5GbQWRyQXA1BYsHB2V3NAqtBYbx/spWY3kTqXj+o='","/en/vaccine":"'sha256-HTXUW8J6pZDx+3uSVlNfjslbNRwK5gKM7n3fcaKWl5w='","/en/workdays":"'sha256-vt28meS8OYHO0l0UA1hS/0TUqV6sW1A8NZaTK8ClZjo='","/fuel":"'sha256-iHcoTMOKmsiPz0Q15dXK2t1XUQKuUGxyId2bYd/MQgs='","/health":"'sha256-MngjCfoaqVEuJBHRkappxJI0r8itjJxdXH248NfmZ2k='","/ja/age":"'sha256-/zUvx1cILYucr4rD4Vlc3CfvwICDvwHQecHyH+oNMPw='","/ja/amount":"'sha256-KCUKI7jcHacyJ6rozK+lNfTTrk1O2o5w7WezLxsGwks='","/ja/area":"'sha256-6uN/YLpq5ExLzYQJTw6/WGPidDxogTThep/7z8r2gaw=' 'sha256-PxQfK2Y/7o6PO8ow2l45wxt2dMu8cG6ZUyljW72MhlE='","/ja/compound":"'sha256-8YYXlFbkKJxFkxmfmAUjNFdPTLe74kj/Qwb3I/1fKgI='","/ja/cycle":"'sha256-IUS+YV3n/MRoz9RRjxEhUux2GoI/aQ53ter4A0CAuI8='","/ja/deposit":"'sha256-DpBtVvtBghTi0b8hEod1Z8m6mzXX7ktZkEOxkSOdRPQ='","/ja/due":"'sha256-UnWA4QHXFCHo3+9bqVBaHHtw9QYCKyYNvEGdbthe4y0='","/ja/fuel":"'sha256-iHcoTMOKmsiPz0Q15dXK2t1XUQKuUGxyId2bYd/MQgs='","/ja/health":"'sha256-MngjCfoaqVEuJBHRkappxJI0r8itjJxdXH248NfmZ2k='","/ja/mortgage":"'sha256-YBGfTzLKduIWbePh43q5CGxjW5E2ScPMqu+yW45UpBc='","/ja/overtime":"'sha256-xmPpyaXbuAmNHcmZURiNzwMisn3JKZTf+/15V1TC4vs='","/ja/pet":"'sha256-Bq4sWSIn9C6tLuRVUUb7yyHHC3JGqyC7D99ZQsKHeOA='","/ja/power":"'sha256-yJass1dr4GzTTSqTMfkbORr2ixenXdkNFt8gZ9YVHuc='","/ja/roc":"'sha256-/7COGPFKLh8YnzinKED0iTYVWMZV7NOlDL1SN7wHIsY='","/ja/salary":"'sha256-f6TnenELkUXEFUyVi++jrT2WJf2amtoN4nim/T4UPGM='","/ja/sale":"'sha256-jCsndUB+s121KlgkcITgkUkEJ9b34p1zzLEPzkgj6Q8='","/ja/saving":"'sha256-ves52tguKpW0zSz26l0R8gDpKMHBJ801Lk18I3mvZsE='","/ja/stock":"'sha256-3mDx9wyoHQdA5cav6zW6LtsJ34mAbpjT2YuYKWU93sA='","/ja/units":"'sha256-Djo5GbQWRyQXA1BYsHB2V3NAqtBYbx/spWY3kTqXj+o='","/ja/vaccine":"'sha256-HTXUW8J6pZDx+3uSVlNfjslbNRwK5gKM7n3fcaKWl5w='","/ja/workdays":"'sha256-vt28meS8OYHO0l0UA1hS/0TUqV6sW1A8NZaTK8ClZjo='","/mortgage":"'sha256-YBGfTzLKduIWbePh43q5CGxjW5E2ScPMqu+yW45UpBc='","/overtime":"'sha256-xmPpyaXbuAmNHcmZURiNzwMisn3JKZTf+/15V1TC4vs='","/pet":"'sha256-Bq4sWSIn9C6tLuRVUUb7yyHHC3JGqyC7D99ZQsKHeOA='","/power":"'sha256-yJass1dr4GzTTSqTMfkbORr2ixenXdkNFt8gZ9YVHuc='","/roc":"'sha256-/7COGPFKLh8YnzinKED0iTYVWMZV7NOlDL1SN7wHIsY='","/salary":"'sha256-f6TnenELkUXEFUyVi++jrT2WJf2amtoN4nim/T4UPGM='","/sale":"'sha256-jCsndUB+s121KlgkcITgkUkEJ9b34p1zzLEPzkgj6Q8='","/saving":"'sha256-ves52tguKpW0zSz26l0R8gDpKMHBJ801Lk18I3mvZsE='","/stock":"'sha256-3mDx9wyoHQdA5cav6zW6LtsJ34mAbpjT2YuYKWU93sA='","/units":"'sha256-Djo5GbQWRyQXA1BYsHB2V3NAqtBYbx/spWY3kTqXj+o='","/vaccine":"'sha256-HTXUW8J6pZDx+3uSVlNfjslbNRwK5gKM7n3fcaKWl5w='","/workdays":"'sha256-vt28meS8OYHO0l0UA1hS/0TUqV6sW1A8NZaTK8ClZjo='"} // auto-hashes
+function privateRoute(p){
+  try{p=decodeURIComponent(p)}catch{return true}
+  return /^\/(?:tarot|points|kits\/(?:digital|rent|seller|school|wedding)|extras\/(?:image-studio|pdf-studio|business-forms|batch-money|holiday-cards|kana-converter|random-picker)|live\/(?:waste|traffic|facilities))\/?$/.test(p.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/').replace(/\.html$/,''))
+}
 function protect(res, url) {
   const h = new Headers(res.headers)
   h.set('X-Content-Type-Options','nosniff')
@@ -25,12 +29,42 @@ function protect(res, url) {
   if(h.get('Content-Type')?.includes('text/html')){
     const path = url.pathname.replace(/\.html$/,'')
     const hashes = inline[path] || ''
-    h.set('Content-Security-Policy', "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com "+hashes+"; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; font-src 'self' data:; upgrade-insecure-requests")
+    const analytics = !privateRoute(url.pathname)
+    const tags = analytics ? ' https://www.googletagmanager.com' : ''
+    const stats = analytics ? ' https://*.google-analytics.com'+tags : ''
+    h.set('Content-Security-Policy', "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'"+tags+" "+hashes+"; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org"+stats+"; connect-src 'self' blob: data:"+stats+(analytics?' https://*.analytics.google.com':'')+"; worker-src 'self' blob:; font-src 'self' data:; upgrade-insecure-requests")
   }
   return new Response(res.body,{status:res.status,statusText:res.statusText,headers:h})
 }
 function fail(status) {
   return Response.json({error:'Unavailable'},{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
+}
+// Apply the same decoded byte limit for fixed-size and chunked public feeds.
+const feedLimit=8_000_000
+async function readFeed(response){
+  if(response.status!==200 || !response.body || Number(response.headers.get('Content-Length'))>feedLimit){
+    if(response.body)await response.body.cancel()
+    throw Error('unavailable feed')
+  }
+  const reader=response.body.getReader()
+  const parts=[]
+  let length=0
+  try{
+    while(true){
+      const {value,done}=await reader.read()
+      if(done)break
+      length+=value.byteLength
+      if(length>feedLimit){
+        await reader.cancel()
+        throw Error('feed too large')
+      }
+      parts.push(value)
+    }
+  }finally{reader.releaseLock()}
+  const bytes=new Uint8Array(length)
+  let offset=0
+  for(const part of parts){bytes.set(part,offset);offset+=part.length}
+  return bytes
 }
 async function api(url,ctx){
   const id=url.pathname.slice(5)
@@ -51,19 +85,27 @@ async function api(url,ctx){
     target=target.replace('offset=0','offset='+variant+'000')
     if(variant==='0')target=feeds.routes
   }
-  const key=new Request(url.origin+url.pathname+'?v=3&part='+variant)
+  const key=new Request(url.origin+url.pathname+'?v=4&part='+variant)
   const cache=caches.default
   const hit=await cache.match(key)
   if(hit)return hit
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),12000)
   try{
     const xml=["road","section","desc","available"].includes(id)
-    const upstream=await fetch(target,{redirect:'manual',headers:{Accept:xml?'application/xml':'application/json','User-Agent':'GarbageTools/1.0 https://garbagetools.com/about'}})
-    if(!upstream.ok || Number(upstream.headers.get('Content-Length'))>8000000)return fail(502)
-    const bytes=await upstream.arrayBuffer()
-    if(bytes.byteLength>8000000||!(xml?/^\s*<\?xml/:/^\s*[[{]/).test(new TextDecoder().decode(bytes.slice(0,64))))return fail(502)
+    const upstream=await fetch(target,{signal:controller.signal,redirect:'manual',headers:{Accept:xml?'application/xml':'application/json','User-Agent':'GarbageTools/1.0 https://garbagetools.com/about'}})
+    const bytes=await readFeed(upstream).catch(()=>null)
+    if(!bytes)return fail(controller.signal.aborted?504:502)
+    if(!(xml?/^\s*<\?xml/:/^\s*[[{]/).test(new TextDecoder().decode(bytes.slice(0,64))))return fail(502)
     let body=bytes
+    // Never cache incomplete JSON from an upstream service.
+    let records
+    if(!xml){
+      try{records=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}
+      catch{return fail(502)}
+    }
     if(id==='aed'){
-      const records=JSON.parse(new TextDecoder().decode(bytes))
+      if(!Array.isArray(records))return fail(502)
       body=JSON.stringify(records.map(({organizer,hosp_addr,location})=>({organizer,hosp_addr,location})))
     }
     const headers={'Content-Type':xml?'text/plain; charset=utf-8':'application/json; charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'public, max-age='+ttl[id],'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",'Cross-Origin-Resource-Policy':'same-origin','X-Data-Fetched':new Date().toISOString()}
@@ -71,7 +113,7 @@ async function api(url,ctx){
     const write=cache.put(key,res.clone()).catch(()=>{})
     if(ctx?.waitUntil)ctx.waitUntil(write);else await write
     return res
-  }catch{return fail(503)}
+  }catch{return fail(controller.signal.aborted?504:503)}finally{clearTimeout(timer)}
 }
 export default {
   async fetch(request, env, ctx) {
