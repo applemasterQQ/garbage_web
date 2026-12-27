@@ -121,7 +121,10 @@ $('photo').onchange=async e=>{
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16*1024*1024)throw Error()
   await new Promise((resolve,reject)=>{
    im.onload=resolve;im.onerror=reject
-   im.src=URL.createObjectURL(file)
+   const reader=new FileReader()
+   reader.onerror=reader.onabort=reject
+   reader.onload=()=>{if(ver===photoVersion)im.src=reader.result;else resolve()}
+   reader.readAsDataURL(file)
   })
   if(ver!==photoVersion)return
   if(!im.naturalWidth||im.naturalWidth*im.naturalHeight>50000000)throw Error()
@@ -129,7 +132,6 @@ $('photo').onchange=async e=>{
  }catch{
   if(ver===photoVersion){photo=null;draw();$('status').textContent=failure}
  }finally{
-  if(im.src)URL.revokeObjectURL(im.src)
   if(ver===photoVersion){$('photo').value='';loadingPhoto=false;syncExport()}
  }
 }

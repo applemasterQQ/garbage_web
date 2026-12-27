@@ -30,7 +30,7 @@ async function checkPhoto(){
    set src(value){this.url=value;if(fail)this.onerror();else resolveDecode=this.onload}
    get src(){return this.url}
  }
- const env=vm.createContext({Image,URL:{createObjectURL:()=> 'blob:local',revokeObjectURL:noop},
+ const env=vm.createContext({Image,FileReader:class{readAsDataURL(){this.result='data:image/png;base64,AA==';this.onload()}},
   document:{getElementById:el,documentElement:{lang:'zh'},querySelectorAll:()=>[]}})
  const run=code=>vm.runInContext(code,env)
  run(read('extras/holiday-cards.js').split('if(tabs.length)tabs[0].click()')[0])
