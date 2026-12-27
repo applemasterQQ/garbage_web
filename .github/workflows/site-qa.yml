@@ -1,20 +1,36 @@
 name: Site QA
 on:
   push:
-    branches: [feature/daily-tools-tw, review/site-architecture]
+    branches: [develop, main]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  pr-source:
+    name: PR source
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Verify repository and branch direction
+        env:
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -eu
+          case "$GITHUB_BASE_REF" in
+            main) test "$SOURCE_REPO" = "$GITHUB_REPOSITORY" && test "$GITHUB_HEAD_REF" = develop || exit 1 ;;
+            develop) test "$SOURCE_REPO" = "$GITHUB_REPOSITORY" || exit 1
+                     case "$GITHUB_HEAD_REF" in feature/?*) ;; *) exit 1 ;; esac ;;
+          esac
   site:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
       - name: Check generated catalog and site
@@ -25,6 +41,8 @@ jobs:
           node scripts/audit-site.cjs
           node scripts/check-formulas.cjs
           node --check daily-tools/_worker.js
+          node scripts/check-live.cjs
+          node scripts/check-privacy.cjs
       - name: Install WebKit and fonts
         run: |
           npm install --prefix "$RUNNER_TEMP/mobile" --ignore-scripts playwright-core@1.56.1
@@ -32,7 +50,7 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk fonts-thai-tlwg
       - name: Test mobile views
         run: NODE_PATH="$RUNNER_TEMP/mobile/node_modules" node scripts/mobile-qa.cjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: mobile-screenshots

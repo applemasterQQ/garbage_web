@@ -14,6 +14,16 @@ async function run(){
  const page=await load('/age')
  assert.match(page.headers.get('Content-Security-Policy'),/sha256-/)
  assert.equal(page.headers.get('X-Frame-Options'),'DENY')
+ assert.match(page.headers.get('Content-Security-Policy'),/googletagmanager/)
+ const routes=['/tarot','/points','/kits/wedding','/live/waste','/en/extras/kana-converter','/ja/extras/holiday-cards.html','/extras/random-picker','/extras/%68oliday-cards']
+ for(const f of fs.readdirSync(root,{recursive:true})){
+   if(f.endsWith('.html') && /<input\b[^>]*\btype=["']?file\b/i.test(fs.readFileSync(path.join(root,f),'utf8')))routes.push('/'+f.split(path.sep).join('/').slice(0,-5))
+ }
+ for(const route of routes){
+   const csp=(await load(route)).headers.get('Content-Security-Policy')
+   assert.match(csp,/frame-ancestors 'none'/)
+   assert.doesNotMatch(csp,/googletagmanager|google-analytics|analytics.google/,route)
+ }
  let requests=0
  global.fetch=async url=>{
    requests++
@@ -30,6 +40,32 @@ async function run(){
    assert.equal(res.status,200,p)
    assert.equal(res.headers.get('X-Robots-Tag'),'noindex')
  }
+ // Offline response fixtures. Rejected or incomplete feeds must not be cached.
+ const before=cache.size
+ for(const [body,status] of [['{"unfinished":',200],['[]',206]]){
+   global.fetch=async()=>new Response(body,{status})
+   const rejected=await load('/api/weather?city=keelung')
+   assert.equal(rejected.status,502)
+   assert.equal(rejected.headers.get('Cache-Control'),'no-store')
+   assert.equal(cache.size,before)
+ }
+ let cancelled=false
+ global.fetch=async (_,options)=>{
+   assert.equal(options.redirect,'manual')
+   assert.ok(options.signal instanceof AbortSignal)
+   return new Response(new ReadableStream({
+     pull(c){c.enqueue(new Uint8Array(1024*1024))},
+     cancel(){cancelled=true}
+   }))
+ }
+ assert.equal((await load('/api/weather?city=keelung')).status,502)
+ assert.ok(cancelled)
+ global.fetch=async()=>new Response('[]',{headers:{'Content-Length':'8000001'}})
+ assert.equal((await load('/api/weather?city=keelung')).status,502)
+ global.fetch=async()=>new Response(JSON.stringify({ok:true}))
+ assert.equal((await load('/api/weather?city=keelung')).status,200)
+ await Promise.all(pending)
+ assert.equal(cache.size,before+1)
  for(const file of ['live/live.js','live/live-map.js','offline-worker.js','return-tools.js']){
    new (require('node:vm').Script)(fs.readFileSync(path.join(root,file),'utf8'))
  }

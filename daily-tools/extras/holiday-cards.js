@@ -2,7 +2,8 @@ const $=id=>document.getElementById(id),canvas=$('card'),ctx=canvas.getContext('
 const choices=[...document.querySelectorAll('#gallery button')],tabs=[...document.querySelectorAll('#categories button')]
 const mascot=new Image(),lang=document.documentElement.lang.slice(0,2)
 const failure={ja:'画像を読み込めません。',en:'Unable to load image.',zh:'圖片無法載入，請重新選擇。'}[lang]
-let scene,photo,selected,photoVersion=0
+let scene,photo,selected,photoVersion=0,loadingPhoto=false
+function syncExport(){$('download').disabled=$('share').disabled=loadingPhoto||!scene}
 function draw(){
  if(!scene)return
  const shape=$('layout').value
@@ -92,7 +93,7 @@ async function choose(btn){
  im.src=btn.querySelector('img').src
  $('original').href=im.src
  try{await ready;if(selected!==btn)return;scene=im;draw()
- $('status').textContent=btn.textContent;$('download').disabled=$('share').disabled=false
+ $('status').textContent=btn.textContent;syncExport()
  }catch{if(selected===btn)$('status').textContent=failure}
 }
 for(const b of choices)b.onclick=()=>{
@@ -106,19 +107,40 @@ for(const t of tabs)t.onclick=()=>{
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',draw))
 mascot.onload=draw;mascot.src='/mascot.png'
-$('photo').onchange=async e=>{
- const file=e.target.files[0];if(!file)return
- const ver=++photoVersion,im=new Image();im.src=URL.createObjectURL(file)
- try{if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error()
- await im.decode();if(ver===photoVersion){photo=im;draw()}}
- catch{$('status').textContent=failure}finally{URL.revokeObjectURL(im.src)}
+function clearPhoto(){
+ photoVersion++;photo=null;loadingPhoto=false;$('photo').value=''
+ draw();syncExport()
 }
-$('removePhoto').onclick=()=>{photoVersion++;photo=null;$('photo').value='';draw()}
-$('download').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='GarbageTools-card.png';a.click();window.gtMetric?.('card_download')}
-$('share').onclick=()=>canvas.toBlob(async blob=>{
+$('photo').onchange=async e=>{
+ const file=e.target.files[0]
+ clearPhoto()
+ if(!file)return
+ const ver=photoVersion,im=new Image()
+ loadingPhoto=true;syncExport()
+ try{
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16*1024*1024)throw Error()
+  im.src=URL.createObjectURL(file)
+  await im.decode()
+  if(ver!==photoVersion)return
+  if(!im.naturalWidth||im.naturalWidth*im.naturalHeight>50000000)throw Error()
+  photo=im;draw();$('status').textContent=selected.textContent
+ }catch{
+  if(ver===photoVersion){photo=null;draw();$('status').textContent=failure}
+ }finally{
+  if(im.src)URL.revokeObjectURL(im.src)
+  if(ver===photoVersion){loadingPhoto=false;syncExport()}
+ }
+}
+$('removePhoto').onclick=clearPhoto
+$('download').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='GarbageTools-card.png';a.click()}
+$('share').onclick=()=>{
+ const version=photoVersion
+ canvas.toBlob(async blob=>{
+ if(!blob||version!==photoVersion)return
  try{const files=[new File([blob],'card.png',{type:'image/png'})]
  if(navigator.canShare?.({files}))await navigator.share({files});else $('download').click()}
- catch(e){if(e.name!=='AbortError')$('download').click()}
+ catch(e){if(version===photoVersion&&e.name!=='AbortError')$('download').click()}
 })
+}
 if(tabs.length)tabs[0].click();else choose(choices[0])
 

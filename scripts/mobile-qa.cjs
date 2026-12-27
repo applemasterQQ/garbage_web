@@ -113,6 +113,13 @@ async function checkAnalytics(browser) {
   await page.locator('.hero input[type=search]').fill('SECRET_QUERY_ZZZ')
   await page.waitForFunction(()=>window.dataLayer?.some(e=>e[1]==='search_no_result'))
   assert.doesNotMatch(await page.evaluate(()=>JSON.stringify(dataLayer)),/SECRET_QUERY/)
+  const privateRequests=tagRequests
+  for(const route of ['/tarot','/points','/extras/holiday-cards','/en/extras/holiday-cards','/ja/extras/holiday-cards','/kits/wedding','/extras/kana-converter','/extras/random-picker']){
+    await page.goto(base+route)
+    await page.locator('#gt-privacy').waitFor()
+    assert.equal(tagRequests,privateRequests)
+    assert.deepEqual(await events(),[])
+  }
   await page.goto(base+'/guide-mortgage')
   await page.evaluate(()=>document.addEventListener('click',e=>e.preventDefault(),{once:true}))
   await page.locator('main a[href^="/mortgage"]').first().click()
@@ -377,6 +384,12 @@ async function run() {
       await page.locator('#givenOptions select').first().waitFor({state:'attached'})
       assert.ok((await page.locator('#combinedResult').inputValue()).trim())
       await open('extras/holiday-cards')
+      await page.waitForFunction(()=>!document.getElementById('download').disabled)
+      await page.setInputFiles('#photo',path.join(root,'mascot.png'))
+      await page.waitForFunction(()=>!!photo && !loadingPhoto)
+      await page.setInputFiles('#photo',{name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('invalid')})
+      await page.waitForFunction(()=>!loadingPhoto && !photo)
+      assert.equal(await page.evaluate(()=>document.getElementById('download').disabled),false)
       await page.selectOption('#accent',{index:1})
       await page.locator('#align').waitFor({state:'attached'})
     }

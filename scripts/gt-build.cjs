@@ -36,7 +36,7 @@ module.exports=root=>{
    body+='<section class="box" id="'+id+'"><h2>'+esc(t.title)+'</h2><p>'+esc(t.desc)+'</p><form data-calc="'+id+'"><div class="inputs">'+fields.map(([name,v,min,max,step])=>'<label>'+esc(name)+'<input required type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>').join('')+'</div><div class="actions"><button type="submit">試算</button><button type="reset">重設</button><a href="#list">回目錄 ↑</a></div><output aria-live="polite"></output></form></section>'
   }
   if(key==='ai')body+='<h2>從成本回到工作流程</h2>'+cards(tech.slice(0,4).map(note))
-  page('/'+key,title,desc,'在瀏覽器內計算　／　'+tools.length+' 項工具',body+browse,true)
+  page('/'+key,title,desc,'在瀏覽器內計算　／　'+tools.length+' 項工具',body+(key==='entertainment'?'<h2>更多主題</h2>'+cards([['/tarot','每日塔羅與手繪貓咪'],...hubs]):browse),true)
  }
  save('field-formulas.js','window.gtFormulas={'+formulas.join(',\n')+'}\n')
  page('/points','點數急救中心｜台灣會員點數到期查詢','查高鐵 TGo、台鐵、寶雅、超商、電信和航空哩程。從 45 項服務找出你用的 App，查完一個就勾一個。','台灣生活　／　點數與優惠',require('./build-points.cjs')(esc)+browse)
@@ -53,5 +53,5 @@ module.exports=root=>{
  page('/finance','理財與房貸工具','買房前先比較每月負擔，再用實領收入檢查現金流。估算不代表銀行核貸或最終稅額。','主題選單　／　台灣','<h2>房貸情境</h2>'+cards(finance.slice(0,3))+'<h2>收入與扣款</h2>'+cards(finance.slice(3))+browse)
  const old=fs.readdirSync(root+'/blog').filter(f=>f.endsWith('.html')&&f!=='index.html'&&![...z,...tech,...geo].some(x=>f===x.slug+'.html')).sort().map(f=>['/blog/'+f.slice(0,-5),read('blog/'+f).match(/<title>(.*?)<\/title>/s)[1].split('|')[0]])
  page('/blog/','垃圾工具箱實用專欄','找遊戲解法、查科技操作，或從旅遊、帳務與文件實例開始。','繁體中文　／　文章目錄','<h2>GEO 與 AI 搜尋</h2>'+cards(geo.map(note))+'<h2>時之笛攻略</h2>'+cards(z.map(note))+'<h2>科技教學</h2>'+cards(tech.map(note))+'<h2>日常實例</h2>'+cards(old))
- return [...hubs.map(([href,title])=>['focus',href,title]),...links]
+ return [['focus','/tarot','每日塔羅抽牌｜78 張正逆位牌義、手繪貓咪'],...hubs.map(([href,title])=>['focus',href,title]),...links]
 }
