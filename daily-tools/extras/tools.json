@@ -1,0 +1,326 @@
+{
+  "tools": [
+    {
+      "id": "mortgage-grace",
+      "names": {
+        "zh-Hant-TW": "房貸寬限期月付比較",
+        "en": "Mortgage grace-period comparison",
+        "ja": "住宅ローン据置期間比較"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/mortgage-grace",
+        "en": "https://garbagetools.com/en/extras/mortgage-grace",
+        "ja": "https://garbagetools.com/ja/extras/mortgage-grace"
+      },
+      "description": [
+        "比較有無寬限期的月付與總利息。",
+        "Compare monthly payments and total interest with and without a grace period.",
+        "据置期間の有無で月額と利息総額を比較します。"
+      ],
+      "limitations": [
+        "固定利率、本息平均攤還，寬限期只付息且計入總年限。未計費用與利率變動。",
+        "Fixed-rate amortization with interest-only grace included in the loan term. Fees and rate changes are excluded.",
+        "固定金利の元利均等返済です。据置期間は利息のみで、返済年数に含みます。手数料と金利変動は含みません。"
+      ]
+    },
+    {
+      "id": "weekday-overtime",
+      "names": {
+        "zh-Hant-TW": "平日加班費分段試算",
+        "en": "Weekday overtime calculator",
+        "ja": "平日残業代計算"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/weekday-overtime",
+        "en": "https://garbagetools.com/en/extras/weekday-overtime",
+        "ja": "https://garbagetools.com/ja/extras/weekday-overtime"
+      },
+      "description": [
+        "依台灣一般月薪制估算單日平日加班費。",
+        "Estimate one weekday of overtime for a monthly-paid worker in Taiwan.",
+        "台湾の一般的な月給制で平日1日分の残業代を試算します。"
+      ],
+      "limitations": [
+        "以月正常工資除以 240，前兩小時按 4/3、後兩小時按 5/3。限 0–4 小時，特殊工時請查勞動部。",
+        "Hourly wage is monthly ordinary wages / 240. First two hours use 4/3 and next two 5/3. Limited to 0–4 hours; check special arrangements with the labor authority.",
+        "月の通常賃金÷240を基準に、最初の2時間は4/3、次の2時間は5/3で計算します。特殊な勤務制度は主管機関に確認してください。"
+      ]
+    },
+    {
+      "id": "ac-extra",
+      "names": {
+        "zh-Hant-TW": "冷氣新增電費試算",
+        "en": "Extra air-conditioning cost",
+        "ja": "エアコン追加電気代"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/ac-extra",
+        "en": "https://garbagetools.com/en/extras/ac-extra",
+        "ja": "https://garbagetools.com/ja/extras/ac-extra"
+      },
+      "description": [
+        "輸入既有用電與冷氣功率，估算累進電價增加多少。",
+        "Estimate the added cost of air conditioning under Taiwan residential tiered rates.",
+        "台湾の住宅用段階料金でエアコンの追加費用を試算します。"
+      ],
+      "limitations": [
+        "採台電 2025/10/1 住宅非時間電價。帳期須為同一季節，未計最低費用、公設及折抵。變頻機請填實測平均功率。",
+        "Uses Taiwan Power residential non-time-of-use rates effective 2025-10-01. Use one season per bill. Minimum charges, shared usage and discounts are excluded. Use measured average watts for inverter units.",
+        "台湾電力の2025年10月1日適用の住宅非時間帯料金を使用します。同一季節の請求期間を想定し、最低料金・共用分・割引は含みません。"
+      ]
+    },
+    {
+      "id": "stock-breakeven",
+      "names": {
+        "zh-Hant-TW": "台股零股損益兩平價",
+        "en": "Taiwan stock break-even price",
+        "ja": "台湾株の損益分岐売値"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/stock-breakeven",
+        "en": "https://garbagetools.com/en/extras/stock-breakeven",
+        "ja": "https://garbagetools.com/ja/extras/stock-breakeven"
+      },
+      "description": [
+        "納入最低手續費及賣出稅率，估算回本賣價。",
+        "Estimate the sale price needed to break even after fees and sale tax.",
+        "最低手数料と売却税を含む損益分岐価格を試算します。"
+      ],
+      "limitations": [
+        "費率及最低費用依券商與商品調整。未套用跳動單位、整數稅費及特殊免稅規定。",
+        "Adjust rates and minimums for your broker and security. Tick sizes, rounding and tax exemptions are excluded.",
+        "証券会社や商品に合わせて料率を変更してください。呼値、端数処理、免税は含みません。"
+      ]
+    },
+    {
+      "id": "roc-year",
+      "names": {
+        "zh-Hant-TW": "民國西元年份互轉",
+        "en": "ROC year converter",
+        "ja": "台湾の民国年・西暦変換"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/roc-year",
+        "en": "https://garbagetools.com/en/extras/roc-year",
+        "ja": "https://garbagetools.com/ja/extras/roc-year"
+      },
+      "description": [
+        "快速將民國年與西元年雙向換算。",
+        "Convert Taiwan ROC years to Gregorian years and back.",
+        "台湾の民国年と西暦を相互に換算します。"
+      ],
+      "limitations": [
+        "僅處理民國元年以後，民國元年為西元 1912 年。",
+        "Supports ROC year 1 onward. ROC year 1 corresponds to 1912.",
+        "民国元年以降に対応します。民国元年は西暦1912年です。"
+      ]
+    },
+    {
+      "id": "deposit-months",
+      "names": {
+        "zh-Hant-TW": "定存半年利息試算",
+        "en": "Fixed deposit interest by month",
+        "ja": "定期預金の月数別利息"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/deposit-months",
+        "en": "https://garbagetools.com/en/extras/deposit-months",
+        "ja": "https://garbagetools.com/ja/extras/deposit-months"
+      },
+      "description": [
+        "估算指定月數的定存單利與平均月息。",
+        "Estimate simple deposit interest over a chosen number of months.",
+        "指定月数の定期預金の単利と月平均利息を試算します。"
+      ],
+      "limitations": [
+        "採年利率按月比例計算，未扣稅，未計複利、實際天數與提前解約。",
+        "Simple prorated interest before tax. Compounding, actual day counts and early withdrawal are excluded.",
+        "税引前の単利を月割りで計算します。複利、日割り、中途解約は含みません。"
+      ]
+    },
+    {
+      "id": "ping-converter",
+      "names": {
+        "zh-Hant-TW": "台坪平方公尺互換",
+        "en": "Taiwan ping area converter",
+        "ja": "台湾坪・平方メートル換算"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/ping-converter",
+        "en": "https://garbagetools.com/en/extras/ping-converter",
+        "ja": "https://garbagetools.com/ja/extras/ping-converter"
+      },
+      "description": [
+        "換算台灣房屋常用台坪與平方公尺。",
+        "Convert between Taiwan ping and square metres.",
+        "台湾の坪と平方メートルを換算します。"
+      ],
+      "limitations": [
+        "以 1 平方公尺＝0.3025 台坪換算。權狀面積與實際室內面積可能不同。",
+        "Uses 1 m² = 0.3025 Taiwan ping. Registered and usable floor areas can differ.",
+        "1平方メートル＝0.3025台湾坪で換算します。登記面積と室内面積は異なる場合があります。"
+      ]
+    },
+    {
+      "id": "date-span",
+      "names": {
+        "zh-Hant-TW": "日期天數與平日計算",
+        "en": "Date span and weekday counter",
+        "ja": "日付の日数・平日計算"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/date-span",
+        "en": "https://garbagetools.com/en/extras/date-span",
+        "ja": "https://garbagetools.com/ja/extras/date-span"
+      },
+      "description": [
+        "同時計算經過天數、含首尾天數及平日數。",
+        "Count elapsed days, inclusive dates and weekdays.",
+        "経過日数、両端を含む日数、平日数を計算します。"
+      ],
+      "limitations": [
+        "平日只排除週六日，未扣國定假日與補班。區間最多 100 年。",
+        "Weekdays exclude Saturdays and Sundays only. Public holidays and make-up workdays are not included. Maximum span is 100 years.",
+        "平日は土日だけを除きます。祝日や振替出勤日は反映しません。期間は最大100年です。"
+      ]
+    },
+    {
+      "id": "kana-converter",
+      "names": {
+        "zh-Hant-TW": "日文平假名片假名轉換",
+        "en": "Japanese kana and reading converter",
+        "ja": "ひらがな・カタカナ変換"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/kana-converter",
+        "en": "https://garbagetools.com/en/extras/kana-converter",
+        "ja": "https://garbagetools.com/ja/extras/kana-converter"
+      },
+      "description": [
+        "常用中文英文詞彙查日文讀音，或轉換羅馬字與假名。",
+        "Look up common Chinese and English words in Japanese, or convert romaji and kana.",
+        "中国語・英語の基本語彙の読みを調べ、ローマ字やかなを変換します。"
+      ],
+      "limitations": [
+        "詞彙模式使用內建小型詞典，輸出日文對應詞的讀音。人名、多義詞及完整句子需人工確認；羅馬字模式支援常見拼法。",
+        "Dictionary mode uses a small local vocabulary to translate words and show readings. Verify names, ambiguous words and sentences. Romaji mode supports common spellings.",
+        "内蔵の小さな辞書で対応する日本語と読みを表示します。人名・多義語・文章は確認してください。一般的なローマ字に対応します。"
+      ]
+    },
+    {
+      "id": "text-counter",
+      "names": {
+        "zh-Hant-TW": "文字字數與行數統計",
+        "en": "Text word and character counter",
+        "ja": "文字数・単語数カウンター"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/text-counter",
+        "en": "https://garbagetools.com/en/extras/text-counter",
+        "ja": "https://garbagetools.com/ja/extras/text-counter"
+      },
+      "description": [
+        "在瀏覽器內計算字元、詞數、行數及 UTF-8 大小。",
+        "Count characters, words, lines and UTF-8 bytes locally.",
+        "文字数、単語数、行数、UTF-8バイト数をブラウザー内で集計します。"
+      ],
+      "limitations": [
+        "字元按 Unicode 碼點計數。詞數使用瀏覽器斷詞，語言與瀏覽器可能造成差異。",
+        "Characters are Unicode code points. Word segmentation can vary by language and browser.",
+        "文字数はUnicodeコードポイント単位です。単語の区切りは言語やブラウザーで異なります。"
+      ]
+    },
+    {
+      "id": "savings-target",
+      "names": {
+        "zh-Hant-TW": "每月存款目標試算",
+        "en": "Monthly savings target",
+        "ja": "毎月の貯蓄目標計算"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/savings-target",
+        "en": "https://garbagetools.com/en/extras/savings-target",
+        "ja": "https://garbagetools.com/ja/extras/savings-target"
+      },
+      "description": [
+        "依目標金額、現有存款與期限倒推每月需存金額。",
+        "Calculate the monthly savings needed to reach a target.",
+        "目標額と期間から毎月必要な貯蓄を計算します。"
+      ],
+      "limitations": [
+        "不計利息，月存金額向上取整。已有存款超過目標時顯示零。",
+        "Assumes no interest and rounds the required monthly amount up.",
+        "利息は含まず、必要額を切り上げます。"
+      ]
+    },
+    {
+      "id": "discount-compare",
+      "names": {
+        "zh-Hant-TW": "第二件折扣與全品折扣比較",
+        "en": "Second-item vs all-item discount",
+        "ja": "2個目割引と全品割引の比較"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/discount-compare",
+        "en": "https://garbagetools.com/en/extras/discount-compare",
+        "ja": "https://garbagetools.com/ja/extras/discount-compare"
+      },
+      "description": [
+        "比較第二件優惠與全品折扣的實付價格。",
+        "Compare second-item discounts against a discount on every item.",
+        "2個目の割引と全品割引の支払額を比較します。"
+      ],
+      "limitations": [
+        "假設每件原價相同，每兩件適用一次第二件折扣。未計運費與門檻。",
+        "Assumes equal prices and one second-item discount per pair. Shipping and thresholds are excluded.",
+        "同一価格の商品を2個ずつ組にします。送料や適用条件は含みません。"
+      ]
+    },
+    {
+      "id": "trip-fuel-split",
+      "names": {
+        "zh-Hant-TW": "來回油錢多人分攤",
+        "en": "Round-trip fuel cost splitter",
+        "ja": "往復ガソリン代の割り勘"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/trip-fuel-split",
+        "en": "https://garbagetools.com/en/extras/trip-fuel-split",
+        "ja": "https://garbagetools.com/ja/extras/trip-fuel-split"
+      },
+      "description": [
+        "估算來回油耗、停車過路費與每人分攤。",
+        "Estimate round-trip fuel, tolls and parking per person.",
+        "往復の燃料費、駐車料金、通行料を人数で分けます。"
+      ],
+      "limitations": [
+        "單程距離乘二，油耗以 L/100km 輸入。費用以全程合計填寫。",
+        "Doubles one-way distance and uses L/100 km. Enter total trip extras.",
+        "片道距離を2倍し、燃費はL/100kmで入力します。諸費用は全行程分です。"
+      ]
+    },
+    {
+      "id": "salary-hourly",
+      "names": {
+        "zh-Hant-TW": "月薪換算平均時薪",
+        "en": "Monthly to hourly pay converter",
+        "ja": "月給から平均時給を計算"
+      },
+      "urls": {
+        "zh-Hant-TW": "https://garbagetools.com/extras/salary-hourly",
+        "en": "https://garbagetools.com/en/extras/salary-hourly",
+        "ja": "https://garbagetools.com/ja/extras/salary-hourly"
+      },
+      "description": [
+        "依每週工作天數與每日時數換算平均時薪。",
+        "Convert monthly pay to average hourly pay using a weekly schedule.",
+        "週の勤務日数と一日の時間から平均時給を換算します。"
+      ],
+      "limitations": [
+        "以每年 52 週、12 個月估算，未計假期及加班。不可用作法定加班費基準。",
+        "Assumes 52 weeks and 12 months, excluding holidays and overtime. This is not the statutory overtime rate.",
+        "年52週・12か月で概算します。休暇や残業は含まず、法定残業単価とは異なります。"
+      ]
+    }
+  ]
+}

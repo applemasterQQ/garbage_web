@@ -1,0 +1,32 @@
+{
+  "language": "vi",
+  "tools": [
+    {
+      "id": "holiday-budget",
+      "name": "Lập ngân sách về quê dịp Tết",
+      "category": "Tết & ngân sách",
+      "url": "https://garbagetools.com/vi/extras/holiday-budget",
+      "description": "Ước tính chi phí về quê dịp Tết theo khoản đi lại, ăn uống, lưu trú và quà biếu.",
+      "method": "Tổng chi = đi lại + ăn uống + lưu trú + quà biếu + chi phí khác. Số dư = ngân sách − tổng chi.",
+      "limits": "Ngày nghỉ và giá dịch vụ thay đổi theo năm và địa phương. Hãy nhập ngày, chi phí thực tế; công cụ không khẳng định lịch nghỉ chính thức."
+    },
+    {
+      "id": "currency-split",
+      "name": "Chia chi phí du lịch",
+      "category": "Du lịch",
+      "url": "https://garbagetools.com/vi/extras/currency-split",
+      "description": "Quy đổi chi phí chuyến đi sang đồng Việt Nam và chia theo số người.",
+      "method": "Tổng VND = chi phí ngoại tệ × tỷ giá; mỗi người trả = tổng ÷ số người.",
+      "limits": "Dùng tỷ giá thực tế; phí giao dịch có thể làm thay đổi tổng tiền."
+    },
+    {
+      "id": "date-span",
+      "name": "Tính khoảng thời gian",
+      "category": "Ngày tháng",
+      "url": "https://garbagetools.com/vi/extras/date-span",
+      "description": "Tính ngày đã trôi qua, số ngày tính cả hai đầu, ngày làm việc và cuối tuần.",
+      "method": "Số ngày đã trôi qua không tính ngày bắt đầu. Số ngày bao gồm tính cả hai đầu; ngày làm việc chỉ loại trừ thứ Bảy và Chủ nhật.",
+      "limits": "Không trừ ngày lễ hoặc lịch làm việc riêng. Ngày kết thúc phải bằng hoặc sau ngày bắt đầu."
+    }
+  ]
+}

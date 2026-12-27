@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "GarbageTools 台灣生活工具箱",
+  "short_name": "GarbageTools",
+  "lang": "zh-Hant-TW",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#142440",
+  "icons": [
+    {
+      "src": "/return-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ]
+}

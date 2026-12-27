@@ -1,0 +1,295 @@
+{
+  "language": "ja",
+  "tools": [
+    {
+      "id": "mortgage",
+      "name": "住宅ローン返済計算",
+      "url": "https://garbagetools.com/ja/mortgage",
+      "inputs": [
+        "借入額（1万台湾ドル）",
+        "年利（%）",
+        "返済年数",
+        "元金据置年数",
+        "返済方式=元利均等,元金均等"
+      ],
+      "limits": "固定金利の概算です。手数料は含みません。",
+      "guide": "https://garbagetools.com/ja/guide-mortgage",
+      "markdown": "https://garbagetools.com/ja/articles/mortgage.md"
+    },
+    {
+      "id": "compound",
+      "name": "複利・積立計算",
+      "url": "https://garbagetools.com/ja/compound",
+      "inputs": [
+        "元金",
+        "毎月の積立額",
+        "年利（%）",
+        "年数",
+        "複利頻度=毎月,四半期,半年,毎年"
+      ],
+      "limits": "利回りは仮定です。税金や手数料は含みません。",
+      "guide": "https://garbagetools.com/ja/guide-compound",
+      "markdown": "https://garbagetools.com/ja/articles/compound.md"
+    },
+    {
+      "id": "stock",
+      "name": "台湾株の売買費用",
+      "url": "https://garbagetools.com/ja/stock",
+      "inputs": [
+        "買値",
+        "売値",
+        "株数",
+        "手数料倍率",
+        "取引区分=一般株式,対象のデイトレード,株式ETF",
+        "最低手数料",
+        "手数料率（%）"
+      ],
+      "limits": "台湾の制度を想定した概算です。適用条件は証券会社に確認してください。",
+      "guide": "https://garbagetools.com/ja/guide-stock",
+      "markdown": "https://garbagetools.com/ja/articles/stock.md"
+    },
+    {
+      "id": "deposit",
+      "name": "定期預金利息",
+      "url": "https://garbagetools.com/ja/deposit",
+      "inputs": [
+        "元金",
+        "年利（%）",
+        "預入月数"
+      ],
+      "limits": "単利、税引前の概算です。契約条件を確認してください。",
+      "guide": "https://garbagetools.com/ja/guide-deposit",
+      "markdown": "https://garbagetools.com/ja/articles/deposit.md"
+    },
+    {
+      "id": "saving",
+      "name": "貯蓄目標計算",
+      "url": "https://garbagetools.com/ja/saving",
+      "inputs": [
+        "目標額",
+        "現在の貯蓄",
+        "残り月数",
+        "毎月の予定額"
+      ],
+      "limits": "利息を含めず均等に積み立てる想定です。",
+      "guide": "https://garbagetools.com/ja/guide-saving",
+      "markdown": "https://garbagetools.com/ja/articles/saving.md"
+    },
+    {
+      "id": "salary",
+      "name": "給与換算",
+      "url": "https://garbagetools.com/ja/salary",
+      "inputs": [
+        "給与区分=月給,時給,日給,年収",
+        "給与額",
+        "一日の時間",
+        "週の勤務日数"
+      ],
+      "limits": "年52週で平均化します。台湾の加班費計算とは異なります。",
+      "guide": "https://garbagetools.com/ja/guide-salary",
+      "markdown": "https://garbagetools.com/ja/articles/salary.md"
+    },
+    {
+      "id": "overtime",
+      "name": "台湾の残業代",
+      "url": "https://garbagetools.com/ja/overtime",
+      "inputs": [
+        "月の通常賃金",
+        "勤務区分=平日の延長,休日勤務,祝日勤務",
+        "時間数"
+      ],
+      "limits": "台湾の一般的な月給制を想定します。特殊な勤務制度は主管機関に確認してください。",
+      "guide": "https://garbagetools.com/ja/guide-overtime",
+      "markdown": "https://garbagetools.com/ja/articles/overtime.md"
+    },
+    {
+      "id": "power",
+      "name": "住宅電気料金",
+      "url": "https://garbagetools.com/ja/power",
+      "inputs": [
+        "元の使用量（kWh）",
+        "請求期間=1か月,2か月",
+        "季節=当月,夏月,非夏月",
+        "家電の消費電力（W）",
+        "一日の使用時間",
+        "使用日数"
+      ],
+      "limits": "台湾電力の2025年10月版を想定します。季節をまたぐ場合は分けて計算してください。",
+      "guide": "https://garbagetools.com/ja/guide-power",
+      "markdown": "https://garbagetools.com/ja/articles/power.md"
+    },
+    {
+      "id": "sale",
+      "name": "割引計算",
+      "url": "https://garbagetools.com/ja/sale",
+      "inputs": [
+        "割引方式=全品,2個目,1個買うと1個無料,条件付き値引き",
+        "単価",
+        "支払割合（10段階）",
+        "個数",
+        "適用条件額",
+        "値引き額"
+      ],
+      "limits": "異なる価格の商品は店の適用条件を確認してください。",
+      "guide": "https://garbagetools.com/ja/guide-sale",
+      "markdown": "https://garbagetools.com/ja/articles/sale.md"
+    },
+    {
+      "id": "fuel",
+      "name": "旅行の燃料費",
+      "url": "https://garbagetools.com/ja/fuel",
+      "inputs": [
+        "片道距離（km）",
+        "行程=片道,往復",
+        "燃費単位=km/L,L/100km",
+        "燃費",
+        "燃料単価",
+        "高速・駐車料金",
+        "人数"
+      ],
+      "limits": "費用は全行程の合計を入力してください。",
+      "guide": "https://garbagetools.com/ja/guide-fuel",
+      "markdown": "https://garbagetools.com/ja/articles/fuel.md"
+    },
+    {
+      "id": "health",
+      "name": "成人BMI・消費熱量",
+      "url": "https://garbagetools.com/ja/health",
+      "inputs": [
+        "計算式の区分=女性,男性",
+        "年齢",
+        "身長（cm）",
+        "体重（kg）",
+        "活動量=少ない,軽い,中程度,多い,非常に多い"
+      ],
+      "limits": "推定値は診断や食事指示ではありません。妊娠・授乳中などには適用しません。",
+      "guide": "https://garbagetools.com/ja/guide-health",
+      "markdown": "https://garbagetools.com/ja/articles/health.md"
+    },
+    {
+      "id": "due",
+      "name": "出産予定日・妊娠週数",
+      "url": "https://garbagetools.com/ja/due",
+      "inputs": [
+        "最終月経の初日:@-70",
+        "平均周期（日）",
+        "確認日:@0"
+      ],
+      "limits": "医療機関の妊娠週数判定を優先してください。",
+      "guide": "https://garbagetools.com/ja/guide-due",
+      "markdown": "https://garbagetools.com/ja/articles/due.md"
+    },
+    {
+      "id": "cycle",
+      "name": "月経周期・排卵予測",
+      "url": "https://garbagetools.com/ja/cycle",
+      "inputs": [
+        "直近の月経初日:@-7",
+        "周期（日）",
+        "出血日数"
+      ],
+      "limits": "避妊や妊娠の確認には使えません。",
+      "guide": "https://garbagetools.com/ja/guide-cycle",
+      "markdown": "https://garbagetools.com/ja/articles/cycle.md"
+    },
+    {
+      "id": "vaccine",
+      "name": "乳幼児ワクチン時期",
+      "url": "https://garbagetools.com/ja/vaccine",
+      "inputs": [
+        "生年月日:@-100",
+        "確認日:@0"
+      ],
+      "limits": "接種間隔や補種は医師に確認してください。台湾の制度を想定しています。",
+      "guide": "https://garbagetools.com/ja/guide-vaccine",
+      "markdown": "https://garbagetools.com/ja/articles/vaccine.md"
+    },
+    {
+      "id": "units",
+      "name": "単位換算",
+      "url": "https://garbagetools.com/ja/units",
+      "inputs": [
+        "種類=長さ,重さ,面積,温度",
+        "元の単位",
+        "数値"
+      ],
+      "limits": "台湾の坪・台斤も含みます。台斤は600 gです。",
+      "guide": "https://garbagetools.com/ja/guide-units",
+      "markdown": "https://garbagetools.com/ja/articles/units.md"
+    },
+    {
+      "id": "roc",
+      "name": "台湾の民国暦・西暦",
+      "url": "https://garbagetools.com/ja/roc",
+      "inputs": [
+        "西暦日付:@0",
+        "年の指定=日付を使用,民国年を使用",
+        "民国年"
+      ],
+      "limits": "1901～2100年を対象とします。星座の境界は目安です。",
+      "guide": "https://garbagetools.com/ja/guide-roc",
+      "markdown": "https://garbagetools.com/ja/articles/roc.md"
+    },
+    {
+      "id": "age",
+      "name": "年齢・日数計算",
+      "url": "https://garbagetools.com/ja/age",
+      "inputs": [
+        "開始日:@-10000",
+        "終了日:@0"
+      ],
+      "limits": "月末に同じ日がない場合は月末として扱います。",
+      "guide": "https://garbagetools.com/ja/guide-age",
+      "markdown": "https://garbagetools.com/ja/articles/age.md"
+    },
+    {
+      "id": "pet",
+      "name": "ペット年齢換算",
+      "url": "https://garbagetools.com/ja/pet",
+      "inputs": [
+        "種類=猫,小型犬,中型犬,大型犬,超大型犬",
+        "満年齢",
+        "追加月数"
+      ],
+      "limits": "娯楽用の概算です。健康判断には使えません。",
+      "guide": "https://garbagetools.com/ja/guide-pet",
+      "markdown": "https://garbagetools.com/ja/articles/pet.md"
+    },
+    {
+      "id": "workdays",
+      "name": "営業日・平日数",
+      "url": "https://garbagetools.com/ja/workdays",
+      "inputs": [
+        "開始日:@0",
+        "終了日:@30",
+        "数え方=両端を含む,開始日を除く",
+        "追加の平日休業日"
+      ],
+      "limits": "祝日や振替出勤日は自動反映しません。",
+      "guide": "https://garbagetools.com/ja/guide-workdays",
+      "markdown": "https://garbagetools.com/ja/articles/workdays.md"
+    },
+    {
+      "id": "amount",
+      "name": "台湾の金額漢数字",
+      "url": "https://garbagetools.com/ja/amount",
+      "inputs": [
+        "金額（台湾ドル）"
+      ],
+      "limits": "台湾の書類向けです。提出先の表記規則を確認してください。",
+      "guide": "https://garbagetools.com/ja/guide-amount",
+      "markdown": "https://garbagetools.com/ja/articles/amount.md"
+    },
+    {
+      "id": "area",
+      "name": "坪・平方メートル換算",
+      "url": "https://garbagetools.com/ja/area",
+      "inputs": [
+        "面積（平方メートル）"
+      ],
+      "limits": "床材の購入には実測面積を使用してください。",
+      "guide": "https://garbagetools.com/ja/guide-area",
+      "markdown": "https://garbagetools.com/ja/articles/area.md"
+    }
+  ]
+}

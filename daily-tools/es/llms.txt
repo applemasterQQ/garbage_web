@@ -1,0 +1,13 @@
+# GarbageTools em espanhol
+
+> Calculadoras públicas en español. Los cálculos se procesan en el navegador; consulta los supuestos y límites de cada herramienta.
+
+## Herramientas
+- [Todas las herramientas](https://garbagetools.com/es/toolbox)
+- [Divisor de gastos de viaje](https://garbagetools.com/es/extras/currency-split): conversión de moneda y reparto entre personas.
+- [Comparador de descuentos](https://garbagetools.com/es/extras/discount-compare): oferta en la segunda unidad frente a descuento general.
+- [Calculadora de ahorro mensual](https://garbagetools.com/es/extras/savings-target): ahorro mensual requerido para alcanzar una meta.
+
+## Datos estructurados
+- [Herramientas, ejemplos y límites](https://garbagetools.com/es/tools.json)
+- [Privacidad](https://garbagetools.com/es/privacy)

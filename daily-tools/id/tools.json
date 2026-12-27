@@ -1,0 +1,41 @@
+{
+  "language": "id",
+  "tools": [
+    {
+      "id": "thr-estimate",
+      "name": "Kalkulator estimasi THR 2026",
+      "category": "Anggaran & pekerjaan",
+      "url": "https://garbagetools.com/id/extras/thr-estimate",
+      "description": "Perkirakan THR 2026 berdasarkan masa kerja berkelanjutan dan dasar upah satu bulan yang dimasukkan pengguna.",
+      "method": "Masa kerja 12 bulan atau lebih: 1 bulan upah. Masa kerja 1 hingga kurang dari 12 bulan: masa kerja bulan ÷ 12 × 1 bulan upah.",
+      "limits": "Perkiraan dasar yang mengacu pada edaran resmi 2026; bukan penetapan hak dan tidak mencakup seluruh variasi dasar upah atau keadaan kerja."
+    },
+    {
+      "id": "holiday-budget",
+      "name": "Perencana anggaran THR",
+      "category": "Anggaran & pekerjaan",
+      "url": "https://garbagetools.com/id/extras/holiday-budget",
+      "description": "Rencanakan penggunaan dana THR yang sudah diterima atau diperkirakan. Tidak menghitung hak THR menurut peraturan.",
+      "method": "Total rencana = transportasi + makanan + penginapan + hadiah + pengeluaran lain. Sisa = dana tersedia − total rencana.",
+      "limits": "Masukkan nilai yang Anda perkirakan sendiri. Alat ini tidak menghitung kelayakan atau jumlah THR menurut hukum."
+    },
+    {
+      "id": "currency-split",
+      "name": "Pembagi biaya perjalanan",
+      "category": "Perjalanan",
+      "url": "https://garbagetools.com/id/extras/currency-split",
+      "description": "Konversi biaya perjalanan ke rupiah dan bagi total dengan mudah.",
+      "method": "Total rupiah = biaya asing × kurs; per orang = total ÷ jumlah orang.",
+      "limits": "Gunakan kurs yang benar-benar dikenakan; biaya kartu dan penukaran dapat berbeda."
+    },
+    {
+      "id": "date-span",
+      "name": "Kalkulator rentang tanggal",
+      "category": "Tanggal & jadwal",
+      "url": "https://garbagetools.com/id/extras/date-span",
+      "description": "Hitung hari berlalu, jumlah hari inklusif, hari kerja, dan akhir pekan.",
+      "method": "Hari berlalu tidak menghitung tanggal mulai. Hari inklusif menghitung kedua tanggal. Hari kerja hanya mengecualikan Sabtu dan Minggu.",
+      "limits": "Hari libur nasional dan jadwal khusus tidak dihitung. Tanggal akhir harus sama atau setelah tanggal mulai."
+    }
+  ]
+}

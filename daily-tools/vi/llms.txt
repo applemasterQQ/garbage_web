@@ -1,0 +1,9 @@
+# GarbageTools — Tiếng Việt
+
+Công cụ lập ngân sách Tết, chi phí du lịch và tính ngày. Phép tính chạy trên trình duyệt.
+
+- [Lập ngân sách về quê dịp Tết](https://garbagetools.com/vi/extras/holiday-budget): Ước tính chi phí về quê dịp Tết theo khoản đi lại, ăn uống, lưu trú và quà biếu.
+- [Chia chi phí du lịch](https://garbagetools.com/vi/extras/currency-split): Quy đổi chi phí chuyến đi sang đồng Việt Nam và chia theo số người.
+- [Tính khoảng thời gian](https://garbagetools.com/vi/extras/date-span): Tính ngày đã trôi qua, số ngày tính cả hai đầu, ngày làm việc và cuối tuần.
+- [Công cụ miễn phí](https://garbagetools.com/vi/toolbox)
+- [Quyền riêng tư](https://garbagetools.com/vi/privacy)

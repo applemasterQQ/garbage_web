@@ -1,0 +1,14 @@
+.local-plan:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin:28px 0;line-height:1.7}
+.local-plan>*{min-width:0;overflow-wrap:anywhere}
+.local-plan h2{margin:0 0 12px;font-size:1.35rem;line-height:1.45}
+.daily{padding:clamp(16px,3vw,28px);background:white;border-radius:22px;border:1px solid #ddd}
+.daily form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.daily label{font-weight:600;min-width:0;margin:0}
+.daily label:nth-child(-n+3),.daily button{grid-column:1/-1}
+.daily input{font:inherit;font-size:16px;box-sizing:border-box;width:100%;min-width:0}
+.daily output,.daily small{display:block;background:#142440;color:#a1f3d6;line-height:1.45}
+.daily output{border-radius:14px 14px 0 0;font-size:1.45rem;font-weight:bold;padding:16px 16px 4px;margin-top:18px}
+.daily small{border-radius:0 0 14px 14px;color:white;padding:0 16px 16px}
+.local-links a,.all-local{display:block;border-radius:12px;background:#def5ea;color:#175846;margin:8px 0;padding:12px 16px;font-weight:650}
+.all-local{color:#2349b6;background:#edf2ff}
+html:is([lang=id],[lang=vi],[lang=th]) .hero h1{font-size:clamp(24px,4vw,36px);line-height:1.4}

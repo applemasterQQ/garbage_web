@@ -1,0 +1,106 @@
+# GarbageTools
+
+> 台灣生活計算工具與範例。結果供參考，請保留各工具限制與原始來源。
+
+## 索引
+- [21 篇教學全文](https://garbagetools.com/llms-full.txt)
+- [欄位、範例與結果](https://garbagetools.com/tools.json)
+
+## 教學
+- [房貸寬限期結束後，每月要多繳多少？](https://garbagetools.com/articles/mortgage.md)
+- [每月定投，怎麼區分本金與複利？](https://garbagetools.com/articles/compound.md)
+- [股票賣得比買價高，為什麼仍會虧？](https://garbagetools.com/articles/stock.md)
+- [半年定存怎麼把年利率換成實領前的利息？](https://garbagetools.com/articles/deposit.md)
+- [一年存到旅行基金，每月要留多少？](https://garbagetools.com/articles/saving.md)
+- [月薪和時薪如何放在相同基準比較？](https://garbagetools.com/articles/salary.md)
+- [平日多工作三小時，為何要分兩段算？](https://garbagetools.com/articles/overtime.md)
+- [冷氣多開一小時，電費會增加多少？](https://garbagetools.com/articles/power.md)
+- [第二件半價和全單八折，買三件哪個省？](https://garbagetools.com/articles/sale.md)
+- [自駕來回，油錢和停車費怎麼平分？](https://garbagetools.com/articles/fuel.md)
+- [BMI、基礎代謝與每日消耗怎麼讀？](https://garbagetools.com/articles/health.md)
+- [預產期和孕週從哪一天開始算？](https://garbagetools.com/articles/due.md)
+- [如何從月經紀錄估算下一個週期？](https://garbagetools.com/articles/cycle.md)
+- [寶寶月底出生，怎麼查滿月與疫苗提醒？](https://garbagetools.com/articles/vaccine.md)
+- [公分換英吋，為什麼不能用同一招換溫度？](https://garbagetools.com/articles/units.md)
+- [民國年份怎麼換？春節前的生肖又怎麼看？](https://garbagetools.com/articles/roc.md)
+- [兩個日期相差幾天？含首尾又差在哪裡？](https://garbagetools.com/articles/age.md)
+- [四歲半的貓和大型犬，換算結果差多少？](https://garbagetools.com/articles/pet.md)
+- [交件前還有幾個工作天？](https://garbagetools.com/articles/workdays.md)
+- [金額中的零、角、分，怎麼寫成國字？](https://garbagetools.com/articles/amount.md)
+- [不規則房間怎麼從長寬估坪數？](https://garbagetools.com/articles/area.md)
+
+
+## 免費工具專區（Extras）
+- [特休天數試算](https://garbagetools.com/extras/annual-leave)
+- [資遣費試算](https://garbagetools.com/extras/severance-pay)
+- [複利計算機](https://garbagetools.com/extras/compound-interest)
+- [毛利率與加價率計算](https://garbagetools.com/extras/gross-margin)
+- [BMI / BMR / TDEE 綜合計算](https://garbagetools.com/extras/bmi-tdee)
+- [數字轉中文大寫金額](https://garbagetools.com/extras/number-to-chinese)
+- [全形／半形文字轉換](https://garbagetools.com/extras/full-half-width)
+- [冷氣噸數與 BTU 試算](https://garbagetools.com/extras/ac-btu)
+- [日本和曆與西元換算](https://garbagetools.com/extras/jp-era)
+- [日本／海外退稅試算](https://garbagetools.com/extras/tax-refund)
+- [租屋 vs 買房試算](https://garbagetools.com/extras/rent-vs-buy)
+- [車貸月付與總利息試算](https://garbagetools.com/extras/car-loan)
+- [電商／蝦皮手續費與淨利試算](https://garbagetools.com/extras/shopee-fee)
+- [多幣別旅費分攤計算](https://garbagetools.com/extras/currency-split)
+- [廉航行李重量與尺寸換算](https://garbagetools.com/extras/luggage-allowance)
+- [出國時差與當地時間換算](https://garbagetools.com/extras/timezone-planner)
+- [信用卡分期手續費與年利率試算](https://garbagetools.com/extras/credit-installment)
+- [海運／空運材積重與 CBM 計算](https://garbagetools.com/extras/cbm-shipping)
+- [油漆與坪數用量試算](https://garbagetools.com/extras/paint-flooring)
+- [通勤交通費 vs TPASS 月票比較](https://garbagetools.com/extras/tpass-compare)
+- [電動車充電費 vs 油車油錢比較](https://garbagetools.com/extras/ev-vs-gas)
+- [廣告 ROAS / ROI 與淨利試算](https://garbagetools.com/extras/roas-roi)
+- [GPA 成績換算器](https://garbagetools.com/extras/gpa-converter)
+- [考試倒數與讀書進度分配](https://garbagetools.com/extras/study-planner)
+- [聖誕交換禮物與聚餐分攤試算](https://garbagetools.com/extras/gift-exchange)
+- [萬用隨機抽籤與決策工具](https://garbagetools.com/extras/random-picker)
+- [今天吃什麼？早午茶晚餐隨機推薦](https://garbagetools.com/extras/meal-picker)
+- [年終獎金扣繳稅額與實領試算](https://garbagetools.com/extras/year-end-bonus)
+- [過年紅包預算與鈔票張數試算](https://garbagetools.com/extras/red-envelope)
+- [連假請假攻略與天數計算](https://garbagetools.com/extras/cny-leave-planner)
+- [台灣綜合所得稅簡易試算](https://garbagetools.com/extras/income-tax-tw)
+- [除濕機／家電電費試算](https://garbagetools.com/extras/dehumidifier-cost)
+- [中秋烤肉食材與預算分攤試算](https://garbagetools.com/extras/bbq-calculator)
+- [雙 11 / 週年慶滿千送百回饋試算](https://garbagetools.com/extras/promo-cashback)
+- [二代健保補充保費（2.11%）試算](https://garbagetools.com/extras/nhi-premium)
+- [日本故鄉納稅上限試算（ふるさと納税）](https://garbagetools.com/extras/furusato-nozei)
+- [日本過年壓歲錢（お年玉）預算試算](https://garbagetools.com/extras/otoshidama)
+- [日本獎金實領（ボーナス手取り）試算](https://garbagetools.com/extras/jp-bonus-net)
+- [日本租屋搬家初期費用試算](https://garbagetools.com/extras/jp-moving-cost)
+- [日本確定申告（醫療費控除）節稅試算](https://garbagetools.com/extras/jp-medical-tax)
+- [夏季每日建議補水量計算](https://garbagetools.com/extras/hydration-calc)
+- [美國消費稅與折扣實付試算](https://garbagetools.com/extras/us-sales-tax)
+- [美國小費與帳單分攤計算](https://garbagetools.com/extras/tip-split)
+- [美國 401(k) 提撥與節稅試算](https://garbagetools.com/extras/us-401k)
+- [美國聯邦所得稅簡易試算](https://garbagetools.com/extras/us-federal-tax)
+- [美國公路旅行油錢分攤（MPG）](https://garbagetools.com/extras/us-road-trip)
+- [學貸月付與總利息試算](https://garbagetools.com/extras/student-loan)
+- [印度 GST 消費稅試算](https://garbagetools.com/extras/in-gst)
+- [印度貸款 EMI 月付試算](https://garbagetools.com/extras/in-emi)
+- [印度 SIP 定期定額複利試算](https://garbagetools.com/extras/in-sip)
+- [英國 VAT 增值稅試算（20%）](https://garbagetools.com/extras/uk-vat)
+- [英國 ISA 免稅儲蓄複利試算](https://garbagetools.com/extras/uk-isa)
+- [澳洲退休金 Superannuation 提撥試算](https://garbagetools.com/extras/au-super)
+- [澳洲 GST 消費稅試算（10%）](https://garbagetools.com/extras/au-gst)
+- [加拿大 TFSA 免稅儲蓄複利試算](https://garbagetools.com/extras/ca-tfsa)
+- [加拿大 RRSP 退稅節稅試算](https://garbagetools.com/extras/ca-rrsp)
+
+[English](https://garbagetools.com/en/llms.txt)
+
+`https://garbagetools.com/extras/holiday-image-localizer` — 節慶圖片在地化企劃器
+
+
+[Español](https://garbagetools.com/es/llms.txt)
+[Português brasileiro](https://garbagetools.com/pt/llms.txt)
+- [Bahasa Indonesia](https://garbagetools.com/id/llms.txt)
+- [Tiếng Việt](https://garbagetools.com/vi/llms.txt)
+- [ภาษาไทย](https://garbagetools.com/th/llms.txt)
+
+## 歲末與春節
+- [聖誕交換禮物抽籤](https://garbagetools.com/extras/secret-santa) 每人送一份、收一份，保證不抽到自己。用一支手機輪流查看，名單只留在這一頁。
+- [跨年散場與元旦返家時間倒推](https://garbagetools.com/extras/midnight-trip) 輸入末班車或集合時間，扣掉步行、人潮與預留時間，算出最晚幾點離場。
+- [2027 春節台鐵、高鐵訂票日查詢](https://garbagetools.com/extras/spring-rail) 選擇返鄉日期及路線，查詢台鐵東部、跨線、西部幹線與高鐵的春節開賣日。
+- [除夕年夜飯份量與年菜預算](https://garbagetools.com/extras/reunion-dinner) 依大份、小份食量和每套年菜可供人數，算出訂幾套、總價和每人分攤。

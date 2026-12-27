@@ -1,0 +1,12 @@
+#plan-compare{padding:clamp(16px,3vw,28px);background:#fff;border:1px solid #c9dad5;border-radius:20px;margin:24px 0;color:#131d36}
+#plan-compare h2{margin:0 0 10px;font-size:1.35rem}
+#plan-compare p,#plan-compare small{line-height:1.7;display:block}
+#plan-compare input{width:100%;min-width:0;padding:10px;font:inherit;border-radius:10px;border:1px solid #a9bcc3;background:white;color:inherit}
+#plan-compare .plan-controls,#plan-compare .plan-result{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr));margin:16px 0}
+#plan-compare label{display:grid;gap:6px;align-content:end}
+#plan-compare .plan-result>div{padding:16px;background:#e8f7f2;border-radius:14px;overflow-wrap:anywhere}
+#plan-compare .plan-result strong{display:block;font-size:1.2rem;color:#14564f;margin:6px 0;grid-column:1/-1}
+#plan-compare .plan-result span{display:block;height:12px;border-radius:6px;margin:12px 0;background:#24459f}
+#plan-compare .plan-result>div:last-child span{background:#147462}
+#plan-compare a{text-decoration:underline;color:#1742a2}
+#plan-compare button{padding:10px 16px;border:0;border-radius:12px;background:#173866;color:#fff;font:inherit;cursor:pointer}

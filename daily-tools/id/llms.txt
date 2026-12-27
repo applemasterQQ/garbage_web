@@ -1,0 +1,10 @@
+# GarbageTools — Bahasa Indonesia
+
+Alat praktis untuk anggaran THR, perjalanan, dan tanggal. Perhitungan dilakukan di browser.
+
+- [Perencana anggaran THR](https://garbagetools.com/id/extras/holiday-budget): Rencanakan penggunaan dana THR yang sudah diterima atau diperkirakan. Tidak menghitung hak THR menurut peraturan.
+- [Kalkulator estimasi THR 2026](https://garbagetools.com/id/extras/thr-estimate): Estimasi berdasarkan aturan tahun 2026 dan input masa kerja serta upah.
+- [Pembagi biaya perjalanan](https://garbagetools.com/id/extras/currency-split): Konversi biaya perjalanan ke rupiah dan bagi total dengan mudah.
+- [Kalkulator rentang tanggal](https://garbagetools.com/id/extras/date-span): Hitung hari berlalu, jumlah hari inklusif, hari kerja, dan akhir pekan.
+- [Alat Gratis](https://garbagetools.com/id/toolbox)
+- [Privasi](https://garbagetools.com/id/privacy)

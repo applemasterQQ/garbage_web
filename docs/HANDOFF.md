@@ -1,0 +1,316 @@
+# GarbageTools 共用交接紀錄
+
+這份紀錄供 Gemini、Codex 與維護者共用。日期以台北時間為準，最新工作附在檔尾。版本以實際 Git 狀態為準，舊紀錄不代表目前的線上狀態。
+
+## 協作流程
+
+- 專案根目錄就是含 AGENTS.md、GEMINI.md 的 Git 工作目錄。Cloudflare Pages 發布 daily-tools/。每個新功能或修復從最新 develop 各開一支 feature/<主題>，以同庫 PR 合併至 develop。正式版只接受同庫 develop → main 的 PR。等待 PR source 與 site 通過，再由授權維護者合併。禁止強推或刪除受保護分支。管理員緊急處置後須補交接紀錄。舊 feature/daily-tools-tw 不再接受開發。確認分支與差異後再開始，不能因另一位助手修改中就直接重設檔案。
+- 每項工作在開始與結束時分別追加紀錄。開始時列出要動的路徑，結束時寫明驗證、是否提交與部署、下一步。讀取最後幾筆即可接續，先前工作若被取代請追加更正。兩邊若同時執行，避免編輯相同檔案。可從根目錄執行以下指令，也可以手動追加。
+
+~~~sh
+node scripts/handoff.cjs "Gemini" "開始" "任務與預計修改的路徑" "目前基準" "接下來要做的事"
+node scripts/handoff.cjs "Codex" "完成" "實際修改檔案" "通過與未通過的測試" "後續與發布狀態"
+~~~
+
+- ga/ 是本機 Search Console 匯出資料，不放進公開倉庫或網站。勿記錄登入資訊、私密連結或個人資料。每日 SEO 報告只提供建議與草稿，待使用者核准後才改網站。公告、法規及優惠要標示適用市場、查核日期與來源。
+- 記錄更新是協作規則，工具不會監聽另一個助手的私人對話。新工作階段若沒有自動讀入專案說明，先要求讀取 docs/HANDOFF.md。
+
+## 變更與驗證
+
+- 擴充工具在 daily-tools/ 下各語系的 extras/。分類清單 scripts/catalog.json，產生器 scripts/build-catalog.cjs，共用搜尋 daily-tools/filter.js。不要只改生成後的目錄。新增頁面核對 canonical、hreflang、語言切換及顯示文案。
+- 在確認相關路徑未被其他人編輯後執行生成器。檢查 diff，特別注意 sitemap.xml 的圖片資料。公式清單與測試參考 scripts/formulas.md。
+
+~~~sh
+node scripts/build-catalog.cjs
+node scripts/audit-site.cjs
+node scripts/check-formulas.cjs
+node --check daily-tools/_worker.js
+git diff --check
+~~~
+
+- GitHub Actions 的 .github/workflows/site-qa.yml 會用 WebKit 測試 8 語、3 種手機寬度。發布後核對 Cloudflare Production、正式網域、Sitemap 和本次修改的頁面。站內可達與搜尋引擎實際收錄要分開判斷。
+
+## 接手基準與待辦
+
+2026-12-19 接手時，工作目錄原基準為 97145f6，正式站為 d8f03a4。保留在本機的整合前備份與名為 Gemini pre-integration 97145f6 的 Git stash 可供查閱，請按名稱查找，勿直接套用整包。未提交修改來源混合，不能把所有差異都歸給同一位作者。
+
+- 舊版 Sitemap 網址及共用引擎工具 ID 已在新版找到。新版已有節慶圖片企劃、ES／PT-BR 工具試點、台灣與旅遊優惠、假名、賀卡、圖片與 PDF、行事曆、文章和八語目錄搜尋。舊版的搜尋選取方式及稅率不可回填。
+- 本次比對發現 44 份已修改的工具頁主內容與新版有差異，包含多語文案與年度變動，尚未逐句審查。優先核對日本地方稅、假名與抽籤頁的語意，再評估其餘差異，避免重複開發。
+- 公式管理含 25 項工具。台美所得稅級距已查核，其餘 23 項的 review-required 狀態應逐一依市場及官方來源處理。數值回歸測試不是法規查核。印尼 THR 未確認新年度前保留 2026 標示。
+- SEO_LOCALIZATION_MARKET_AND_POLICY_PLAN.md 是歷史規劃。當中的 385 頁是舊基準。桌面側欄及手機抽屜是提案，未定案。越南文及泰文仍待母語校閱。
+- 目前已有每日 09:00 SEO 分析及每月台灣優惠工作，建立新排程前先確認既有排程，避免重複。GSC 已成功試讀。使用者指定的候選來源包括 Calling Taiwan、EWDNA、Money101，發布優惠以官方條款與有效期限為準。
+
+## 工作日誌
+
+
+### 2026-12-19 15:16 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ d8f03a4
+- 工作與範圍　整合共用目錄至 d8f03a4，新增 AGENTS.md、GEMINI.md、docs/HANDOFF.md 和 scripts/handoff.cjs，排除 ga/。44 份工具頁差異分為 18 項工具，其中 31 頁的設定資料不同。保留新版，舊稿可由本機 stash 比對。
+- 檢查結果　靜態檢查 417 頁、226 組設定，公式 25 項共 85 個案例及 Worker 語法通過。未變更正式站。
+- 下一步　比較設定時優先檢查 au-super、ca-rrsp、ca-tfsa、currency-split、furusato-nozei、income-tax-tw、jp-medical-tax、uk-isa、us-401k、us-federal-tax、number-to-chinese。其餘 7 項為 in-gst、kana-converter、luggage-allowance、tax-refund、discount-compare、jp-era、random-picker 的說明或標記差異。
+
+### 2026-12-19 15:18 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　例行檢查，未改站
+- 檢查結果　首頁、工具目錄、417 筆 Sitemap 與 robots.txt 可讀，09:00 排程啟用
+- 下一步　等下次 Search Console 報告，留意資料截止日
+
+### 2026-12-19 15:58 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　評估 Analytics Advisor 與每日 SEO 報告，唯讀
+- 檢查結果　GSC Wizard 沒有 GA4 授權，417 頁中 387 頁直接引用同意腳本，未驗證實際事件
+- 下一步　先核對文章追蹤覆蓋與 GA4 即時資料，經核准再加入不帶輸入值的完成事件
+
+### 2026-12-19 17:07 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　確認 GA4 授權與網站綁定，取代前筆未授權狀態
+- 檢查結果　GSC Wizard 已能讀取 GarbageTools Website 的 GA4 API 報表，時區 Asia/Taipei
+- 下一步　尚未更改每日排程或追蹤事件。待核對追蹤缺口及內部測試流量。
+
+### 2026-12-19 17:09 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 29e028a
+- 工作與範圍　P5 追蹤涵蓋、事件、驗證、排程，daily-tools 和 scripts
+- 檢查結果　基準 d8f03a4，保留共用交接
+- 下一步　檢查同意與資料最小化
+
+### 2026-12-19 18:03 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 5d7f85b
+- 工作與範圍　P5.1–5 已發布 edd2d6b。八語共用 gt-consent.js，v2 保留舊拒絕、舊同意需再選。每日九點 SEO 加 GA4，週一依各事件活躍使用者列工具榜，僅建議與草稿。P5.6 等 AdSense 狀態和收益來源。
+- 檢查結果　417 頁同意程式檢查、85 個公式案例、預覽 WebKit、正式站 59 個網址比對通過。未製造 GA 流量，檢查時即時事件空白。交接資料只保留本機。
+- 下一步　tool_start/complete/error 每頁各限一次，成果代表互動後算出結果。下載是觸發，複製是成功。affiliate_click 只認 sponsored 或 data-affiliate。請觀察首批真實事件並檢查 GA4 加強型評估設定，無可驗證收益勿推估。
+
+### 2026-12-20 08:22 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 5d7f85b
+- 工作與範圍　既有工具優化與中文網址架構評估
+- 檢查結果　檢查 GSC 與首頁
+- 下一步　暫不搬遷網址
+
+### 2026-12-20 08:30 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ ef2fa13
+- 工作與範圍　32a0b25 改善中英日 amount 與 number-to-chinese，修正億萬跨組補零、全形及千分位貼上、快捷範例與複製
+- 檢查結果　10,000 筆整數交叉比對、WebKit、正式網域 13 個檔案通過，Sitemap 417 筆
+- 下一步　中文根路徑下 142 個網址含首頁，暫留原址與 x-default。首頁保留工具搜尋、品牌介紹使用 /about，中文品牌名稱尚未定案。下一批考慮假名轉換與常用姓名讀音。
+
+### 2026-12-20 08:33 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ ef2fa13
+- 工作與範圍　P6.2–P7 分工，保留中文網址，新增品牌首頁及各工具改善
+- 檢查結果　確認共用目錄
+- 下一步　各區獨立測試後整合
+
+### 2026-12-20 08:42 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ bf9eb85
+- 工作與範圍　P6.2–P7 已發布 17f48bc。三組 sub-agent 負責假名與賀卡、房貸與工作天、圖片與 PDF。主線完成優惠比較與到期篩選、品牌首頁及驗證。允許平行分工已寫入兩份助手規則。
+- 檢查結果　417 頁、85 個數值案例、預覽 WebKit、Cloudflare 部署及正式站 35 項比對通過。保留原繁中根網址和 /about，八語首頁入口導向各自工具目錄。
+- 下一步　跨國工作日限 2027，優惠為手動輸入兩張券比較。PDF 預覽視瀏覽器而定。未操作或發布 Threads。後續觀察工具互動及手機使用回饋。
+
+### 2026-12-20 08:44 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 71ab3f8
+- 工作與範圍　繁中作者筆名與署名一致性
+- 檢查結果　檢查文章、作者頁及機器可讀資料
+- 下一步　保留外語署名
+
+### 2026-12-20 08:48 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ a3b6b93
+- 工作與範圍　繁中編輯筆名統一為林語桐（writer-0，15篇）與陳柏衡（writer-1，16篇）。保留編輯筆名及 AI 輔助說明，外語與維護署名不變。已發布 1541dd7。
+- 檢查結果　10 篇 Blog、21 篇教學的作者連結、meta 與結構化資料一致。正式站 34 個變更頁和另外 4 個網址比對通過。
+- 下一步　後續繁中文章沿用兩個作者頁錨點，勿套用舊版筆名。
+
+### 2026-12-20 08:50 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ a3b6b93
+- 工作與範圍　每日原創文章產稿整合
+- 檢查結果　檢查既有排程及文章
+- 下一步　保留人工核准
+
+### 2026-12-20 08:52 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ a3b6b93
+- 工作與範圍　已更新每日 09:00 原排程，每次一篇完整繁中草稿，週一保留工具榜。首篇 docs/drafts/photo-100kb.md
+- 檢查結果　確認 ACTIVE 與功能文案，未部署
+- 下一步　等核准再發布；避免重複照片壓縮題目
+
+### 2026-12-20 08:52 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ a3b6b93
+- 工作與範圍　繁中作者頁與插畫頭像
+- 檢查結果　保留編輯筆名揭露
+- 下一步　依現有作品介紹
+
+### 2026-12-20 08:56 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ a47c627
+- 工作與範圍　繁中作者頁 dcbe593。依使用者確認兩位都是科技業工程師，保留編輯筆名、AI 插畫和內容輔助說明。
+- 檢查結果　正式頁與兩張 JPEG 比對通過，共 31 篇不重複作品，417 頁站內檢查通過。
+- 下一步　學校、任職公司、職級、年資與證照未提供，勿自行補寫。
+
+### 2026-12-20 09:08 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ a47c627
+- 工作與範圍　日本退稅機制、近期 GSC 關鍵字與繁中優化
+- 檢查結果　確認版本與官方規範
+- 下一步　更新計算、文章和測試
+
+### 2026-12-20 09:21 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ a4e8f76
+- 工作與範圍　98ee6d0 日本混合稅率退稅、出境教學與繁中金額、全半形及假名優化。GSC 12/12–18 網頁曝光466 點擊1，日本退稅怎麼算與日幣退稅計算機各1次曝光
+- 檢查結果　85項公式、退稅邊界、預覽與正式 CI 和 Cloudflare 通過，正式18/18一致，Sitemap 418
+- 下一步　觀察新文章及工具搜尋表現，未動私人草稿
+
+### 2026-12-20 17:28 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ a4e8f76
+- 工作與範圍　P7–P15 與繁中既有分類擴充，daily-tools、scripts 測試
+- 檢查結果　確認正式分支與工作區
+- 下一步　檢查新分類與工具後發布
+
+### 2026-12-20 17:42 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 36c553b
+- 工作與範圍　cc8918f 台灣 P7–15 與既有分類，13 組 105 項，21 既有頁導流。修改 daily-tools/kits/*.js 後執行 node scripts/build-catalog.cjs 重建頁面
+- 檢查結果　預覽及正式 CI 與 Cloudflare 成功，正式 58/58 比對一致，431 sitemap，85+13 試算回歸
+- 下一步　僅繁中，地區清運為外部查詢，跨年度核對租金補貼與考期。未動其他本機草稿
+
+### 2026-12-20 18:10 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 36c553b
+- 工作與範圍　防禦性程式審查、P16–20、回訪功能與發布
+- 檢查結果　檢查版本與資料來源
+- 下一步　修正後測試
+
+### 2026-12-20 22:51 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 95536b2
+- 工作與範圍　e945ef2 已正式發布 P16–20 五頁、5 張 SVG、安裝與收藏、隱私強化。審查見 docs/GarbageTools-Security-2026-12-20.md。每日 9 時唯讀報告新增新聞選題
+- 檢查結果　預覽正式 CI、Cloudflare、36 項比對通過，436 sitemap，18 資料請求經重試均有回應；國道路段與車速初次 502 後恢復。敏感工作頁不載入 GA
+- 下一步　注意公車到站、AQI、紫外線、停班停課與部分設施目前為官方或地圖入口，未取得免費免金鑰即時來源。監看國道服務及免費額度。未啟用付費服務
+
+### 2026-12-21 22:43 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 95536b2
+- 工作與範圍　GSC 索引通知唯讀核對，未改站
+- 檢查結果　12/18 報表 349 已收錄、51 未收錄。HTTP 首頁正常 301，12/19 審查 vi/th toolbox 已收錄，id/toolbox 仍選 id/。Sitemap 436 無錯誤
+- 下一步　建議整合印尼語重複目錄或差異化，47 未收錄樣本 3 筆已收錄，等報表更新
+
+### 2026-12-21 22:45 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 95536b2
+- 工作與範圍　多語系首頁和目錄差異化
+- 檢查結果　核對既有內容
+- 下一步　驗證發布
+
+### 2026-12-21 23:01 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 081b77c
+- 工作與範圍　已發布 108f304 印尼越南泰國首頁旅費試算及目錄分流
+- 檢查結果　WebKit通過，正式六頁與JS CSS和436筆Sitemap一致
+- 下一步　待 Google 重爬 id/toolbox
+
+### 2026-12-23 23:00 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 081b77c
+- 工作與範圍　AdSense 內容品質修正 daily-tools 首頁、工具頁與指南
+- 檢查結果　正式版 108f304
+- 下一步　驗證後送審
+
+### 2026-12-23 23:09 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ aea0a7a
+- 工作與範圍　bbe6b24 首頁導覽、教學數目、八頁實例、404。AdSense 缺乏價值的內容已要求複查
+- 檢查結果　預覽 CI 通過，正式站比對通過，AdSense 正在接受審查
+- 下一步　等待 Google 結果，勿重送。假名教學在 /ja/blog/furigana-form
+
+### 2026-12-23 23:16 台北時間 · Codex · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ aea0a7a
+- 工作與範圍　青安專區及房貸入口、搜尋、教學與測試
+- 檢查結果　基準 bbe6b24
+- 下一步　按國庫署規則驗證
+
+### 2026-12-24 00:08 台北時間 · Codex · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 08fcb2f
+- 工作與範圍　f3c99ff 台灣一段式青安試算、四題整合教學、每日唯讀政策追蹤
+- 檢查結果　預覽 WebKit、公式與邊界測試通過，正式九項比對一致，Sitemap 437
+- 下一步　追蹤國庫署基準變動，維持普通房貸獨立
+
+### 2026-12-24 21:09 台北時間 · Gemini · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 08fcb2f
+- 工作與範圍　依使用者指示處理交接紀錄待辦：查核 scripts/formulas.json 的 review-required 公式與官方來源、比對 stash@{0} 與新版工具頁差異、核對 docs/drafts/photo-100kb.md 技術細節與 blog 結構、檢查線上 id/toolbox 與 sitemap。不重送 AdSense、不更動 main、不擅自發佈未經個別確認的新文章。
+- 檢查結果　基準 feature/daily-tools-tw @ 08fcb2f (ahead 13)，本機未安裝 node。
+- 下一步　讀取 extras-engine.js 與官方來源查核結果，整理可修正項目與驗證報告。
+
+### 2026-12-24 21:11 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 08fcb2f
+- 工作與範圍　修改 scripts/formulas.json、scripts/check-formulas.cjs、scripts/formulas.md、docs/HANDOFF.md。完成全部 23 項 review-required 查核並更新為 rule-verified（15）或 formula-verified（8），保留 brackets-checked（2）；補齊 au-gst（ATO）與 uk-vat（GOV.UK）官方連結。同步更新 check-formulas.cjs 與 formulas.md 支援新狀態。未改動 daily-tools 正式網頁，未重送 AdSense，未更動 main。
+- 查核重點　澳洲 SG 2025-26/2026-27 皆為 12%；加拿大 TFSA 2026 $7,000 / 2027 $7,500；美國 401(k) 2026 $24,500 / 2027 $25,500；英國 ISA 2026/27 £20,000、VAT 標準 20%；印度 GST 2.0（2025-09-22）簡化為 5%/18%/40%；台灣二代健保 2.11%、上限 1,000 萬、一般門檻 20,000（兼職薪資門檻為 2026 基本工資 29,500，頁面可調）；日本退稅依 2026-11-01 機場先付後退機制。
+- 檢查結果　formulas.json JSON 解析通過（25/25，review-required 歸零）；git diff --check 通過；確認 daily-tools/extras/image-studio.html 存在，並檢視 stash@{0}（179 檔舊快照，未套用）。線上抽查 sitemap.xml（200，437 筆）、/id/、/id/toolbox、/vi/toolbox、/th/toolbox、/extras/qingan 皆為 HTTP 200。因本機未安裝 node，未執行 node scripts/check-formulas.cjs 與 audit-site.cjs，建議提交前於有 Node 的環境或 CI 跑過。
+- 下一步　待使用者確認是否核准發布 docs/drafts/photo-100kb.md 及是否提交並推送 feature/daily-tools-tw（目前本地領先遠端 13 commits）；等待 Google AdSense 審查與 GSC 重爬 id/toolbox；越南文與泰文仍需母語者校閱。
+
+### 2026-12-24 21:16 台北時間 · Gemini · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 08fcb2f
+- 工作與範圍　依使用者核准更新 nhi-premium（三語）、in-gst（三語）、發布 daily-tools/blog/photo-100kb.html 與更新 daily-tools/sitemap.xml。
+- 檢查結果　nhi-premium 原僅寫 20,000 元未區分 2026 兼職門檻 29,500 元；in-gst 繁中 H1/JSON-LD 仍寫舊版四級距，英日文官方連結混有繁中字樣。
+- 下一步　完成修正後執行 XML / git diff --check 驗證。
+
+### 2026-12-24 21:17 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 08fcb2f
+- 工作與範圍　更新 daily-tools/{,en/,ja/}extras/nhi-premium.html（區分一般門檻 20,000 與 2026 兼職基本工資門檻 29,500）、daily-tools/{,en/,ja/}extras/in-gst.html（繁中標題改為「2025 稅制」，英日文官方連結改為在地語言）、新增 daily-tools/blog/photo-100kb.html（林語桐、2026-12-24）並加入 daily-tools/sitemap.xml（437 → 438）。
+- 檢查結果　sitemap.xml 438 筆與 git diff --check 驗證中；本機無 node，未跑 check-formulas.cjs / audit-site.cjs，亦未提交或推送。
+- 下一步　待使用者確認是否提交並推送 feature/daily-tools-tw（目前本地 ahead 13），推送後由 CI 執行 Node 與 WebKit 檢查；AdSense 仍審查中勿重送。
+
+### 2026-12-24 21:21 台北時間 · Gemini · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 08fcb2f
+- 工作與範圍　依使用者指示處理 12/24 日報：P0 修正 nhi-premium 所得類型／年度（2026 兼職 29,500、2027 兼職 30,900、一般 20,000、獎金逾投保金額 4 倍）與 5 組回歸測試；補上 2027 最低工資提醒（月薪 30,900／時薪 205）；P1 更新 jp-era、number-to-chinese、kana-converter 標題與說明；P2 發布 daily-tools/blog/pdf-merge-selected-pages.html 與更新 sitemap.xml。
+- 檢查結果　讀取目標頁面並確認對應元件與官方連結（nhi.gov.tw、mol.gov.tw）。
+- 下一步　驗證 JSON、Sitemap 筆數、git diff --check。
+
+### 2026-12-24 21:22 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 08fcb2f
+- 工作與範圍　修改 daily-tools/extras-engine.js、scripts/formulas.json、daily-tools/{,en/,ja/}extras/nhi-premium.html（升級為 5 欄位：單筆金額、所得類型、給付年度 2026/2027、當月投保金額、已領累計獎金，保留 2 參數相容；腳本升至 ?v=9 / ?v=8）、daily-tools/extras/salary-hourly.html、daily-tools/extras/weekday-overtime.html、daily-tools/ja/extras/jp-era.html、daily-tools/extras/number-to-chinese.html、daily-tools/extras/kana-converter.html、新增 daily-tools/blog/pdf-merge-selected-pages.html、更新 daily-tools/sitemap.xml（438 → 439）。
+- 檢查結果　JSON（formulas.json 與三語 nhi-premium tool-config）、sitemap.xml（439 筆）與 git diff --check 驗證通過；本機無 node，未執行 check-formulas.cjs 與 audit-site.cjs。
+- 下一步　建議在有 Node 的環境或 CI 跑完整公式與 WebKit 測試後推送；未動項目：元旦客運優惠（tpass-compare）、income-tax-tw 116 年度選項、GSC 曝光下降追蹤、GA4 事件驗證。AdSense 審查中勿重送。
+
+### 2026-12-25 08:50 台北時間 · Gemini · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ 6010236
+- 工作與範圍　新增不消耗 Codex/Plus 額度的每日 GSC SEO 日報自動化：scripts/daily-seo-report.mjs 與 .github/workflows/daily-seo-report.yml。支援 Gemini/OpenAI 輕量 API 產生唯讀建議摘要、Email 寄送（SMTP 或 Resend Secrets）、GitHub Actions Summary，以及可選的 docs/reports/latest.md（由 COMMIT_REPORT 變數控制，預設關閉避免公開原始數據）。
+- 檢查結果　不含任何金鑰或帳號資訊；前次 commit 6010236 尚未推送（背景 push 因等待認證取消）。
+- 下一步　建立腳本與 workflow 並完成語法與 diff 檢查。
+
+### 2026-12-25 08:51 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ 6010236
+- 工作與範圍　新增 scripts/daily-seo-report.mjs（零相依性，使用 Node 內建 crypto/fetch 串接 GSC API 與 Gemini/OpenAI API，輸出 docs/reports/latest.md 與 GITHUB_STEP_SUMMARY）與 .github/workflows/daily-seo-report.yml（每日 09:00 台北時間、支援 SMTP 寄信、Artifact 保留 30 天、COMMIT_REPORT=true 才提交至 repo）。
+- 檢查結果　不含金鑰／憑證／個資；git diff --check 通過；本機無 node，尚未實際執行腳本或推送。
+- 下一步　使用者需於本機終端機執行 git push origin feature/daily-tools-tw（先推送 6010236 與本批檔案），並在 GitHub Secrets 設定 GSC_SERVICE_ACCOUNT_JSON、GEMINI_API_KEY（或 OPENAI_API_KEY）、SMTP_USERNAME/SMTP_PASSWORD/REPORT_EMAIL_TO。若 repo 為 Private 且希望 Codex/Gemini 直接讀取 repo 內日報，可將 GitHub Variable COMMIT_REPORT 設為 true。
+
+### 2026-12-25 10:45 台北時間 · Gemini · 開始
+
+- 記錄時版本 feature/daily-tools-tw @ ef4616b
+- 工作與範圍　依 scripts/formulas.json 盤點 17 項法規／稅務工具 × 3 語（共 51 頁），補齊缺少的官方權威來源連結（8 頁：en/ja nhi-premium、三語 au-gst、三語 uk-vat）。
+
+### 2026-12-25 10:45 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/daily-tools-tw @ ef4616b
+- 工作與範圍　補齊 daily-tools/{en,ja}/extras/nhi-premium.html（勞動部 2027 新制）、daily-tools/{,en/,ja/}extras/au-gst.html（ATO）、daily-tools/{,en/,ja/}extras/uk-vat.html（GOV.UK），皆附 rel="noopener"。
+- 檢查結果　重新盤點 51 頁官方參考連結，缺漏歸零；git diff --check 通過。
+- 下一步　待使用者推送至 origin/feature/daily-tools-tw。
