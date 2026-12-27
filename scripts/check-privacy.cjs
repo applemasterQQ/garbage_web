@@ -27,7 +27,8 @@ async function checkPhoto(){
  class Image{
    naturalWidth=100
    naturalHeight=100
-   decode(){return fail?Promise.reject(Error()):new Promise(resolve=>{resolveDecode=resolve})}
+   set src(value){this.url=value;if(fail)this.onerror();else resolveDecode=this.onload}
+   get src(){return this.url}
  }
  const env=vm.createContext({Image,URL:{createObjectURL:()=> 'blob:local',revokeObjectURL:noop},
   document:{getElementById:el,documentElement:{lang:'zh'},querySelectorAll:()=>[]}})

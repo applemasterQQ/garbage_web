@@ -107,20 +107,22 @@ for(const t of tabs)t.onclick=()=>{
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',draw))
 mascot.onload=draw;mascot.src='/mascot.png'
-function clearPhoto(){
- photoVersion++;photo=null;loadingPhoto=false;$('photo').value=''
+function clearPhoto(reset=true){
+ photoVersion++;photo=null;loadingPhoto=false;if(reset)$('photo').value=''
  draw();syncExport()
 }
 $('photo').onchange=async e=>{
  const file=e.target.files[0]
- clearPhoto()
+ clearPhoto(false)
  if(!file)return
  const ver=photoVersion,im=new Image()
  loadingPhoto=true;syncExport()
  try{
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16*1024*1024)throw Error()
-  im.src=URL.createObjectURL(file)
-  await im.decode()
+  await new Promise((resolve,reject)=>{
+   im.onload=resolve;im.onerror=reject
+   im.src=URL.createObjectURL(file)
+  })
   if(ver!==photoVersion)return
   if(!im.naturalWidth||im.naturalWidth*im.naturalHeight>50000000)throw Error()
   photo=im;draw();$('status').textContent=selected.textContent
@@ -128,10 +130,10 @@ $('photo').onchange=async e=>{
   if(ver===photoVersion){photo=null;draw();$('status').textContent=failure}
  }finally{
   if(im.src)URL.revokeObjectURL(im.src)
-  if(ver===photoVersion){loadingPhoto=false;syncExport()}
+  if(ver===photoVersion){$('photo').value='';loadingPhoto=false;syncExport()}
  }
 }
-$('removePhoto').onclick=clearPhoto
+$('removePhoto').onclick=()=>clearPhoto()
 $('download').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='GarbageTools-card.png';a.click()}
 $('share').onclick=()=>{
  const version=photoVersion
