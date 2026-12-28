@@ -645,6 +645,7 @@ function selectCard(v,rect){
 }
 function paint(v){
  const c=byId.get(v.cardId),pos=v.reversed?'逆位':'正位'
+ prepareImage(c,v.reversed)
  $('front').style.background='linear-gradient(155deg,'+c.color+','+c.colorDeep+')'
  $('front').innerHTML='<span>✦　'+esc(c.numeral)+'　✦</span>'+image(c,120,v.reversed)+'<b>'+esc(c.name)+'<em>'+esc(c.english)+'</em></b><span>'+pos+'</span>'
 }
@@ -678,18 +679,185 @@ function reveal(){
  }
  if(navigator.locks)navigator.locks.request(key,commit).catch(()=>{if(!memory.draws[day]?.revealed)commit()});else commit()
 }
+
+// Render only public card data. Neither notes nor dates are read by this renderer.
+let picture=null,renderId=0
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),link=document.createElement('a')
+ link.href=url;link.download=name;document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function resetImage(){
+ renderId++;picture=null
+ $('cardDownload').disabled=$('cardShare').disabled=true
+ $('shareInfo').textContent=''
+}
+async function prepareImage(card,reversed){
+ resetImage()
+ const id=renderId,cat=cats
+ $('shareInfo').textContent='製作圖卡中…'
+ try{
+  const svg=image(card,560,false)
+  const source=cat?svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="600" height="630" '):svg.replaceAll('currentColor','#fff2d5')
+  const url=URL.createObjectURL(new Blob([source],{type:'image/svg+xml'}))
+  const img=new Image()
+  try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+  if(id!==renderId)return
+  const surface=document.createElement('canvas')
+  surface.width=1080;surface.height=1350
+  const pen=surface.getContext('2d')
+  const bg=pen.createLinearGradient(0,0,1080,1350)
+  bg.addColorStop(0,cat?'#fffdf4':card.color);bg.addColorStop(1,cat?'#fff2d6':card.colorDeep)
+  pen.fillStyle=bg;pen.fillRect(0,0,1080,1350)
+  pen.fillStyle=pen.strokeStyle=cat?'#261f20':'#fff2d5'
+  pen.lineWidth=3;pen.strokeRect(42,42,996,1266);pen.strokeRect(55,55,970,1240)
+  pen.textAlign='center'
+  function text(s,y,size){pen.font='600 '+size+'px serif';pen.fillText(s,540,y,890)}
+  text('✧   每 日 塔 羅   ✧',158,44)
+  pen.save();pen.translate(540,504);if(reversed)pen.rotate(Math.PI)
+  if(cat)pen.drawImage(img,-300,-315,600,630)
+  else pen.drawImage(img,-230,-230,460,460)
+  pen.restore()
+  text(card.name+'  ·  '+(reversed?'逆位':'正位'),914,83)
+  text(card.english,986,42)
+  text((reversed?card.keywordsRev:card.keywordsUp).join('   ✦   '),1100,50)
+  text('garbagetools.com/tarot',1242,36)
+  const blob=await new Promise(resolve=>surface.toBlob(resolve,'image/png'))
+  if(id!==renderId)return
+  if(!blob)throw Error()
+  picture=blob;$('cardDownload').disabled=false
+  $('cardShare').disabled=false
+  $('shareInfo').textContent='圖卡只含牌面、牌義關鍵字與網址，不含筆記和紀錄。'
+ }catch{
+  if(id===renderId)$('shareInfo').textContent='無法製作圖卡，請改用支援圖片匯出的瀏覽器。'
+ }
+}
+$('cardDownload').onclick=()=>{
+ if(day!==today())return init()
+ if(!picture)return
+ downloadBlob(picture,'daily-tarot.png')
+ window.gtMetric?.('card_download')
+}
+$('cardShare').onclick=async()=>{
+ if(day!==today())return init()
+ if(!picture)return
+ const id=renderId
+ try{
+  const file=new File([picture],'daily-tarot.png',{type:'image/png'})
+  const data={files:[file]}
+  if(!navigator.share||!navigator.canShare?.(data))throw Error()
+  await navigator.share(data)
+ }catch(e){
+  if(id===renderId)$('shareInfo').textContent=e.name==='AbortError'?'已取消分享。':'這個瀏覽器無法直接分享圖片，請下載圖卡後分享。'
+ }
+}
+
+// Import only complete, known card entries. Merge missing dates without replacing local notes.
+const backupLimit=4*1024*1024
+function validateBackup(raw){
+ const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+ const valid=ok=>{if(!ok)throw Error('format')}
+ valid(object(raw)&&raw.version===1&&object(raw.draws)&&Object.keys(raw).every(k=>['version','skin','draws'].includes(k)))
+ valid(raw.skin===undefined||raw.skin==='classic'||raw.skin==='cat')
+ const entries=Object.entries(raw.draws)
+ valid(entries.length>0&&entries.length<=10000)
+ const result={version:1,skin:raw.skin||'classic',draws:{}}
+ for(const [stamp,v] of entries){
+  valid(/^\d{4}-\d{2}-\d{2}$/.test(stamp)&&stamp>='2000-01-01'&&stamp<=today()&&new Date(stamp).toISOString().slice(0,10)===stamp)
+  valid(object(v)&&Object.keys(v).length===4&&byId.has(v.cardId)&&typeof v.reversed==='boolean'&&v.revealed===true&&typeof v.note==='string'&&v.note.length<=2000)
+  result.draws[stamp]={cardId:v.cardId,reversed:v.reversed,revealed:true,note:v.note}
+ }
+ return result
+}
+$('exportJournal').onclick=()=>{
+ const data=read()
+ const revealed=Object.fromEntries(Object.entries(data.draws).filter(([,v])=>v.revealed))
+ const info=$('backupInfo')
+ if(!Object.keys(revealed).length){info.textContent='還沒有已翻開的牌。';return}
+ try{
+  const safe=validateBackup({version:1,skin:data.skin,draws:revealed})
+  const blob=new Blob([JSON.stringify(safe)],{type:'application/json'})
+  if(blob.size>backupLimit){info.textContent='備份超過 4 MiB 上限，無法匯出。';return}
+  if(!confirm('備份檔含有未加密的私人筆記。請保存在自己的裝置，切勿當作圖卡分享。要下載嗎？'))return
+  downloadBlob(blob,'private-tarot.json')
+  info.textContent='已要求下載私人備份，請確認下載位置。'
+ }catch{info.textContent='無法匯出，原有紀錄仍保留。'}
+}
+$('restoreFile').onchange=async e=>{
+ const file=e.target.files[0],info=$('backupInfo')
+ e.target.value=''
+ if(!file)return
+ let incoming
+ try{
+  if(file.size>backupLimit||!file.name.toLowerCase().endsWith('.json'))throw Error()
+  incoming=validateBackup(JSON.parse(await file.text()))
+ }catch{info.textContent='備份格式、日期或內容不符，或檔案超過 4 MiB。未寫入。';return}
+ const merge=()=>{
+  const current=read()
+  if(limited){info.textContent='瀏覽器目前無法儲存，未匯入。';return}
+  const dates=Object.keys(incoming.draws)
+  const fresh=dates.filter(d=>!current.draws[d]?.revealed)
+  if(!fresh.length){info.textContent='日期皆重複，已保留本機紀錄。';return}
+  if(!confirm('新增 '+fresh.length+' 天的牌和筆記，保留 '+(dates.length-fresh.length)+' 天重複的本機紀錄。確定匯入？'))return
+  const next={...current,skin:current.skin||incoming.skin,draws:{...current.draws}}
+  for(const date of fresh)next.draws[date]=incoming.draws[date]
+  const json=JSON.stringify(next)
+  if(Object.keys(next.draws).length>10000||new Blob([json]).size>backupLimit)throw Error()
+  localStorage.setItem(key,json)
+  selectedMonth=null;init()
+  info.textContent='已匯入 '+fresh.length+' 天。'
+ }
+ try{if(navigator.locks)await navigator.locks.request(key,merge);else merge()}
+ catch{info.textContent='儲存空間不足或瀏覽器無法寫入。未覆蓋原有紀錄。'}
+}
+let selectedMonth=null
+function calendar(dates){
+ const months=[...new Set([day.slice(0,7),...dates.map(d=>d.slice(0,7))])]
+ if(!months.includes(selectedMonth))selectedMonth=months[0]
+ const select=$('journalMonth')
+ select.replaceChildren(...months.map(m=>new Option(m,m,false,m===selectedMonth)))
+ const first=new Date(selectedMonth+'-01T00:00:00Z')
+ const last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate()
+ const grid=$('monthDays')
+ grid.replaceChildren()
+ for(const weekday of '日一二三四五六'){
+  const span=document.createElement('span');span.textContent=weekday;grid.append(span)
+ }
+ for(let n=1;n<=last;n++){
+  const stamp=selectedMonth+'-'+String(n).padStart(2,'0')
+  const has=memory.draws[stamp]?.revealed
+  const cell=document.createElement(has?'button':'span')
+  cell.textContent=n
+  if(n===1)cell.style.gridColumnStart=1+first.getUTCDay()
+  if(has){
+   cell.setAttribute('aria-label','查看 '+stamp+' 的牌')
+   cell.onclick=()=>{
+    const item=$('entry-'+stamp)
+    item.open=true;item.querySelector('summary').focus();item.scrollIntoView({block:'nearest'})
+   }
+  }
+  grid.append(cell)
+ }
+}
+$('journalMonth').onchange=e=>{
+ selectedMonth=e.target.value;historyUI()
+}
+
+$('pickFile').onclick=()=>$('restoreFile').click()
 function historyUI(){
  const draws=memory.draws,dates=Object.keys(draws).filter(d=>draws[d].revealed).sort().reverse()
  let streak=0,t=Date.parse(day)-(draws[day]?.revealed?0:86400000)
  while(draws[new Date(t).toISOString().slice(0,10)]?.revealed){streak++;t-=86400000}
  $('count').textContent='連續 '+streak+' 天 · 累計 '+dates.length+' 張'
- $('list').innerHTML=dates.map(d=>{
+ $('monthPanel').hidden=!dates.length
+ calendar(dates)
+ $('list').innerHTML=dates.filter(d=>d.startsWith(selectedMonth)).map(d=>{
   const v=draws[d],c=byId.get(v.cardId)
-  return '<details><summary>'+d+'　'+esc(c.name)+(v.reversed?'逆位':'正位')+'</summary><p>'+esc(v.reversed?c.meaningRev:c.meaningUp)+'</p><p>'+esc(v.note)+'</p></details>'
- }).join('')||'<p>翻開第一張牌後，紀錄會出現在這裡。</p>'
+  return '<details id="entry-'+d+'"><summary>'+d+'　'+esc(c.name)+(v.reversed?'逆位':'正位')+'</summary><p>'+esc(v.reversed?c.meaningRev:c.meaningUp)+'</p><p>'+esc(v.note)+'</p></details>'
+ }).join('')||'<p>這個月尚未翻牌。</p>'
 }
 function init(){
- clearTimeout(timer);day=today();choice=null;locked=false
+ resetImage();clearTimeout(timer);day=today();choice=null;locked=false
  $('date').textContent='✧　'+day.replaceAll('-',' . ')+'　✧'
  const v=read().draws[day];styleDeck(memory.skin==='cat');historyUI()
  if(v?.revealed)return display(v,false)
@@ -734,11 +902,12 @@ function detail(b,scroll){
  for(const a of $('gallery').children)a.setAttribute('aria-pressed',a===b?'true':'false')
  const c=byId.get(b.dataset.id)
  $('detail').innerHTML=(cats?image(c,160,false):'')+'<h3>'+esc(c.name)+'</h3><p>正位 · '+esc(c.meaningUp)+'</p><p>逆位 · '+esc(c.meaningRev)+'</p>'
+ if(typeof tarotReflections!=='undefined')tarotReflections.append($('detail'),c.id)
  if(scroll)$('detail').scrollIntoView({block:'nearest'})
 }
-addEventListener('storage',e=>{if(e.key===key&&!limited)init()})
+addEventListener('storage',e=>{if((e.key===key||e.key===null)&&!limited)init()})
 function rollover(){if(day!==today())init()}
-addEventListener('pageshow',rollover);document.addEventListener('visibilitychange',rollover);setInterval(rollover,30000)
+addEventListener('pageshow',e=>{if(e.persisted&&!limited)init();else rollover()});document.addEventListener('visibilitychange',rollover);setInterval(rollover,30000)
 addEventListener('resize',()=>{if(!locked&&deck&&!choice)spread(0)})
 function setSkin(value){
  if(day!==today())init()
