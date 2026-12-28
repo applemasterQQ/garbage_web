@@ -62,8 +62,10 @@ function registerLive(id,item){
   input.type='search';input.placeholder='例如：板橋、信義、車站';input.maxLength=60
   if(id==='hsinchu')input.placeholder='例如：光復路、關東路、南大路'
   const key='gt_places_'+id
-  let pins=new Set()
-  try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))pins=new Set(saved.slice(0,50))}catch{}
+  function readPins(){
+  try{const saved=JSON.parse(localStorage.getItem(key));return new Set(Array.isArray(saved)?saved.slice(0,50):[])}catch{return null}
+  }
+  let pins=readPins()||new Set()
   const state=add(root,'p');state.setAttribute('role','status')
   const note=add(root,'small')
   const map=add(root,'div')
@@ -147,12 +149,17 @@ function registerLive(id,item){
       if(r.time)add(el,'p','來源時間 '+r.time)
       if(id!=='trucks'){
         const mark=button(el,pins.has(ref(r))?'取消收藏':'收藏到此裝置',()=>{
-          if(pins.has(ref(r)))pins.delete(ref(r))
+          const remove=pins.has(ref(r))
+          const latest=readPins()
+          if(!latest){note.textContent='無法讀取收藏，未修改紀錄。';return}
+          pins=latest
+          if(remove)pins.delete(ref(r))
+          else if(pins.has(ref(r))){draw();return}
           else if(pins.size<50)pins.add(ref(r))
           else {note.textContent='收藏上限為 50 筆。';return}
-          try{localStorage.setItem(key,JSON.stringify([...pins]))}catch{note.textContent='此瀏覽器無法保存收藏。'}
+          try{localStorage.setItem(key,JSON.stringify([...pins]))}catch{note.textContent='此瀏覽器無法保存收藏。';pins=readPins()||new Set();draw();return}
           mark.textContent=pins.has(ref(r))?'取消收藏':'收藏到此裝置'
-          if(pinned)draw()
+          draw()
         })
       }
       if(id==='road')continue
@@ -161,6 +168,13 @@ function registerLive(id,item){
       a.rel='noopener noreferrer';a.target='_blank'
     }
   }
+  function syncPins(){
+    const saved=readPins()
+    if(saved){pins=saved;if(data.length)draw()}
+  }
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)syncPins()})
+  window.addEventListener('pageshow',syncPins)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPins()})
   savedOnly.hidden=id==='trucks'
   input.oninput=()=>{limit=12;draw()}
   if(id==='hsinchu'||(card===document.querySelector('main article')&&!location.hash)||location.hash==='#'+id)refresh.click()
