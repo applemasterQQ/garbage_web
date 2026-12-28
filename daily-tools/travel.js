@@ -17,9 +17,9 @@
       if (show) visible++;
       const status = card.querySelector('.offer-meta') || Object.assign(document.createElement('p'), { className: 'offer-meta' });
       if (!status.isConnected) card.append(status);
-      status.textContent = expired ? '已結束' : upcoming ? `即將開始｜${start}` : end ? `有效至 ${end}（台灣時間）` : '期限依活動頁為準';
+      status.textContent = expired ? '已結束' : upcoming ? `即將開始｜${start}` : card.dataset.verified === "false" ? `站內參考截止日 ${end}` : end ? `有效至 ${end}（台灣時間）` : '期限依活動頁為準';
       const copy = card.querySelector('button[data-code]');
-      if (copy) { copy.disabled = Boolean(expired || upcoming); copy.title = copy.disabled ? '活動尚未開始或已結束' : '複製優惠碼'; }
+      if (copy) { copy.disabled = Boolean(expired || upcoming || card.dataset.verified === "false"); copy.title = copy.disabled ? '活動尚未開始或已結束' : '複製優惠碼'; }
     }
     count.textContent = `共 ${visible} 項優惠`;
     empty.hidden = visible !== 0;
