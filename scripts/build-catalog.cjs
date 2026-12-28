@@ -56,7 +56,12 @@ for (const [i, [lang, prompt, empty, home, tools, guides]] of locales.entries())
       const links = keys.map(k=>link('#'+k,label(k))).join('')
       const sections = keys.map(k=>{
         const cards = entries.filter(([g])=>g===k).map(([,url,t])=>link(url,t))
-        return '<section class="catalog-section" id="'+k+'"><h2>'+label(k)+'</h2><div class="catalog-grid">\n'+cards.join('\n')+'\n</div></section>'
+        const heading = k.startsWith('kit-') ? link('/kits/'+k.slice(4),label(k)+' ↗') : label(k)
+        if(k==='today'&&!lang){
+          const livePages={waste:'垃圾車定位與清運時刻',weather:'台灣天氣與生活預報',traffic:'交通路況與停車',fx:'即時匯率與旅費換算',facilities:'生活設施地圖'}
+          cards.unshift(...Object.entries(livePages).map(([slug,title])=>link('/live/'+slug,title)))
+        }
+        return '<section class="catalog-section" id="'+k+'"><h2>'+heading+'</h2><div class="catalog-grid">\n'+cards.join('\n')+'\n</div></section>'
       })
       s = s.replace(/(<main><div class="hero">.*?<\/p>).*?<\/main>/s,(_,intro)=>intro+'</div>\n<div class="catalog-links">'+links+'</div>\n'+sections.join('\n')+'\n</main>')
     }
