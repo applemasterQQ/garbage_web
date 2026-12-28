@@ -1,10 +1,63 @@
 ;(()=>{
 'use strict'
 const get=id=>document.getElementById(id)
-const target=Date.parse('2027-01-01T00:00:00+08:00')
+
 const stage=get('stage'),digits=get('digits'),boxes=digits.querySelectorAll('b'),final=get('final'),demo=get('demo')
 const pad=n=>String(n).padStart(2,'0')
-const time=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hourCycle:'h23',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+const picker=get('zone')
+const cities=new Map(Object.entries({
+ 'Asia/Taipei':'台北','Asia/Tokyo':'東京','Asia/Seoul':'首爾','Asia/Hong_Kong':'香港',
+ 'Asia/Singapore':'新加坡','Asia/Bangkok':'曼谷','Asia/Ho_Chi_Minh':'胡志明市','Asia/Kathmandu':'加德滿都',
+ 'Asia/Kolkata':'新德里','Asia/Dubai':'杜拜','Pacific/Auckland':'奧克蘭','Australia/Sydney':'雪梨',
+ 'Europe/London':'倫敦','Europe/Paris':'巴黎','Europe/Berlin':'柏林','America/New_York':'紐約',
+ 'America/Los_Angeles':'洛杉磯','America/Toronto':'多倫多','America/Vancouver':'溫哥華','Pacific/Honolulu':'檀香山','UTC':'UTC'
+}))
+let target,time,zone,label
+function localZone(){return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
+function addZone(id){
+  if(!cities.has(id))cities.set(id,id.replaceAll('_',' '))
+}
+function setup(){
+  addZone(localZone())
+  const shared=new URLSearchParams(location.search).get('tz')
+  if(shared&&/^[A-Za-z0-9_+\/-]{1,64}$/.test(shared)){
+    try{new Intl.DateTimeFormat('en',{timeZone:shared});addZone(shared)}catch{}
+  }
+  for(const [id,name] of cities)picker.add(new Option(name,id))
+  if(cities.has(shared))picker.value=shared
+  configure()
+}
+function configure(){
+  zone=picker.value||localZone()
+  addZone(zone)
+  label=cities.get(zone)
+  picker.options[0].textContent='裝置時區 · '+cities.get(localZone())
+  time=new Intl.DateTimeFormat('zh-TW',{timeZone:zone,hourCycle:'h23',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+  // Resolve the offset at New Year, including summer time in the southern hemisphere.
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'})
+  const midnight=Date.UTC(2027,0,1)
+  target=midnight
+  for(let i=0;i<3;i++){
+    const d=Object.fromEntries(parts.formatToParts(target).map(x=>[x.type,Number(x.value)]))
+    const delta=midnight-Date.UTC(d.year,d.month-1,d.day,d.hour,d.minute,d.second)
+    if(!delta)break
+    target+=delta
+  }
+  rehearsal=0;lastState='';prevSecond=undefined
+  put(get('notice'),'')
+  tick()
+}
+picker.onchange=()=>{
+  const link=new URL(location.href)
+  if(picker.value)link.searchParams.set('tz',picker.value)
+  else link.searchParams.delete('tz')
+  try{history.replaceState(null,'',link)}catch{}
+  configure()
+}
+function resume(){
+  if(!picker.value&&zone!==localZone())configure()
+  else tick()
+}
 let rehearsal=0,timeout,lastState='',prevSecond
 function put(el,value){if(el.textContent!==value)el.textContent=value}
 function tick(){
@@ -18,7 +71,7 @@ function tick(){
   demo.disabled=locked
   put(demo,rehearsal?'結束預演':'預演 10 秒')
   put(get('mode'),rehearsal?'預演中 · 非正式時間':'')
-  put(get('clock'),'台北現在　'+time.format(now))
+  put(get('clock'),label+'現在　'+time.format(now))
   const state=(rehearsal?'demo':'live')+(end?'end':large?'last':'normal')
   if(state!==lastState){
     lastState=state
@@ -26,7 +79,7 @@ function tick(){
     final.hidden=!large
     stage.classList.toggle('wish',end)
     put(get('heading').lastChild,end?' 元旦':' 跨年倒數')
-    put(get('target'),end?'台灣時間已迎來 2027 年':'2027 年 1 月 1 日　00:00:00')
+    put(get('target'),end?label+'已迎來 2027 年':'2027 年 1 月 1 日　00:00:00')
     if(rehearsal&&end)put(get('target'),'煙火預演 · 即將回到實際時間')
     if(end&&left>-12000)celebrate()
     else stop()
@@ -39,8 +92,8 @@ function tick(){
   timeout=setTimeout(tick,Math.max(20,Math.min(1000-now%1000,((left%1000)+1000)%1000||1000)+4))
 }
 demo.onclick=()=>{rehearsal=rehearsal?0:Date.now()+10000;tick()}
-document.addEventListener('visibilitychange',tick)
-window.addEventListener('pageshow',tick)
+document.addEventListener('visibilitychange',resume)
+window.addEventListener('pageshow',resume)
 const screen=get('screen')
 function sync(){put(screen.querySelector('span'),document.fullscreenElement||stage.classList.contains('full')?'退出滿版':'全螢幕')}
 screen.onclick=async()=>{
@@ -52,10 +105,10 @@ screen.onclick=async()=>{
 document.addEventListener('fullscreenchange',sync)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){stage.classList.remove('full');sync()}})
 get('share').onclick=async()=>{
-  const url='https://garbagetools.com/countdown-2027'
+  const url='https://garbagetools.com/countdown-2027?tz='+encodeURIComponent(zone)
   const msg=get('notice')
   try{
-    if(navigator.share)await navigator.share({title:'2027 台灣跨年倒數',url})
+    if(navigator.share)await navigator.share({title:'2027 '+label+'跨年倒數',url})
     else{await navigator.clipboard.writeText(url);put(msg,'已複製倒數網址')}
   }catch(e){if(e.name!=='AbortError')put(msg,url)}
 }
@@ -130,5 +183,5 @@ function celebrate(){
   frame=requestAnimationFrame(draw)
 }
 new ResizeObserver(resize).observe(stage)
-resize();tick()
+resize();setup()
 })()
