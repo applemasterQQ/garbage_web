@@ -1,4 +1,6 @@
 (() => {
+  const nye=document.querySelector('#nye-link')
+  if(nye&&Date.now()>=Date.parse('2027-01-02T00:00:00+08:00'))nye.remove()
   const search = document.querySelector('.hero input[type="search"]')
   if (!search) return
   const normalize = text => text.normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
