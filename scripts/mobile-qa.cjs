@@ -145,7 +145,8 @@ async function run() {
   try {
     await checkAnalytics(browser)
     fs.mkdirSync(screenshots, { recursive: true })
-    const page = await browser.newPage({ isMobile: true, hasTouch: true, serviceWorkers: 'block' })
+    const context = await browser.newContext({ isMobile: true, hasTouch: true, serviceWorkers: 'block' })
+    const page=await context.newPage()
     page.setDefaultTimeout(6000)
     const errors = []
     page.on('pageerror', error => errors.push(page.url() + ' ' + error.message))
@@ -223,6 +224,7 @@ async function run() {
     assert(await page.locator('#tra').isVisible())
     page.once('dialog',dialog=>dialog.accept())
     const other=await page.context().newPage()
+    await other.route("**/*",serve)
     await other.goto(origin+'/points')
     assert(await other.isChecked('#poya input[type=checkbox]'))
     await page.click('#ptclear')
