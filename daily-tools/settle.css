@@ -1,0 +1,14 @@
+#settle{margin:22px 0;padding:clamp(16px,3vw,32px);background:#fff;color:#14203c;border:1px solid #d7dfde;border-radius:22px;line-height:1.65;overflow-wrap:anywhere}
+#settle h2{font-size:1.3rem;margin:0 0 .5em}
+#settle p{margin:.6em 0}
+#settle .amounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin:16px 0}
+#settle input,#settle select,#settle button{font:inherit;color:inherit;background:white;border-radius:10px;padding:8px 12px;border:1px solid #82908d}
+#settle select{margin-left:12px}
+#settle input{display:block;width:100%;box-sizing:border-box}
+#settle [hidden]{display:none}
+#settle .result{background:#def7ed;color:#114e43;border-radius:14px;padding:16px;margin:14px 0}
+#settle output{font-weight:700}
+#settle ol{padding-left:1.5em;margin:8px 0 0}
+#settle button{cursor:pointer}
+#settle details{margin-top:16px}
+#settle summary{cursor:pointer;font-weight:bold}
