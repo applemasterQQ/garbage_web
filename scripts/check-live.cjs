@@ -2,6 +2,8 @@ const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
 const root=path.join(__dirname,'../daily-tools')
+const fallback=fs.readFileSync(path.join(root,'_headers'),'utf8').split(/\r?\n\/\*\r?\n/).pop()
+for(const rule of ['X-Content-Type-Options: nosniff','X-Frame-Options: DENY',"frame-ancestors 'none'","base-uri 'none'","object-src 'none'","script-src-attr 'none'"])assert(fallback.includes(rule),rule)
 async function run(){
  const worker=(await import('../daily-tools/_worker.js')).default
  const pending=[]

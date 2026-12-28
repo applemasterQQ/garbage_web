@@ -8,10 +8,12 @@
  const money=n=>'NT$'+(n/100).toLocaleString('zh-TW',{maximumFractionDigits:2})
  let state={}
  const fail=()=>{get('ptprivacy').textContent='瀏覽器儲存受限，變更可能無法保留。請自行記錄期限。'}
- try{
+ function read(){try{
    const obj=JSON.parse(localStorage.getItem(key)||'{}')
-   if(obj&&typeof obj==='object'&&!Array.isArray(obj))state=obj
- }catch{fail()}
+   if(obj&&typeof obj==='object'&&!Array.isArray(obj))return obj
+   return {}
+ }catch{fail();return null}}
+ state=read()||{}
  const cards=all.map(el=>{
    const [check,date,value]=el.querySelectorAll('input')
    const detail=el.querySelector('details')
@@ -57,25 +59,46 @@
  get('ptlist').addEventListener('input',e=>{
    const id=e.target.closest('article').id
    const {check,date,value}=cards.find(c=>c.el.id===id)
-   if(!check.checked&&!date.value&&!value.value)delete state[id]
-   else state[id]=[check.checked,date.validity.valid?date.value:'',value.validity.valid?value.value:'']
-   try{localStorage.setItem(key,JSON.stringify(state))}catch{fail()}
+
+   const latest=read()
+   if(latest){
+     state=latest
+     const row=Array.isArray(state[id])?state[id].slice(0,3):[false,'','']
+     if(e.target===check)row[0]=check.checked
+     else if(e.target===date)row[1]=date.validity.valid?date.value:''
+     else if(e.target===value)row[2]=value.validity.valid?value.value:''
+     if(!row.some(Boolean))delete state[id]
+     else state[id]=row
+     try{localStorage.setItem(key,JSON.stringify(state))}catch{fail()}
+     for(const c of cards)if(c.el.id!==id)c.restore()
+     if(e.target!==check)check.checked=row[0]===true
+     if(e.target!==date)date.value=row[1]||''
+     if(e.target!==value)value.value=row[2]??''
+   }
    message.textContent=''
    render()
  })
  get('ptclear').onclick=()=>{
    if(!confirm('清除這台裝置上的點數勾選、日期及金額？'))return
-   try{localStorage.removeItem(key)}catch{fail()}
+   let cleared=true
+   try{localStorage.removeItem(key)}catch{fail();cleared=false}
    state={}
    for(const c of cards){c.restore();c.detail.open=false}
-   reset();message.textContent='已清空畫面上的紀錄。'
+   reset();message.textContent=cleared?'已清空畫面上的紀錄。':'已清空畫面，但裝置上的紀錄未能刪除。'
  }
  get('ptcopy').onclick=async()=>{
    const url='https://garbagetools.com/points'
    try{await navigator.clipboard.writeText(url);message.textContent='已複製公開網址，不含你的紀錄。'}
    catch{message.textContent='請複製 '+url}
  }
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
+ function sync(){
+   const latest=read()
+   if(latest){state=latest;for(const c of cards)c.restore();message.textContent=''}
+   render()
+ }
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()})
+ window.addEventListener('pageshow',sync)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
  window.addEventListener('hashchange',jump)
  render();jump()
 })()
