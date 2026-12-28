@@ -50,7 +50,7 @@
     for(const card of offers.querySelectorAll('article')){
       const end=card.dataset.end
       const expired=!!end&&end<today
-      const active=(!card.dataset.start||card.dataset.start<=today)&&!expired
+      const active=card.dataset.verified!=='false'&&(!card.dataset.start||card.dataset.start<=today)&&!expired
       const closing=active&&!!end&&Date.parse(end)<=endDay
       if(closing&&!card.hidden)n++
       card.classList.toggle('dc-urgent',!!closing)
