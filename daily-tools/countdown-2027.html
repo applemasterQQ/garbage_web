@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2027 跨年倒數器｜台灣時間、全螢幕倒數與煙火｜GarbageTools</title>
-<meta name="description" content="距離 2027 年元旦還有幾天、幾小時？用台灣時間同步倒數，最後 10 秒切換大字，零點看台北夜景煙火。可全螢幕投影、預演和分享。">
+<title>2027 跨年倒數器｜自動時區、全螢幕倒數與煙火｜GarbageTools</title>
+<meta name="description" content="距離 2027 年元旦還有幾天、幾小時？自動依裝置時區倒數，也可指定台北、東京等城市，最後 10 秒切換大字，零點看台北夜景煙火。可全螢幕投影、預演和分享。">
 <meta name="theme-color" content="#081330">
 <link rel="canonical" href="https://garbagetools.com/countdown-2027">
 <link rel="icon" href="/mascot.png">
@@ -18,7 +18,7 @@
 <section id="stage" aria-labelledby="heading">
 <canvas aria-hidden="true"></canvas>
 <div class="panel">
-<div class="zone"><i></i> 台北時間　UTC+8</div>
+<label class="zone"><i></i><select aria-label="選擇跨年時區" id="zone"><option value="">裝置時區</option></select></label>
 <h1 id="heading"><strong>2027</strong> 跨年倒數</h1>
 <p id="target">2027 年 1 月 1 日　00:00:00</p>
 <div id="digits" role="timer" aria-label="剩餘時間">
@@ -38,7 +38,7 @@
 </section>
 <section class="read">
 <h2>和朋友一起倒數</h2>
-<p>在國外打開也會對準台灣元旦零點。倒數使用裝置的時鐘，聚會前請先開啟自動校時，投影時也記得確認螢幕不會自動鎖定。</p>
+<p>預設依裝置時區，倒數到當地元旦零點。想和台灣的朋友同步，請選「台北」。分享的網址會帶上目前的時區，朋友打開就能一起倒數。倒數使用裝置的時鐘，聚會前請先開啟自動校時，投影時也記得確認螢幕不會自動鎖定。</p>
 <p>按「預演 10 秒」試看大字和煙火，畫面會標示預演。正式倒數最後 10 秒會自動接手。若瀏覽器不支援全螢幕，會改用滿版顯示。</p>
 <div class="more"><a href="/extras/holiday-cards">做一張新年賀卡 ↗</a><a href="/points">檢查年底到期點數 ↗</a><a href="/blog/date-timezone">倒數怎麼算？ ↗</a></div>
 </section>
