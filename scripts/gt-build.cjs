@@ -20,7 +20,7 @@ module.exports=root=>{
  const s='<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | GarbageTools</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+canonical+'"><link rel="icon" href="/mascot.png"><link rel="stylesheet" href="/fieldnotes.css"><script defer src="/gt-consent.js"></script>'+(path==='/geo'?'<link rel="stylesheet" href="/geo.css"><script defer src="/geo.js"></script>':'')+(calc?'<script defer src="/field-formulas.js"></script>':'')+'<script defer src="/fieldnotes.js"></script></head><body><header><a class="brand" href="/"><img width="44" height="44" src="/mascot.png" alt="">Garbage<b>Tools</b></a><nav><a href="/toolbox">工具</a><a href="/games">遊戲</a><a href="/ai">AI</a><a href="/tech">科技</a><a href="/blog/">專欄</a></nav></header><main><div class="banner"><small>'+kicker+'</small><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div>'+body+'</main><footer><a href="/">首頁</a><a href="/guides">教學專欄</a><a href="/authors">作者</a><a href="/about">關於本站</a><a href="/privacy">隱私權政策</a></footer></body></html>'
  save(path.slice(1)+(path.endsWith('/')?'index':'')+'.html',s)
  }
- const hubs=[['/short-links','站內短網址與 QR Code'],['/points','點數急救中心｜會員到期清單'],['/geo','GEO 與 AI 搜尋'],['/games','遊戲攻略與試算'],['/ai','AI 用量與成本'],['/tech','科技實作教學'],['/cars','汽機車'],['/entertainment','演唱會與追星'],['/finance','理財與房貸'],['/blog/','全部文章']]
+ const hubs=[['/ski','日本滑雪新手預算與租買比較'],['/agriculture','台灣水果產期與農產成本試算'],['/tarot','每日塔羅抽牌｜78 張正逆位牌義、手繪貓咪'],['/short-links','站內短網址與 QR Code'],['/points','點數急救中心｜會員到期清單'],['/geo','GEO 與 AI 搜尋'],['/games','遊戲攻略與試算'],['/ai','AI 用量與成本'],['/tech','科技實作教學'],['/cars','汽機車'],['/entertainment','演唱會與追星'],['/finance','理財與房貸'],['/blog/','全部文章']]
  const browse='<h2>更多主題</h2>'+cards(hubs)
  for(const [key,tools] of Object.entries(sets)){
   const [title,desc,url,label]=meta[key]
@@ -36,7 +36,7 @@ module.exports=root=>{
    body+='<section class="box" id="'+id+'"><h2>'+esc(t.title)+'</h2><p>'+esc(t.desc)+'</p><form data-calc="'+id+'"><div class="inputs">'+fields.map(([name,v,min,max,step])=>'<label>'+esc(name)+'<input required type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>').join('')+'</div><div class="actions"><button type="submit">試算</button><button type="reset">重設</button><a href="#list">回目錄 ↑</a></div><output aria-live="polite"></output></form></section>'
   }
   if(key==='ai')body+='<h2>從成本回到工作流程</h2>'+cards(tech.slice(0,4).map(note))
-  page('/'+key,title,desc,'在瀏覽器內計算　／　'+tools.length+' 項工具',body+(key==='entertainment'?'<h2>更多主題</h2>'+cards([['/tarot','每日塔羅與手繪貓咪'],...hubs]):browse),true)
+  page('/'+key,title,desc,'在瀏覽器內計算　／　'+tools.length+' 項工具',body+browse,true)
  }
  save('field-formulas.js','window.gtFormulas={'+formulas.join(',\n')+'}\n')
  page('/points','點數急救中心｜台灣會員點數到期查詢','查高鐵 TGo、台鐵、寶雅、超商、電信和航空哩程。從 45 項服務找出你用的 App，查完一個就勾一個。','台灣生活　／　點數與優惠',require('./build-points.cjs')(esc)+browse)
@@ -53,5 +53,5 @@ module.exports=root=>{
  page('/finance','理財與房貸工具','買房前先比較每月負擔，再用實領收入檢查現金流。估算不代表銀行核貸或最終稅額。','主題選單　／　台灣','<h2>房貸情境</h2>'+cards(finance.slice(0,3))+'<h2>收入與扣款</h2>'+cards(finance.slice(3))+browse)
  const old=fs.readdirSync(root+'/blog').filter(f=>f.endsWith('.html')&&f!=='index.html'&&![...z,...tech,...geo].some(x=>f===x.slug+'.html')).sort().map(f=>['/blog/'+f.slice(0,-5),read('blog/'+f).match(/<title>(.*?)<\/title>/s)[1].split('|')[0]])
  page('/blog/','垃圾工具箱實用專欄','找遊戲解法、查科技操作，或從旅遊、帳務與文件實例開始。','繁體中文　／　文章目錄','<h2>GEO 與 AI 搜尋</h2>'+cards(geo.map(note))+'<h2>時之笛攻略</h2>'+cards(z.map(note))+'<h2>科技教學</h2>'+cards(tech.map(note))+'<h2>日常實例</h2>'+cards(old))
- return [['focus','/tarot','每日塔羅抽牌｜78 張正逆位牌義、手繪貓咪'],...hubs.map(([href,title])=>['focus',href,title]),...links]
+ return [...hubs.map(([href,title])=>['focus',href,title]),...links]
 }
