@@ -8,7 +8,7 @@
     document.head.append(asset)
   }
   // Keep third-party scripts out of local document, personal and location workflows.
-  const isPrivate=p=>/^\/(?:tarot|points|kits\/(?:digital|rent|seller|school|wedding)|extras\/(?:image-studio|pdf-studio|business-forms|batch-money|holiday-cards|kana-converter|random-picker)|live\/(?:waste|traffic|facilities))\/?$/.test(p.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/').replace(/\.html$/,''))
+  const isPrivate=p=>/^\/(?:short-links|tarot|points|kits\/(?:digital|rent|seller|school|wedding)|extras\/(?:image-studio|pdf-studio|business-forms|batch-money|holiday-cards|kana-converter|random-picker)|live\/(?:waste|traffic|facilities))\/?$/.test(p.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/').replace(/\.html$/,''))
   const id='G-602ZEJ0Q75', key='gt.analytics.v2'
   if(location.hostname!=='garbagetools.com'||document.getElementById('gt-privacy')) return
   const url=document.querySelector('link[rel=canonical]')?.href

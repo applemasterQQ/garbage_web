@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>站內短網址與 QR Code 下載 | GarbageTools</title>
+<meta name="description" content="選擇 GarbageTools 的九個常用頁面，複製固定短網址或下載 PNG 格式 QR Code。只分享工具入口，不附上試算或查詢資料。">
+<link rel="canonical" href="https://garbagetools.com/short-links">
+<link rel="icon" href="/mascot.png">
+<link rel="stylesheet" href="/fieldnotes.css">
+<style>
+select,input{display:block;font:inherit;color:inherit;background:white;border:1px solid #a2b5b5;border-radius:11px;padding:10px;width:100%;margin:6px 0 14px}
+#copy{background:var(--green);color:white;width:100%}
+#status{display:block;min-height:1.8em}
+#code{text-align:center;align-self:center}
+canvas{display:block;width:min(100%,240px);margin:auto}
+</style>
+<script defer src="/gt-consent.js"></script>
+<script defer src="/qr-render.js"></script>
+<script defer src="/short-links.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/"><img src="/mascot.png" width="40" height="40" alt="">Garbage<b>Tools</b></a>
+<nav><a href="/toolbox">工具專區</a><a href="/guides">教學專欄</a></nav>
+</header>
+<main>
+<div class="banner">
+<small>分享工具</small>
+<h1>站內短網址與 QR Code</h1>
+<p>選一個頁面，複製短網址傳給朋友，或下載 QR Code 印在講義上。</p>
+</div>
+<noscript>請啟用 JavaScript 來選取短網址與產生 QR Code。</noscript>
+<section class="box inputs" aria-label="分享站內頁面">
+<div>
+<label for="target">要分享的頁面</label>
+<select id="target">
+<option value="t" data-path="/tarot">每日塔羅</option>
+<option value="p" data-path="/points">點數急救中心</option>
+<option value="g" data-path="/games">遊戲攻略</option>
+<option value="e" data-path="/geo">GEO 生成式搜尋優化</option>
+<option value="m" data-path="/mortgage">房貸試算</option>
+<option value="h" data-path="/guides">教學專欄</option>
+<option value="b" data-path="/toolbox">工具專區</option>
+<option value="w" data-path="/live/waste">垃圾清運</option>
+<option value="q" data-path="/extras/qingan">青安試算</option>
+</select>
+<label for="url">固定短網址</label>
+<input type="text" id="url" readonly>
+<button type="button" id="copy">複製短網址</button>
+<output id="status" aria-live="polite"></output>
+<a id="destination"></a>
+</div>
+<div id="code">
+<div id="qr"></div>
+<a id="download" hidden>下載 QR Code（PNG）</a>
+</div>
+</section>
+<h2>對方掃描後會看到什麼？</h2>
+<p>短網址與 QR Code 都會開啟所選的工具首頁。例如分享房貸試算時，對方可以自行輸入金額和利率，連結不會帶入你的試算內容。</p>
+<p>本站只提供選單中的九個固定網址，無法自訂代碼或轉往外部網站。QR Code 在瀏覽器內產生，短網址服務不統計點擊次數。</p>
+</main>
+<footer><a href="/">回首頁</a><a href="/privacy">隱私權政策</a></footer>
+</body>
+</html>
