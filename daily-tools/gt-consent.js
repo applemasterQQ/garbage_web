@@ -8,7 +8,7 @@
     document.head.append(asset)
   }
   // Keep third-party scripts out of local document, personal and location workflows.
-  const isPrivate=p=>/^\/(?:tarot|points|kits\/(?:digital|rent|seller|school|wedding)|extras\/(?:image-studio|pdf-studio|business-forms|batch-money|holiday-cards|kana-converter|random-picker)|live\/(?:waste|traffic|facilities))\/?$/.test(p.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/').replace(/\.html$/,''))
+  const isPrivate=p=>/^\/(?:short-links|tarot|points|kits\/(?:digital|rent|seller|school|wedding)|extras\/(?:image-studio|pdf-studio|business-forms|batch-money|holiday-cards|kana-converter|random-picker)|live\/(?:waste|traffic|facilities))\/?$/.test(p.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/').replace(/\.html$/,''))
   const id='G-602ZEJ0Q75', key='gt.analytics.v2'
   if(location.hostname!=='garbagetools.com'||document.getElementById('gt-privacy')) return
   const url=document.querySelector('link[rel=canonical]')?.href
@@ -76,7 +76,7 @@
   const [settings,no,yes,policy,description]=copy[locale]||copy.en
   const path=new URL(url).pathname.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/')
   const basic=new Set('mortgage compound stock deposit saving salary overtime power sale fuel health due cycle vaccine units roc age pet workdays amount area'.split(' '))
-  const isTool=p=>['/games','/ai','/cars','/entertainment'].includes(p)||/^\/(?:extras|kits|live)\/[a-z0-9-]+$/.test(p)||basic.has(p.slice(1))
+  const isTool=p=>['/games','/ai','/cars','/entertainment','/ski','/agriculture'].includes(p)||/^\/(?:extras|kits|live)\/[a-z0-9-]+$/.test(p)||basic.has(p.slice(1))
   const article=/^\/(guide-|blog\/)/.test(path)
   const tool=isTool(path)
   const events=new Set(['tool_start','tool_complete','tool_error','file_export','card_download','coupon_copy','article_to_tool','affiliate_click','search_no_result'])
