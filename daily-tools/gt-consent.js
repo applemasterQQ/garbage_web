@@ -1,4 +1,7 @@
 (() => {
+  const navigation = document.createElement('script')
+  navigation.src = '/site-nav.js'
+  document.head.append(navigation)
   try {
     for (const key of Object.keys(localStorage)) if (/^gt_tool_/.test(key)||key==='gt_recent') localStorage.removeItem(key)
   } catch {}
@@ -76,7 +79,7 @@
   const [settings,no,yes,policy,description]=copy[locale]||copy.en
   const path=new URL(url).pathname.replace(/^\/(?:en|ja|es|pt|vi|id|th)\//,'/')
   const basic=new Set('mortgage compound stock deposit saving salary overtime power sale fuel health due cycle vaccine units roc age pet workdays amount area'.split(' '))
-  const isTool=p=>['/games','/ai','/cars','/entertainment','/ski','/agriculture','/countdown-2027'].includes(p)||/^\/(?:extras|kits|live)\/[a-z0-9-]+$/.test(p)||basic.has(p.slice(1))
+  const isTool=p=>['/games','/ai','/cars','/entertainment','/ski','/agriculture','/countdown-2027','/geo'].includes(p)||/^\/(?:extras|kits|live)\/[a-z0-9-]+$/.test(p)||basic.has(p.slice(1))
   const article=/^\/(guide-|blog\/)/.test(path)
   const tool=isTool(path)
   const events=new Set(['tool_start','tool_complete','tool_error','file_export','card_download','coupon_copy','article_to_tool','affiliate_click','search_no_result'])
@@ -87,6 +90,23 @@
     if(!choice && localStorage.getItem('gt.analytics.v1')==='no') choice='no'
   } catch {}
   function gtag(){ window.dataLayer.push(arguments) }
+  // A campaign is an editorial tag, not proof of the visitor's identity.
+  // Never copy arbitrary query strings, referrer paths or hashes into GA.
+  function socialCampaign(){
+    const landing = new URL(url)
+    if (location.pathname !== landing.pathname) return {}
+    const campaign = new Map([
+      ['/extras/tpass-compare','tpass_2027'], ['/extras/qingan','qingan_2027'],
+      ['/extras/nhi-premium','nhi_2027'], ['/countdown-2027','countdown_2027'],
+      ['/taiwan','deals_2027'], ['/travel','travel_2027'], ['/geo','geo_2027']
+    ]).get(landing.pathname)
+    if (!campaign) return {}
+    landing.search = location.search || ''
+    const tags = landing.searchParams
+    const exact = (key,value) => tags.getAll(key).length === 1 && tags.get(key) === value
+    if (!exact('utm_source','threads') || !exact('utm_medium','social') || !exact('utm_campaign',campaign)) return {}
+    return {campaign_source:'threads',campaign_medium:'social',campaign_name:campaign}
+  }
   function start(){
     if(active || privatePage) return
     window.dataLayer=window.dataLayer||[]
@@ -95,7 +115,7 @@
     gtag('js',new Date())
     let source=''
     try { source=new URL(document.referrer).origin } catch {}
-    gtag('config',id,{page_location:url,page_referrer:source,page_title:document.title,allow_google_signals:false,allow_ad_personalization_signals:false})
+    gtag('config',id,{...socialCampaign(),page_location:url,page_referrer:source,page_title:document.title,allow_google_signals:false,allow_ad_personalization_signals:false})
     const tag=document.createElement('script')
     tag.async=true
     tag.referrerPolicy='no-referrer'
@@ -114,6 +134,7 @@
   function observe(e){
     if(!e.isTrusted||!active||!e.target.closest('main')) return
     const el=e.target
+    if(e.type==='submit' && el.dataset.preview) return
     if(e.type==='click'){
       const a=el.closest('a[href]')
       if(a){
@@ -165,6 +186,13 @@
   }
   window.addEventListener('storage',e=>{
     if((e.key===key||e.key===null)&&e.newValue!=='yes')apply('no')
+  })
+  // A page restored from the back/forward cache can miss a withdrawal in a different tab.
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted || !active) return
+    let current=null
+    try {current=localStorage.getItem(key)} catch {}
+    if(current!=='yes')apply('no')
   })
   function render(open){
     panel.replaceChildren()

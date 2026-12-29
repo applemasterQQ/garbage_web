@@ -47,12 +47,13 @@ function configure(){
   put(get('notice'),'')
   tick()
 }
-picker.onchange=()=>{
+picker.onchange=e=>{
   const link=new URL(location.href)
   if(picker.value)link.searchParams.set('tz',picker.value)
   else link.searchParams.delete('tz')
   try{history.replaceState(null,'',link)}catch{}
   configure()
+  if(e?.isTrusted)window.gtMetric?.('tool_complete')
 }
 function resume(){
   if(!picker.value&&zone!==localZone())configure()
