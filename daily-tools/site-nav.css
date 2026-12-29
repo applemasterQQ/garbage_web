@@ -1,0 +1,64 @@
+#gt-top {
+  position: fixed;
+  z-index: 45;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid #aacac8;
+  background: #132440;
+  color: #a1f2d5;
+  box-shadow: 0 3px 12px #0d233038;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#gt-top:active { background: #25546a }
+#gt-top:focus-visible, .catalog-links .gt-more:focus-visible {
+  outline: 3px solid #3974ed;
+  outline-offset: 3px;
+}
+#gt-top[hidden], .catalog-links .gt-more[hidden],
+.catalog-links.gt-compact > a:nth-of-type(n+7) { display:none !important }
+@media (max-width: 760px) {
+  header nav:has(.locale-list) > a, header nav .locale-list summary,
+  header nav .locale-list > div > a, .catalog-links > a {
+    min-height: 44px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+  }
+  header nav .locale-list > div > a { display:flex }
+  header nav .locale-list summary { gap:4px }
+  header nav .locale-list > div { overscroll-behavior: contain }
+  .catalog-links > a[hidden] { display:none !important }
+  .catalog-links .gt-more {
+    padding: 7px 14px;
+    min-height: 44px;
+    width: auto;
+    margin: 0;
+    font: 600 15px/1.45 system-ui,sans-serif;
+    background: transparent;
+    color: #185852;
+    border: 1px solid #86b9ad;
+    border-radius: 22px;
+    cursor: pointer;
+  }
+  .gt-dark .catalog-links .gt-more { color: #abf4de }
+  .catalog-section { scroll-margin-top: 12px }
+  #tool-form input:not([type=checkbox]):not([type=radio]), #tool-form select, #tool-form textarea {
+    font-size: max(16px, 1rem);
+    min-height: 44px;
+  }
+}
+@media print { #gt-top, .catalog-links .gt-more { display:none !important } }
+
+@media (max-width: 760px) {
+  #gt-privacy { margin-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important }
+}
+body:has(#stage.full) #gt-top { display:none !important }

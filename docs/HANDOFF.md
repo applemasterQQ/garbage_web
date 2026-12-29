@@ -314,3 +314,8 @@ git diff --check
 - 工作與範圍　補齊 daily-tools/{en,ja}/extras/nhi-premium.html（勞動部 2027 新制）、daily-tools/{,en/,ja/}extras/au-gst.html（ATO）、daily-tools/{,en/,ja/}extras/uk-vat.html（GOV.UK），皆附 rel="noopener"。
 - 檢查結果　重新盤點 51 頁官方參考連結，缺漏歸零；git diff --check 通過。
 - 下一步　待使用者推送至 origin/feature/daily-tools-tw。
+
+### 2026-12-29 Codex 手機版 UX 認領
+- feature/mobile-navigation 從 develop a60b512 開始。負責全站回頂、手機導覽與窄版驗收，獨立於 D1 分支。
+- 471 個 Sitemap 頁面共用入口載入 site-nav.js/css。回頂按鈕依捲動距離顯示，輸入中隱藏，支援減少動畫與鍵盤。調整觸控區、語言選單，繁中英日長目錄收合且搜尋時保留符合分類。
+- Chrome 模擬 320/390/768/1280、8 語系、手機頁尾 320–430 通過，未測實機 Safari。scripts/mobile-nav-qa.cjs、audit-site、check-privacy、diff --check 通過。尚未發 PR 或部署。與 D1 分支合併時交接檔需保留兩段。
