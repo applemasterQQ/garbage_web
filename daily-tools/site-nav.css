@@ -34,7 +34,7 @@
     align-items: center;
   }
   header nav .locale-list > div > a { display:flex }
-  header nav .locale-list summary { gap:4px }
+  header nav .locale-list summary { display:block; max-width:100%; line-height:26px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   header nav .locale-list > div { overscroll-behavior: contain }
   .catalog-links > a[hidden] { display:none !important }
   .catalog-links .gt-more {
