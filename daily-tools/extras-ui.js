@@ -1,33 +1,75 @@
 
 const cfg=JSON.parse(document.querySelector('#tool-config').textContent),form=document.querySelector('#tool-form'),out=document.querySelector('#tool-results'),status=document.querySelector('#tool-status'),L=cfg.labels;
 const lang=cfg.lang,locale=cfg.locale||(['zh-TW','en','ja-JP','es','pt-BR'][lang]||'en'),number=new Intl.NumberFormat(locale,{maximumFractionDigits:6}),storeKey='gt_tool_'+cfg.id+'_'+locale;
+const paymentFormat=new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2});
 const money=new Intl.NumberFormat(locale,{style:'currency',currency:cfg.currency||'USD',maximumFractionDigits:2});
 
 
-function show(values){out.replaceChildren();for(let [key,value] of Object.entries(values)){let row=document.createElement('span'),strong=document.createElement('strong');row.append(L[key]||key);strong.textContent=typeof value==='number'?(['roc','ad'].includes(key)?String(value):(cfg.currencyKeys||[]).includes(key)?money.format(value):number.format(value)):value;row.append(strong);out.append(row)}}
+function show(values){out.replaceChildren();for(let [key,value] of Object.entries(values)){let row=document.createElement('span'),strong=document.createElement('strong');row.append(L[key]||key);strong.textContent=typeof value==='number'?(['roc','ad'].includes(key)?String(value):(cfg.currencyKeys||[]).includes(key)?money.format(value):cfg.id==='car-loan'&&lang===1&&['monthlyPay','totalInterest','totalPay','loanAmount'].includes(key)?paymentFormat.format(value):number.format(value)):value;row.append(strong);out.append(row)}}
 function dateAt(offset){const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function addField(field){let [key,val,min,max,step,opts]=field;let label=document.createElement('label');label.append(L[key]||key);let el;
 if(opts){el=document.createElement('select');opts.forEach((o,i)=>{let opt=document.createElement('option');opt.value=i;opt.textContent=L[o]||o;opt.defaultSelected=i===val;el.append(opt)});el.value=val}
 else {el=document.createElement('input');el.required=true;if(val==='today'||val==='week'){el.type='date';let d=dateAt(val==='week'?7:0);el.defaultValue=d;el.value=d}else{el.type='number';el.inputMode='decimal';el.min=min;el.max=max;el.step=step||'any';el.defaultValue=val;el.value=val}}
 el.name=key;label.append(el);form.append(label)}
-function numeric(){if(!form.checkValidity()){out.replaceChildren();status.textContent=L.invalid;return}
-try{let vals=[...form.querySelectorAll('input,select')].map(el=>el.type==='date'?el.value:Number(el.value));let result=calculate(cfg.id,vals);if(Object.values(result).some(v=>typeof v==='number'&&!Number.isFinite(v)))throw Error();show(result);status.textContent=''}catch(e){out.replaceChildren();status.textContent=L.invalid}}
+function prepareEra(){
+ const {year,direction,era}=form.elements
+ const reverse=direction.value==='1'
+ era.closest('label').hidden=!reverse
+ era.disabled=!reverse
+ year.min=reverse?1:1926
+ year.max=reverse?[82,31,64][era.selectedIndex]:2100
+}
+function displayEra(result,reverse,selected){
+ const y=result.ad
+ const dates={
+  1926:'昭和元年（12月25日から。大正末期の日付は原本を確認）',
+  1989:'1月7日まで昭和64年、1月8日から平成元年',
+  2019:'4月30日まで平成31年、5月1日から令和元年'
+ }
+ const index=reverse?selected:y>=2019?0:y>=1989?1:2
+ const label=['令和','平成','昭和'][index]+(result.eraYear===1?'元':result.eraYear)+'年'
+ const boundary=dates[y]
+ result.eraYear=boundary&&!reverse?boundary:label+(boundary?'（'+boundary+'）':'')
+}
+function numeric(){
+ const jp=cfg.id==='jp-era'&&lang===2
+ if(jp)prepareEra()
+ if(!form.checkValidity()){out.replaceChildren();status.textContent=jp?'年を'+form.elements.year.min+'～'+form.elements.year.max+'の整数で入力してください。':L.invalid;return}
+try{let vals=[...form.querySelectorAll('input,select')].map(el=>el.type==='date'?el.value:Number(el.value));let result=calculate(cfg.id,vals);if(jp)displayEra(result,vals[1]===1,vals[2]);if(Object.values(result).some(v=>typeof v==='number'&&!Number.isFinite(v)))throw Error();show(result);status.textContent=''}catch(e){out.replaceChildren();status.textContent=L.invalid}}
 function button(label,fn,type='button'){let b=document.createElement('button');b.type=type;b.textContent=label;b.onclick=fn;return b}
 if(cfg.id==='kana-converter'||cfg.id==='text-counter'||cfg.id==='number-to-chinese'||cfg.id==='full-half-width'){
  let label=document.createElement('label');label.append(L.input);let input=document.createElement('textarea');input.rows=cfg.id==='number-to-chinese'?2:5;input.maxLength=20000;input.placeholder=cfg.id==='kana-converter'?'你好 / coffee / konnichiwa':cfg.id==='number-to-chinese'?'123456':'';label.append(input);
  let mode;if(cfg.id==='kana-converter'||cfg.id==='full-half-width'){let ml=document.createElement('label');ml.append(L.mode);mode=document.createElement('select');let opts=cfg.id==='kana-converter'?['dictionary','romaji','kana']:['toHalf','toFull'];for(let k of opts){let op=document.createElement('option');op.value=k;op.textContent=L[k];mode.append(op)}ml.append(mode);form.append(ml)}
  form.append(label);let actions=document.createElement('div');actions.className='extra-actions';form.append(actions);
  function update(){let s=input.value;if(cfg.id==='text-counter'){show(countText(s));status.textContent='';return}
- if(cfg.id==='number-to-chinese'){let res=s.trim()?toChineseCurrency(lang===0?s.trim().replace(/^(?:NT\$|新台幣|新臺幣)\s*/i,'').replace(/\s*元$/,''):s):'';show({chineseAmount:res||'-'});status.textContent=s.trim()&&!res?L.invalid:'';return}
+ if(cfg.id==='number-to-chinese'){let res=s.trim()?toChineseCurrency(lang===0?s.trim().replace(/^(?:NT\$|新台幣|新臺幣)\s*/i,'').replace(/\s*元$/,''):s):'';const invalid=s.trim()&&!res
+ if(invalid)out.replaceChildren()
+ else show({chineseAmount:res||'-'})
+ status.textContent=invalid?L.invalid:''
+ if(lang===0&&invalid&&/[.．]/.test(s)){
+   status.textContent='這裡只轉整數。例：12.35 元含 3 角 5 分，請保留小數。'
+   const link=document.createElement('a')
+   link.href='/amount'
+   link.textContent='改用元角分換算（需重新輸入）'
+   status.append(' ',link)
+ }
+ return}
  if(cfg.id==='full-half-width'){show({converted:toFullHalf(s,mode.value)});status.textContent='';return}
  let result=mode.value==='dictionary'?dictionaryConvert(s,kanaDictionary):mode.value==='romaji'?romaji(s):{out:hira(s),unknown:[...new Set([...s.normalize('NFKC')].filter(c=>/[\p{L}]/u.test(c)&&!/[ぁ-ゖァ-ヺー]/u.test(c)))]};
  const approx=window.twNameKana?.(s)
  if(approx&&mode.value==='dictionary'&&!Object.hasOwn(kanaDictionary,s.trim())){result={out:input.dataset.reading||approx,unknown:[]}}
- show({hira:hira(result.out),kata:kata(result.out)});status.textContent=result.unknown.length?L.unknown+' · '+result.unknown.join(' '):''}
- if(mode){const ph=cfg.id==='kana-converter'?{dictionary:'你好 / coffee / 東京',romaji:'konnichiwa arigatou',kana:'こんにちは / カタカナ'}:{toHalf:'Ｈｅｌｌｏ　１２３！',toFull:'Hello 123!'};const setPh=()=>{input.placeholder=ph[mode.value]||''};setPh();mode.onchange=()=>{setPh();update()}};
+ show({hira:hira(result.out),kata:kata(result.out)});status.textContent=result.unknown.length?L.unknown+' · '+result.unknown.join(' '):''
+ if(lang===0&&result.unknown.length)status.append(mode.value==='dictionary'?'。姓名讀音請先向本人確認，再用羅馬字或直接輸入假名。':mode.value==='kana'?'。這個模式只轉假名，英文字母請選羅馬字。':'。請用羅馬字，例如 sakura。')
+ }
+ if(mode){const ph=cfg.id==='kana-converter'?{dictionary:'你好 / coffee / 東京',romaji:'konnichiwa arigatou',kana:'こんにちは / カタカナ'}:{toHalf:'Ｈｅｌｌｏ　１２３！',toFull:'Hello 123!'};const setPh=()=>{input.placeholder=ph[mode.value]||''
+ const note=document.getElementById('kana-choice')
+ if(note){
+   input.setAttribute('aria-describedby',note.id)
+   note.textContent={dictionary:'查詞可輸入「東京」。中文姓名僅提供近似音，請確認實際讀音。',romaji:'知道讀音就輸入羅馬字，例如 sakura → さくら／サクラ。',kana:'已有假名就直接轉換，例如 サクラ → さくら。'}[mode.value]
+ }};setPh();mode.onchange=()=>{setPh();update()}};
  actions.append(button(L.example,()=>{input.value=cfg.id==='text-counter'?'Hello world\n你好世界':cfg.id==='number-to-chinese'?'128500':cfg.id==='full-half-width'?(mode.value==='toHalf'?'Ｈｅｌｌｏ　Ｗｏｒｌｄ　１２３！':'Hello World 123!'):mode.value==='dictionary'?'你好 coffee 東京':mode.value==='romaji'?'konnichiwa arigatou':'こんにちは カタカナ';update()}));
  if(cfg.id==='kana-converter'){for(let k of ['hira','kata'])actions.append(button(L[k]+' · '+L.copy,async()=>{let val=out.querySelectorAll('strong')[k==='hira'?0:1]?.textContent||'';try{await navigator.clipboard.writeText(val);status.textContent=L.copied}catch{status.textContent=L.copyFail}}))}
- else if(cfg.id!=='text-counter'){actions.append(button(L.copy,async()=>{let val=out.querySelector('strong')?.textContent||'';if(cfg.id==='number-to-chinese'&&(!val||val==='-')){status.textContent=L.invalid;return}try{await navigator.clipboard.writeText(val);status.textContent=L.copied}catch{status.textContent=L.copyFail}}))}
+ else if(cfg.id!=='text-counter'){actions.append(button(L.copy,async()=>{let val=out.querySelector('strong')?.textContent||'';if(cfg.id==='number-to-chinese'&&(!val||val==='-')){if(!status.textContent)status.textContent=L.invalid;return}try{await navigator.clipboard.writeText(val);status.textContent=L.copied}catch{status.textContent=L.copyFail}}))}
   input.oninput=e=>{update();if(e.isTrusted&&input.value.trim())window.gtMetric?.(status.textContent?'tool_error':'tool_complete')};form.onsubmit=e=>e.preventDefault();update()
  }
 else if(cfg.id==='random-picker'||cfg.id==='meal-picker'){
@@ -51,6 +93,18 @@ else if(cfg.id==='random-picker'||cfg.id==='meal-picker'){
   acts.append(button(L.share||['分享連結','Share link','共有リンク'][lang]||'Share link',async()=>{if(!confirm(['分享網址會包含所有欄位數值，確定要複製嗎？','Copy a link containing all entered values?','入力値を含むリンクをコピーしますか？'][lang]||'Copy a link containing all entered values?'))return;let v=[...form.querySelectorAll('input,select')].map(el=>el.value);let u=location.origin+location.pathname+'#gt='+encodeURIComponent(JSON.stringify(v));try{await navigator.clipboard.writeText(u);status.textContent=L.copied||'OK'}catch{status.textContent=u}}));
  acts.append(button(L.reset,()=>{try{localStorage.removeItem(storeKey)}catch{};if(location.search||location.hash.startsWith('#gt='))history.replaceState(null,'',location.pathname);setTimeout(numeric,0)},'reset'));
  form.append(acts);
+ if(cfg.id==='jp-era'&&lang===2){
+   const {year,direction,era}=form.elements
+   direction.addEventListener('input',()=>{
+     if(!year.value||!year.validity.valid)return
+     const n=year.valueAsNumber
+     if(direction.value==='1'){
+       if([1926,1989,2019].includes(n)){year.value='';return}
+       era.value=n>=2019?'0':n>=1989?'1':'2'
+       year.value=n-[2019,1989,1926][era.selectedIndex]+1
+     }else year.value=n+[2019,1989,1926][era.selectedIndex]-1
+   })
+ }
  form.oninput=()=>{numeric();window.gtMetric?.(status.textContent?'tool_error':'tool_complete')};form.onsubmit=e=>e.preventDefault();numeric();
 
 }
