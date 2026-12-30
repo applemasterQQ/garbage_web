@@ -314,3 +314,19 @@ git diff --check
 - 工作與範圍　補齊 daily-tools/{en,ja}/extras/nhi-premium.html（勞動部 2027 新制）、daily-tools/{,en/,ja/}extras/au-gst.html（ATO）、daily-tools/{,en/,ja/}extras/uk-vat.html（GOV.UK），皆附 rel="noopener"。
 - 檢查結果　重新盤點 51 頁官方參考連結，缺漏歸零；git diff --check 通過。
 - 下一步　待使用者推送至 origin/feature/daily-tools-tw。
+
+
+### 2026-12-29 Codex 手機版 UX 認領
+- feature/mobile-navigation 從 develop a60b512 開始。負責全站回頂、手機導覽與窄版驗收，獨立於 D1 分支。
+- 471 個 Sitemap 頁面共用入口載入 site-nav.js/css。回頂按鈕依捲動距離顯示，輸入中隱藏，支援減少動畫與鍵盤。調整觸控區、語言選單，繁中英日長目錄收合且搜尋時保留符合分類。
+- Chrome 模擬 320/390/768/1280、8 語系、手機頁尾 320–430 通過，未測實機 Safari。scripts/mobile-nav-qa.cjs、audit-site、check-privacy、diff --check 通過。尚未發 PR 或部署。與 D1 分支合併時交接檔需保留兩段。
+
+### 2026-12-29 Codex 深耕 D1 認領
+- feature/seo-depth-14d 基於 develop a60b512。和曆、國字、假名與共用 extras 介面，另查 GA4 缺列。勿重複修改。
+- D1 已實作，未發布。和曆雙向欄位及改元邊界、角分改道及假名模式說明。補充字元按完整 Unicode 字元判斷。
+- scripts/depth-qa.cjs 在 Chrome 320/390/1280 驗過三頁、同意前後及私密頁。正式 GA4 收件仍未知。公式測試與站檢通過，待同庫 feature → develop → main 審核。
+
+
+### 2026-12-29 GEO 頁面整合
+- PR 17 與 18 已進 develop。此分支整合 D1、固定工具內容與驗證。
+- 固定 20 頁追加在地案例，另調整首頁工具連結和圖片、PDF 標題。手機操作、GA4 及引用紀錄由本機共用交接追蹤。
