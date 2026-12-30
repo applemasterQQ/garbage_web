@@ -43,10 +43,11 @@ if(cfg.id==='kana-converter'||cfg.id==='text-counter'||cfg.id==='number-to-chine
  form.append(label);let actions=document.createElement('div');actions.className='extra-actions';form.append(actions);
  function update(){let s=input.value;if(cfg.id==='text-counter'){show(countText(s));status.textContent='';return}
  if(cfg.id==='number-to-chinese'){let res=s.trim()?toChineseCurrency(lang===0?s.trim().replace(/^(?:NT\$|新台幣|新臺幣)\s*/i,'').replace(/\s*元$/,''):s):'';const invalid=s.trim()&&!res
- if(invalid)out.replaceChildren()
+ const decimalError = lang===0 && invalid && /[.．]/.test(s)
+ if(decimalError)out.replaceChildren()
  else show({chineseAmount:res||'-'})
  status.textContent=invalid?L.invalid:''
- if(lang===0&&invalid&&/[.．]/.test(s)){
+ if(decimalError){
    status.textContent='這裡只轉整數。例：12.35 元含 3 角 5 分，請保留小數。'
    const link=document.createElement('a')
    link.href='/amount'
