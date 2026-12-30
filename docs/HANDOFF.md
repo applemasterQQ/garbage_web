@@ -319,3 +319,10 @@ git diff --check
 - feature/mobile-navigation 從 develop a60b512 開始。負責全站回頂、手機導覽與窄版驗收，獨立於 D1 分支。
 - 471 個 Sitemap 頁面共用入口載入 site-nav.js/css。回頂按鈕依捲動距離顯示，輸入中隱藏，支援減少動畫與鍵盤。調整觸控區、語言選單，繁中英日長目錄收合且搜尋時保留符合分類。
 - Chrome 模擬 320/390/768/1280、8 語系、手機頁尾 320–430 通過，未測實機 Safari。scripts/mobile-nav-qa.cjs、audit-site、check-privacy、diff --check 通過。尚未發 PR 或部署。與 D1 分支合併時交接檔需保留兩段。
+
+### 2026-12-30 08:32 台北時間 · Gemini · 完成
+
+- 記錄時版本 feature/bonus-title-and-points-links（基於 origin/develop @ 881bd8a）
+- 工作與範圍　從 origin/develop 隔離建立新分支（未動 feature/pending-local-20261227、未重複修改 Codex 認領之 D1/手機導覽分支）。修正 daily-tools/extras/jp-bonus-net.html 繁中頁誤用日文標題／描述／JSON-LD／H1／H2（解決與 ja/extras/jp-bonus-net.html 同標題問題）；另複查 /points 五個官方連結（SOGO 與 UNIQLO 為 HTTP 200；Uber Eats、foodpanda、麥當勞對自動化 HEAD 回傳 403 WAF 阻擋，保留原連結未誤改）。
+- 檢查結果　git diff --check 與 JSON-LD 檢查通過；本機無 node，未跑離線建置腳本。
+- 下一步　推送 feature/bonus-title-and-points-links 並由 PR → develop → main 審核合併。
