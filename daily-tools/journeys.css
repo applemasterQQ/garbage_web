@@ -1,0 +1,20 @@
+.path-home,.path-guide,.path-strip,.path-next,#my-shortcuts{margin:1.25rem 0;overflow-wrap:anywhere}
+.path-cards,.path-guide ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.path-guide ol{grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step;padding:0;list-style:none}
+.path-guide li{margin:0;counter-increment:step}
+.path-cards a,.path-guide li a{display:block;box-sizing:border-box;height:100%;border:1px solid #d2dfdb;border-radius:18px;padding:18px;background:#e4f7f0;color:#132642;text-decoration:none}
+.path-cards a:nth-child(2){background:#eaf0ff}.path-cards a:nth-child(3){background:#fff0d8}
+.path-cards strong,.path-guide li a:before{font-size:.85rem;color:#245956}
+.path-guide li a:before{content:"0" counter(step) " / 04";font-weight:700}
+.path-cards b,.path-guide b{display:block;margin:5px 0;font-size:1.15rem}
+.path-cards small,.path-guide small{display:block;line-height:1.55;font-size:.92rem;color:#425369}
+.path-cards a:hover,.path-guide li a:hover{border-color:#14736a}
+.path-strip,.path-next,#my-shortcuts:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.path-next{border-top:1px solid #b5c9c1;padding-top:16px}
+.path-strip a,.path-next a,#my-shortcuts a{padding:10px 14px;border-radius:14px;background:#e2f4ed;color:#104e44;font-weight:600;text-decoration:none;max-width:100%;box-sizing:border-box}
+#my-shortcuts a{font-size:.92rem}
+.path-guide{scroll-margin-top:5rem}
+@media(max-width:720px){.path-cards,.path-guide ol{grid-template-columns:1fr;gap:8px}.path-cards a,.path-guide li a{padding:13px 16px}.path-cards strong{float:right}.path-cards b{margin:0 0 4px;font-size:1rem}}
+@media(max-width:370px){.path-cards strong{float:none}}
+
+.path-home[hidden],.path-strip[hidden],#my-shortcuts[hidden],.catalog-links[hidden]{display:none!important}.gt-dark .path-guide li a:before{color:#a7efdb}
