@@ -356,3 +356,7 @@ git diff --check
 ### 2027-01-01 Codex 六週網站結構收斂優先
 - feature/sitemap-market-review 盤點語系與市場，實作可回復 Sitemap 排除和檢查。保留頁面與原網址。
 - [六週最高優先計畫](SEO_FOCUS_6W.md)。472 頁維持可達，僅暫停 44 個 loc，保留 428 筆及原圖片資訊，兩次重建與全站檢查通過。已抽測十頁首屏。下一步假名輸入與四情境首頁原型，暫緩新工具。
+
+### 2027-01-01 Codex 年度檢核
+- feature/annual-checks 認領 docs/ANNUAL_CHECKS.md，僅備忘及驗收規格，不調整費率或使用者資料。
+- [年度檢查表](ANNUAL_CHECKS.md) 已整理。現有公式測試及本機捷徑與退出測試通過。僅文件，不代表各年度全部費率已驗收，不變更首頁 P0。
