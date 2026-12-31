@@ -1,11 +1,17 @@
 const fs=require('fs'),vm=require('vm'),dir=process.argv[2]||require('path').join(__dirname,'..','daily-tools'),read=p=>fs.readFileSync(dir+'/'+p,'utf8'),files=fs.readdirSync(dir,{recursive:true,encoding:'utf8'}).map(p=>p.replaceAll('\\','/')),issues={},site='https://garbagetools.com',urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replace(site,'')),html=files.filter(p=>p!=='404.html'&&p.endsWith('.html')),pathToUrl=p=>'/'+p.replace(/(^|\/)index.html$/,'$1').replace(/\.html$/,''),index=new Map(html.map(p=>[pathToUrl(p),p])),refs=new Map(),graph=new Map(),cfgs=[],stats={},loads={}
 const issue=(id,...args)=>(issues[id]??=[]).push(args)
 for(let file of files.filter(x=>x.endsWith('.js')&&x!=='_worker.js'))try{new vm.Script(read(file))}catch(e){issue('js',file,e.message)}
+const pausedPaths=require('./sitemap-paused.json'),paused=new Set(pausedPaths)
+if(paused.size!==pausedPaths.length)issue('duplicatePause')
+for(const path of paused){
+ if(!index.has(path))issue('unknownPause',path)
+ if(urls.includes(path))issue('pausedInMap',path)
+}
 for(const s of urls)if(!index.has(s))issue('urlMissing',s)
 for(const file of html){
 const s=read(file),url=pathToUrl(file),all=(r)=>[...s.matchAll(r)].map(m=>m[1]),attr=(tag,a)=>tag?.match(new RegExp(a+'=["\\x27]([^"\\x27]*)'))?.[1]
 if((s.match(/<script\b[^>]*src="\/(?:en\/|ja\/)?gt-consent\.js"/g)||[]).length!==1)issue('analyticsConsent',file)
-if(!urls.includes(url))issue('notMap',file)
+if(!urls.includes(url)&&!paused.has(url))issue('notMap',file)
 let canon=attr(s.match(/<link [^>]*rel="canonical"[^>]*>/)?.[0],'href')
 if(canon!==site+url)issue('canonical',file,canon)
 if((s.match(/<h1\b/g)||[]).length!==1)issue('h1',file)
@@ -34,9 +40,9 @@ for(let tag of all(/(<(?:a|script|link|img)\b[^>]*>)/g)){
 }
 }
 const visited=new Set(),visit=u=>{if(visited.has(u))return;visited.add(u);for(let v of graph.get(u)||[])visit(v)};visit('/')
-for(let u of urls)if(!visited.has(u))issue('unreachable',u)
+for(let u of index.keys())if(!visited.has(u))issue('unreachable',u)
 for(let l of ['','en/','ja/','es/','pt/','id/','vi/','th/']){
-const main='/'+l,box=main+'toolbox',links=new Set(graph.get(box)),extra=urls.filter(u=>u.startsWith(main+'extras/'))
+const main='/'+l,box=main+'toolbox',links=new Set(graph.get(box)),extra=[...index.keys()].filter(u=>u.startsWith(main+'extras/'))
 stats[main]=[extra.length,extra.filter(u=>!links.has(u)).length];for(let u of extra)if(!links.has(u))issue('missingFromToolbox',u)}
 const c={console};vm.createContext(c);vm.runInContext(read('extras-engine.js'),c)
 for(let [f,x] of cfgs){
