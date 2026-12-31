@@ -55,6 +55,18 @@ function registerLive(id,item){
   const add=(p,t,s='')=>{const a=document.createElement(t);a.textContent=s;p.append(a);return a}
   function button(p,label,action){const a=add(p,'button',label);a.type='button';a.onclick=action;return a}
   if(item.mount){item.mount(root);return}
+  if(item.notice){
+    const refreshNotes=()=>{for(const note of root.querySelectorAll('[data-forecast]'))item.notice(note.parentElement,{name:note.dataset.forecast})}
+    document.addEventListener('visibilitychange',refreshNotes)
+    window.addEventListener('pageshow',refreshNotes)
+    function nextDay(){
+      const now=Date.now(),day=86400000
+      if(now<Date.parse('2027-01-04T00:00:00+08:00')){
+        setTimeout(()=>{refreshNotes();nextDay()},day-(now+28800000)%day)
+      }
+    }
+    nextDay()
+  }
   if(id==='hsinchu')root.before(card.querySelector('.refs'))
   const bar=add(root,'div');bar.className='controls'
   let data=[],near=null,limit=12,pinned=false
@@ -146,6 +158,7 @@ function registerLive(id,item){
       const el=add(list,'div');el.className='place'
       add(el,'strong',r.name+(Number.isFinite(distance(r))?' · 約 '+distance(r).toFixed(2)+' km':''))
       add(el,'p',r.detail)
+      item.notice?.(el,r)
       if(r.time)add(el,'p','來源時間 '+r.time)
       if(id!=='trucks'){
         const mark=button(el,pins.has(ref(r))?'取消收藏':'收藏到此裝置',()=>{
