@@ -78,6 +78,18 @@ registerLive('charging',{
  links:[['臺北市停車管理工程處','https://pma.gov.taipei/']]
 })
 registerLive('road',{
+ notice(el,{name}){
+   if(!['國道3號(草屯到霧峰系統) 北上','國道3號(霧峰系統到霧峰) 北上'].includes(name))return
+   const day=new Date(Date.now()+28800000).toISOString().slice(0,10)
+   el.querySelector('[data-forecast]')?.remove()
+   if(day<'2026-12-31'||day>'2027-01-03')return
+   const note=document.createElement('p'),link=document.createElement('a')
+   note.dataset.forecast=name
+   link.href='https://www.freeway.gov.tw/Upload/Html/20261110354/inf/jam.pdf'
+   link.textContent='高公局預測表（PDF）'
+   note.append('元旦壅塞預測｜國 3 草屯往霧峰北上，'+(day<'2027-01-03'?'2027/1/2 16–18 時、':'')+'1/3 15–19 時易壅塞。預測不代表即時車速，出發前請查 1968。',link)
+   el.append(note)
+ },
  title:'國道路段車速查詢',intro:'輸入國道名稱或交流道，對照方向、路段與更新時間。車速為路段估計值，請勿在開車時操作。',
  source:'https://data.gov.tw/dataset/37658',data:'/api/highway',
  parse:records=>records.map(({name,speed,time})=>({name,time,detail:join(status(time),speed!==''&&Number(speed)>=0?speed+' km/h':'暫無速度資料')})),
