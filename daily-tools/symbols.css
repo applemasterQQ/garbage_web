@@ -1,0 +1,22 @@
+.symbol-jump {color:#2349b6;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#symbols {scroll-margin-top:18px}
+#symbols [hidden] {display:none}
+#symbols button {min-height:44px;padding:7px 9px;line-height:1.4}
+.symbol-controls,.symbol-feedback {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.symbol-controls input {margin:0;flex:1 1 260px;line-height:1.5}
+.symbol-controls [role=group] {display:flex;gap:4px;background:#eef2f6;border-radius:14px;padding:4px;flex:1 0 195px;max-width:300px}
+.symbol-controls button {flex:1;background:transparent;border:0;font-weight:650;color:#304465}
+.symbol-controls button:hover {background:white;color:#15203d}
+.symbol-controls [aria-pressed=true] {background:#15203d;color:white}
+.symbol-feedback {color:#18594c;font-size:15px;min-height:48px;padding:6px 0}
+.symbol-feedback input {width:72px;text-align:center;font-size:20px;margin:0;padding:4px;user-select:all}
+.symbol-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}
+.symbol-grid button {display:grid;place-content:center;font-size:25px;gap:2px;background:#f7fafc;border-color:#dce2eb}
+.symbol-grid button span {font:14px/1.5 system-ui}
+.symbol-grid button:hover,.symbol-grid button:active {background:#d9faed;border-color:#267460;color:#133c37}
+@media(max-width:480px){
+  #symbols {padding:14px}
+  .symbol-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #symbols .symbol-grid button {padding:8px 0}
+  .symbol-controls [role=group] {max-width:none}
+}

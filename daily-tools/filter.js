@@ -49,6 +49,35 @@
     narrow.addEventListener('change',updateChips)
   }
   const home = document.querySelector('.path-home')
+  // Match common tasks in both directories, even when a tool lives only on the home page.
+  const tasks = [
+    [/(照片|圖片|相片|大頭照|圖檔).*(縮|壓|改大小|轉檔|kb|mb)|壓縮(圖片|照片)|^\d+(kb|mb)$/, '/extras/image-studio', '圖片壓縮與縮放 · 可設定每張容量上限'],
+    [/pdf.*(合併|合成|拆|分割|擷取)|(?:合併|合成|拆分|分割|擷取).*pdf/, '/extras/pdf-studio', 'PDF 合併與頁面擷取'],
+    [/(姓名|名字|日文|中文|漢字).*(假名|片仮名|カナ)|片假名|平假名/, '/extras/kana-converter', '日文假名轉換 · 姓名讀音請再確認'],
+    [/(吃什麼|吃甚麼|吃啥|吃哪|午餐|晚餐|早餐|下午茶)/, '/extras/meal-picker', '今天吃什麼 · 隨機選餐'],
+    [/(抽一?個人|抽[一1]人|抽籤|抽獎|隨機點名|隨機選人)/, '/extras/random-picker', '隨機抽籤 · 貼上名單抽一人'],
+    [/^(?:我想|我要|幫我)?(?:算算?|試算|計算)?(?:房貸|房屋貸款)(?:月付金?|每月還款|怎麼算|試算|計算機)?$/, '/mortgage', '房貸攤還 · 每月還款與貸款餘額'],
+    [/(勾勾|打勾|打鉤|對號|特殊符號|複製符號|^符號$|[✓✔☑])/, '/extras/text-counter#symbols', '特殊符號 · 複製或插入文字']
+  ]
+  let quick
+  if (document.documentElement?.lang?.startsWith('zh') && empty) {
+    quick = document.createElement('div')
+    quick.className = 'catalog-grid'
+    quick.hidden = true
+    search.closest('.hero').after(quick)
+    const clear = document.createElement('button')
+    clear.type = 'button'
+    clear.className = 'gt-more'
+    clear.textContent = '清除搜尋'
+    clear.onclick = () => {
+      search.value = ''
+      selected = 0
+      search.dispatchEvent(new Event('input', {bubbles:true}))
+      search.focus()
+    }
+    empty.textContent = '找不到工具。試試「房貸」、「合併 PDF」或「打勾」。 '
+    empty.append(clear)
+  }
   let selected = 0
   function filter() {
     updateChips()
@@ -60,12 +89,25 @@
     }
     const words = input.split(/\s+/)
     let found = false
+    const phrase = input.replace(/\s+/g,'').replace(/[?!。]+$/, '')
+    const task = quick && input && !selected && tasks.find(([pattern]) => pattern.test(phrase))
+    if (quick) {
+      quick.hidden = !task
+      quick.replaceChildren()
+      if (task) {
+        const link = document.createElement('a')
+        link.href = task[1]
+        link.textContent = task[2]
+        quick.append(link)
+        found = true
+      }
+    }
     function match(card) {
       if (!index.has(card)) {
         const slug = card.pathname.split('/').pop().replace(/^guide-/, '')
         index.set(card, normalize([card.textContent, slug, slug.replaceAll('-', ' '), keywords[slug] || '', hints[slug] || ''].join(' ')))
       }
-      card.hidden = !words.every(word => index.get(card).includes(word))
+      card.hidden = !!(task && card.pathname === task[1].split('#')[0]) || !words.every(word => index.get(card).includes(word))
       return !card.hidden
     }
     for (const group of groups) {
