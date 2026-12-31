@@ -103,7 +103,11 @@ for(const id of byId.keys()) if(!seen.has(id))throw Error('Orphan tool: '+id)
 const xml=read('sitemap.xml')
 const routes=new Set(fs.readdirSync(root,{recursive:true}).filter(p=>p!=='404.html'&&p.endsWith('.html')).map(p=>
   'https://garbagetools.com/'+p.replaceAll('\\','/').replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')))
-const kept=xml.replace(/<url>.*?<\/url>/gs,block=>routes.delete(block.match(/<loc>([^<]+)<\/loc>/)[1])?block:'')
+// Submission policy only. Keep every page in the catalogue, search and language navigation.
+for (const path of require('./sitemap-paused.json')) {
+  if (!routes.delete('https://garbagetools.com'+path)) throw Error('Unknown or duplicate sitemap pause: '+path)
+}
+const kept=xml.replace(/(?:\r?\n[ \t]*)?<url>.*?<\/url>/gs,block=>routes.delete(block.match(/<loc>([^<]+)<\/loc>/)[1])?block:'')
 const added=[...routes].sort().map(url=>'<url><loc>'+url+'</loc></url>').join('')
 write('sitemap.xml',kept.replace('</urlset>',added+'</urlset>'))
 live.finish(root)
