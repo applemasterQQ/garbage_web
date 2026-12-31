@@ -12,7 +12,11 @@ const examples = [
   ['今天吃什麼', '/extras/meal-picker'],
   ['抽一個人', '/extras/random-picker'],
   ['算房貸', '/mortgage'],
-  ['勾勾', '/extras/text-counter#symbols']
+  ['勾勾', '/extras/text-counter#symbols'],
+  ['加油顏文字', '/extras/text-counter#symbols-faces'],
+  ['Emoji', '/extras/text-counter#symbols-emoji'],
+  ['愛心符號', '/extras/text-counter#symbols-hearts'],
+  ['箭頭', '/extras/text-counter#symbols-arrows']
 ]
 
 // Serve the worktree only. Do not send searches to production or analytics.
