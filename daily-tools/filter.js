@@ -57,6 +57,10 @@
     [/(吃什麼|吃甚麼|吃啥|吃哪|午餐|晚餐|早餐|下午茶)/, '/extras/meal-picker', '今天吃什麼 · 隨機選餐'],
     [/(抽一?個人|抽[一1]人|抽籤|抽獎|隨機點名|隨機選人)/, '/extras/random-picker', '隨機抽籤 · 貼上名單抽一人'],
     [/^(?:我想|我要|幫我)?(?:算算?|試算|計算)?(?:房貸|房屋貸款)(?:月付金?|每月還款|怎麼算|試算|計算機)?$/, '/mortgage', '房貸攤還 · 每月還款與貸款餘額'],
+    [/(顏文字|顔文字|可愛表情|kaomoji)/, '/extras/text-counter#symbols-faces', '顏文字 · 挑選適合的表情'],
+    [/(emoji|絵文字|表情符號|👍|👨‍👩‍👧‍👦)/, '/extras/text-counter#symbols-emoji', 'Emoji · 複製完整表情'],
+    [/(愛心|心形|heart|[♡♥❤])/, '/extras/text-counter#symbols-hearts', '愛心符號 · 複製或插入文字'],
+    [/(箭頭|矢印|arrow|[←↑→↓])/, '/extras/text-counter#symbols-arrows', '箭頭符號 · 複製或插入文字'],
     [/(勾勾|打勾|打鉤|對號|特殊符號|複製符號|^符號$|[✓✔☑])/, '/extras/text-counter#symbols', '特殊符號 · 複製或插入文字']
   ]
   let quick
