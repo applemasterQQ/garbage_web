@@ -10,7 +10,12 @@ function dateAt(offset){const d=new Date();d.setDate(d.getDate()+offset);return 
 function addField(field){let [key,val,min,max,step,opts]=field;let label=document.createElement('label');label.append(L[key]||key);let el;
 if(opts){el=document.createElement('select');opts.forEach((o,i)=>{let opt=document.createElement('option');opt.value=i;opt.textContent=L[o]||o;opt.defaultSelected=i===val;el.append(opt)});el.value=val}
 else {el=document.createElement('input');el.required=true;if(val==='today'||val==='week'){el.type='date';let d=dateAt(val==='week'?7:0);el.defaultValue=d;el.value=d}else{el.type='number';el.inputMode='decimal';el.min=min;el.max=max;el.step=step||'any';el.defaultValue=val;el.value=val}}
-el.name=key;label.append(el);form.append(label)}
+el.name=key;label.append(el);form.append(label)
+if(key==='extraFees'&&cfg.id==='jp-moving-cost'&&cfg.lang===2){
+ const help=document.getElementById('rent-help')
+ if(help){el.setAttribute('aria-describedby','rent-note');form.append(help)}
+}
+}
 function prepareEra(){
  const {year,direction,era}=form.elements
  const reverse=direction.value==='1'
