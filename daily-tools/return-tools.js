@@ -64,6 +64,11 @@
  status.textContent='iPhone 請用 Safari 的「分享 → 加入主畫面」。其他瀏覽器請從選單選「安裝應用程式」或「加到主畫面」。使用工具需網路連線。'
  })
  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)add.remove()
+ const privacy=document.getElementById('gt-privacy')
+ if(privacy)button(actions,'流量分析設定',()=>{
+   privacy.scrollIntoView({block:'center'})
+   privacy.querySelector('button')?.focus({preventScroll:true})
+ })
  const toggle=node(bar,'label'),check=node(toggle,'input');check.type='checkbox';toggle.append(' 在這台裝置記住最近 10 個頁面')
  node(bar,'p','收藏與瀏覽紀錄只存本站頁名與路徑，不含網址參數或表單內容。關閉紀錄即清除。')
  const groups=node(bar,'div');groups.className='gt-groups'
@@ -74,6 +79,21 @@
  mode.textContent=html.classList.contains('gt-dark')?'淺色模式':'深色模式'
  const saved=list(favorites)
  for(const {item,b} of stars){const has=saved.some(v=>v.url===item.url);b.textContent=has?'★ 已收藏':item===page?'☆ 收藏本頁':'☆ 收藏工具';b.setAttribute('aria-pressed',String(has))}
+ const shortcuts=document.getElementById('my-shortcuts')
+ if(shortcuts){
+   const seen=new Set(['/'])
+   shortcuts.replaceChildren()
+   for(const [items,title] of [[saved,'★ 收藏'],[check.checked?list(history):[],'最近']]){
+     let count=0
+     for(const v of items){
+       if(seen.has(v.url))continue
+       seen.add(v.url)
+       node(shortcuts,'a',title+' · '+v.name).href=v.url
+       if(++count===3)break
+     }
+   }
+   shortcuts.hidden=!shortcuts.childElementCount
+ }
  groups.replaceChildren()
  for(const [k,name] of [[favorites,'我的收藏'],[history,'近期瀏覽']]){
  if(k===history&&!check.checked)continue
@@ -94,6 +114,7 @@
  if(read(rec)!==true){save('gt_recent',null);save(history,null)}
  remember();paint()
  window.addEventListener('storage',paint)
+ window.addEventListener('pageshow',paint)
  }
  if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true})
 })()

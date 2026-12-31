@@ -107,3 +107,41 @@ const kept=xml.replace(/<url>.*?<\/url>/gs,block=>routes.delete(block.match(/<lo
 const added=[...routes].sort().map(url=>'<url><loc>'+url+'</loc></url>').join('')
 write('sitemap.xml',kept.replace('</urlset>',added+'</urlset>'))
 live.finish(root)
+// One source for the homepage, directory, guides and next steps.
+const journeys = [
+ ['flight','日本旅行','從訂房到退稅','護照姓名、行李與分帳，照旅行順序準備。',[
+ ['extras/kana-converter','訂房姓名轉片假名','確認欄位要求的是拼音還是假名'],
+ ['extras/luggage-allowance','換算行李重量與尺寸','拿機票上的限額對照行李秤'],
+ ['extras/tax-refund','估算日本退稅','依收據分開輸入 8% 與 10% 金額'],
+ ['extras/currency-split','換算台幣並分帳','依實際入帳金額和旅伴結算']]],
+ ['commute','交通出行','通勤與返鄉','比較月票、看改點，再查出發當天的路況。',[
+ ['extras/tpass-compare','比較 TPASS 與單程票','用轉乘優惠後的實付金額比較'],
+ ['extras/spring-rail','查春節訂票日','先選去程與回程日期'],
+ ['blog/thsr-2027','看 2027 高鐵改點','對照新班表與五次增班時程'],
+ ['live/traffic','查路況與停車','出門前確認路段方向與更新時間']]],
+ ['money','買房理財','從頭款到月付','算存款進度，對照不同貸款的月付變化。',[
+ ['extras/savings-target','試算頭期款存多久','輸入存款目標和每月可存金額'],
+ ['mortgage','算一般房貸','先確認貸款本金、年限和利率'],
+ ['extras/qingan','比較新青安月付','依撥貸日查看補貼退場前後的差額'],
+ ['extras/mortgage-grace','比較寬限期','核對開始還本後的每月負擔']]]
+]
+function journeyBlock(file,body,anchor){
+ let s=read(file).replace(/<!--journey-->[\s\S]*?<!--journey-end-->/g,'')
+ if(!s.includes(anchor))throw Error(file+' template changed')
+ const css='<link rel="stylesheet" href="/journeys.css">'
+ if(!s.includes(css))s=s.replace('</head>',css+'</head>')
+ write(file,s.replace(anchor,()=> '<!--journey-->'+body+'<!--journey-end-->'+anchor))
+}
+const homeCards=journeys.map(([id,label,title,desc])=>'<a href="/kits/'+id+'#journey-guide"><strong>'+label+' ↗</strong><b>'+title+'</b><small>'+desc+'</small></a>').join('')
+journeyBlock('index.html','<div class="path-home"><div id="my-shortcuts" hidden></div><h2>今天想完成什麼？</h2><div class="path-cards">'+homeCards+'</div></div>','<section class="gt-picks">')
+journeyBlock('toolbox.html','<div class="path-strip"><strong>按情境找</strong>'+journeys.map(([id,label])=>link('/kits/'+id+'#journey-guide',label)).join('')+'</div>','<div class="catalog-links">')
+for(const [id,label,title,desc,steps] of journeys){
+ const hub='/kits/'+id+'#journey-guide'
+ const cards=steps.map(([url,name,hint])=>'<li><a href="/'+url+'"><b>'+name+' →</b><small>'+hint+'</small></a></li>').join('')
+ journeyBlock('kits/'+id+'.html','<section class="path-guide" id="journey-guide"><h2>'+label+' · '+title+'</h2><ol>'+cards+'</ol><a href="#topics">查看本頁所有工具 ↓</a></section>','<div id="topics"')
+ steps.forEach(([url],i)=>{
+  const next=steps[i+1],prev=steps[i-1]
+  const related=next||prev
+  journeyBlock(url+'.html','<div class="path-next"><strong>'+label+'</strong>'+link('/'+related[0],(next?'下一步，':'回頭核對，')+related[1]+' →')+link(hub,'查看完整流程')+'</div>','</main>')
+ })
+}
