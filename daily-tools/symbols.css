@@ -20,3 +20,15 @@
   #symbols .symbol-grid button {padding:8px 0}
   .symbol-controls [role=group] {max-width:none}
 }
+.symbol-categories {display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#symbols .symbol-categories button {border-radius:24px;padding:6px 14px;font-size:15px}
+.symbol-categories button[aria-pressed=true] {background:#15203d;border-color:#15203d;color:white}
+.symbol-grid.symbol-wide {grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr))}
+.symbol-grid.symbol-wide button {font-size:19px}
+.symbol-feedback input[readonly] {width:100%;max-width:280px}
+@media(max-width:480px){
+  .symbol-categories {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #symbols .symbol-categories button {padding:5px 0}
+  .symbol-grid.symbol-wide {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .symbol-grid.symbol-wide button {font-size:clamp(15px,4.7vw,19px)}
+}
