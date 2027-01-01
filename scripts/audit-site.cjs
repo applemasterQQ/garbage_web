@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),dir=process.argv[2]||require('path').join(__dirname,'..','daily-tools'),read=p=>fs.readFileSync(dir+'/'+p,'utf8'),files=fs.readdirSync(dir,{recursive:true,encoding:'utf8'}).map(p=>p.replaceAll('\\','/')),issues={},site='https://garbagetools.com',urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replace(site,'')),html=files.filter(p=>p!=='404.html'&&p.endsWith('.html')),pathToUrl=p=>'/'+p.replace(/(^|\/)index.html$/,'$1').replace(/\.html$/,''),index=new Map(html.map(p=>[pathToUrl(p),p])),refs=new Map(),graph=new Map(),cfgs=[],stats={},loads={}
+const fs=require('fs'),vm=require('vm'),dir=process.argv[2]||require('path').join(__dirname,'..','daily-tools'),read=p=>fs.readFileSync(dir+'/'+p,'utf8'),files=fs.readdirSync(dir,{recursive:true,encoding:'utf8'}).map(p=>p.replaceAll('\\','/')),issues={},site='https://garbagetools.com',urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replace(site,'')),html=files.filter(p=>p!=='404.html'&&p.endsWith('.html')),pathToUrl=p=>'/'+p.replace(/(^|\/)index.html$/,'$1').replace(/\.html$/,''),index=new Map(html.map(p=>[pathToUrl(p),p])),cfgs=[],stats={}
 const issue=(id,...args)=>(issues[id]??=[]).push(args)
 for(let file of files.filter(x=>x.endsWith('.js')&&x!=='_worker.js'))try{new vm.Script(read(file))}catch(e){issue('js',file,e.message)}
 const pausedPaths=require('./sitemap-paused.json'),paused=new Set(pausedPaths)
@@ -25,22 +25,10 @@ const cfg=s.match(/id="tool-config">([^<]*)<\/script>/)?.[1]
 if(cfg)try{cfgs.push([file,JSON.parse(cfg)])}catch(e){issue('config',file)}
 for(let t of all(/<script type="application\/ld\+json">([^<]*)<\/script>/g))try{JSON.parse(t)}catch(e){issue('schema',file)}
 for(let t of all(/<script>([\s\S]*?)<\/script>/g))try{new vm.Script(t)}catch(e){issue('inlinejs',file,e.message)}
-const targets=graph.set(url,[]).get(url)
-for(let tag of all(/(<(?:a|script|link|img)\b[^>]*>)/g)){
- const val=attr(tag,'href')||attr(tag,'src')
- if(!val||/^(mailto|data|tel):/.test(val))continue
- const u=new URL(val,site+url)
- if(u.origin!==site)continue
- const page=index.get(u.pathname)
- if(!page&&!files.includes(u.pathname.slice(1)))issue('broken',file,val)
- if(page&&u.hash&&!read(page).includes('id="'+u.hash.slice(1)+'"'))issue('fragment',file,val)
- if(page&&tag.startsWith('<a ')&&url!==u.pathname){targets.push(u.pathname);refs.set(u.pathname,(refs.get(u.pathname)||0)+1)}
- if(tag.startsWith('<script'))loads[u.pathname]=(loads[u.pathname]||0)+1
- if(page&&tag.includes('hreflang')&&!read(page).includes('href="'+site+url+'"'))issue('lang',file,val)
 }
-}
-const visited=new Set(),visit=u=>{if(visited.has(u))return;visited.add(u);for(let v of graph.get(u)||[])visit(v)};visit('/')
-for(let u of index.keys())if(!visited.has(u))issue('unreachable',u)
+const {inspectLinks,assertLinkFixtures}=require('./static-links.cjs')
+assertLinkFixtures()
+const {graph,loads}=inspectLinks({site,index,files:files.filter(f=>fs.statSync(dir+"/"+f).isFile()),read,issue})
 for(let l of ['','en/','ja/','es/','pt/','id/','vi/','th/']){
 const main='/'+l,box=main+'toolbox',links=new Set(graph.get(box)),extra=[...index.keys()].filter(u=>u.startsWith(main+'extras/'))
 stats[main]=[extra.length,extra.filter(u=>!links.has(u)).length];for(let u of extra)if(!links.has(u))issue('missingFromToolbox',u)}
