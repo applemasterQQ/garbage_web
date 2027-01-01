@@ -410,3 +410,7 @@ git diff --check
 ### 2027-01-01 Codex GT024 靜態內鏈檢查
 - feature/gt024-link-audit 認領 scripts/audit-site.cjs 與獨立連結檢查、記憶體錯誤樣本，僅改 QA，不改網站內容或發布規則。
 - 靜態掃描與故意斷鏈、假片段、錯誤語系回鏈、不可達循環測試通過。獨立瀏覽器核對 472 頁，Sitemap 維持 428 筆。僅檢查靜態內鏈，動態互動仍由瀏覽器測試負責。回復可撤銷本批 QA 變更。
+
+### 2027-01-01 Codex GT025 公開發布紀錄格式
+- feature/gt025-release-record 認領 docs/RELEASE_LOG.md 與交接摘要。只記錄已部署且再驗的功能，不新增網站頁面。
+- 核對 #37、#51、#53 的 main 差異和既有操作測試。首頁、工具目錄、房貸、filter.js、mobile-entry.css、Sitemap 正式回應六份皆 200 且內容一致。GT025 僅規範與三筆正式紀錄，GT026 站內呈現留待後續，沒有新增索引頁。
