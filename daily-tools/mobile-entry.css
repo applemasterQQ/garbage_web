@@ -1,0 +1,16 @@
+/* Loaded only on the five calculator pages checked by entry-qa.cjs. */
+@media (max-width: 600px) {
+  body > header { padding-block: 7px; gap: 5px }
+  body > #gt-return { margin-block: 2px 6px }
+  body > #gt-return summary { min-height: 44px; padding-block: 8px }
+  body > main { padding: 0 }
+  main > .crumb { margin: 0 0 6px; padding-block: 0 }
+  main > h1 { margin: 4px 0 8px; text-wrap: balance; font-size: 23px; line-height: 1.32 }
+  main > h1 + p, main > h1 + p + p { font-size: 16px; line-height: 1.5; margin: 0 0 8px }
+  main > section:first-of-type, main > #example-form > section { margin-block-start: 12px; gap: 12px }
+  main :is(#qaform,#mortgage,#tool-form) { padding: 14px; gap: 10px; margin-block: 10px }
+  main :is(#qaform,#mortgage,#tool-form) > label { margin: 0; line-height: 1.45; min-width: 0 }
+  main :is(#qaform,#mortgage,#tool-form) :is(input,select) { min-width: 0; width: 100%; padding: 8px; min-height: 46px; font-size: 16px; margin-top: 4px }
+  main :is(#mortgage,#tool-form) > label { margin-bottom: 12px }
+  main :is(#qaform,#mortgage,#tool-form) button { min-height: 44px }
+}
