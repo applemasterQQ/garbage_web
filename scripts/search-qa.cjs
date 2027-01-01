@@ -55,7 +55,10 @@ async function check(browser, width) {
     await empty.getByRole('button', {name:'清除搜尋'}).click()
     assert.equal(await input.inputValue(), '', label)
     assert(await empty.isHidden(), label)
-    assert(await results.count() > 0, label + ' empty after reset')
+    if (pagePath === '/') {
+      assert.equal(await page.locator('.focus-tools a.card:visible').count(),16,label)
+      assert.equal(await results.count(),0,label + ' stale results')
+    } else assert(await results.count() > 0, label + ' empty after reset')
 
     for (const [query, target] of examples) {
       await input.fill(query)

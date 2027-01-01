@@ -160,11 +160,17 @@ async function run() {
     for (const locale of ['', 'en/', 'ja/', 'es/', 'pt/', 'th/', 'vi/', 'id/']) {
       await page.goto(origin + '/' + locale)
       const query = page.locator('.hero input[type=search]')
-      const result = page.locator('main a[href*="/extras/"]').first()
-      const slug = (await result.getAttribute('href')).split('/').pop()
+      const result = page.locator(locale ? 'main a[href*="/extras/"]' : '.focus-tools a.card[href*="/extras/"]').first()
+      const slug = (await result.getAttribute('href')).split(/[?#]/)[0].split('/').pop()
+      if(!locale) {
+        assert.equal(await page.locator('.focus-tools a.card:visible').count(),16)
+        assert.equal(await page.locator('.catalog-grid a').count(),0)
+      }
       await query.fill(slug)
-      await page.locator('main a[href$="/'+slug+'"]:visible').first().waitFor()
+      const scope = locale ? 'main' : '.catalog-grid'
+      await page.locator(scope+' a[href$="/'+slug+'"]:visible').first().waitFor()
       await query.clear()
+      if(!locale) assert.equal(await page.locator('.catalog-grid a').count(),0)
     }
     for (const locale of ['', 'en/']) {
       await page.goto(origin + '/' + locale)
