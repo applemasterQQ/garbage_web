@@ -3,9 +3,10 @@ function month(d,n){let [y,m,t]=d.split('-').map(Number);return iso(Date.UTC(y,m
 function age(a,b){if(b<a)throw '結束日期須在開始日期之後';let m=(+b.slice(0,4)-a.slice(0,4))*12+(+b.slice(5,7)-a.slice(5,7));if(month(a,m)>b)m--;return [Math.floor(m/12),m%12,diff(month(a,m),b)]}
 const units=[{'公尺':1,'公分':.01,'毫米':.001,'公里':1000,'英吋':.0254,'英尺':.3048,'英里':1609.344},{'公斤':1,'公克':.001,'毫克':.000001,'公噸':1000,'台斤':.6,'磅':.45359237,'盎司':.028349523125},{'平方公尺':1,'坪':1/.3025,'公頃':10000,'平方公里':1e6,'平方英尺':.09290304,'甲':2934/.3025},{'攝氏':1,'華氏':1,'克氏':1}];
 const tools=[
-['mortgage','房貸攤還','貸款（萬元）:800|年利率 %:2.2|年期:30:1:50:1|寬限年數:0:0:49:1|方式:本息平均,本金平均','寬限期只繳利息，包含在總年期內。按固定利率逐月試算，未計手續費與利率變動。',(a,b,c,d,e)=>{
-if(d>=c)throw '寬限期應短於貸款年期';let P=a*1e4,r=b/1200,n=(c-d)*12,k=r?P*r/(1-(1+r)**-n):P/n,B=P,T=0,rows=[]
-for(let i=1;i<=c*12;i++){let I=B*r,A=i<=d*12?0:i===c*12?B:e?P/n:k-I;B-=A;T+=I;rows.push([i,money(A+I),money(A),money(I),money(B)])}
+['mortgage','房貸攤還','貸款（萬元）:800|年利率 %:2.2|年期:30:1:50:1|寬限年數:0:0:49:1|方式:本息平均,本金平均','寬限期只繳利息，包含在總年期內。按固定利率逐月試算，未計手續費與利率變動。',(a,b,c,d,e,summary=false)=>{
+if(d>=c)throw '寬限期應短於貸款年期';let P=a*1e4,r=b/1200,n=(c-d)*12,B=P,T=0,first,rows=[]
+for(let i=1;i<=c*12;i++){let I=B*r,A=i<=d*12?0:i===c*12?B:e?P/n:!r?B/(c*12-i+1):B*r/Math.expm1((c*12-i+1)*Math.log1p(r));B-=A;T+=I;if(i===d*12+1)first=A+I;if(!summary)rows.push([i,money(A+I),money(A),money(I),money(B)])}
+if(summary)return [first,T]
 return [['攤還首月',rows[d*12][1]],['寬限期月付',d?money(P*r):'無'],['利息合計',money(T)],['總支出',money(P+T)],['期數 月付 本金 利息 餘額',rows]]}],
 ['compound','複利與定期投入','起始本金:100000|每月加碼:5000|年利率 %:5:-99:100|年期:10:1:100:1|複利頻率:每月,每季,每半年,每年','按名目年率和複利頻率折算等效月率，每月底投入。報酬率為假設值，未扣稅費。',(p,a,b,n,k)=>{let f=[12,4,2,1][k],r=(1+b/100/f)**(f/12),v=p,rows=[];for(let i=1;i<=12*n;i++){v=v*r+a;if(i%12===0)rows.push([i/12,money(p+i*a),money(v),money(v-p-i*a)])}return [['期末資產',money(v)],['累計本金',money(p+12*n*a)],['收益',money(v-p-12*n*a)],['年度 本金 資產 收益',rows]]}],
 ['stock','台股交易成本','買價:50:0.01|賣價:55:0.01|股數:1000:1:100000000:1|手續費倍率（六折填 0.6）:1:0:1|交易:一般股票,符合減稅的現股當沖,股票型 ETF|單筆最低費用:20|手續費率 %:0.1425:0:5','手續費按買賣兩邊分計。賣出稅率依選項為 0.3%、0.15%、0.1%。損平價未套用跳動單位及取整規則，以券商成交單為準。',(a,b,n,d,t,m,r)=>{let f=d*r/100,s=[.003,.0015,.001][t],fee=x=>Math.max(m,x*f),cost=a*n+fee(a*n),net=b*n*(1-s)-fee(b*n);return [['淨損益',money(net-cost)],['報酬率',fmt((net/cost-1)*100)+'%'],['損平價約',fmt(Math.max((cost+m)/(1-s),cost/(1-s-f))/n,4)],['買入支出',money(cost)],['賣出實收',money(net)],['買／賣手續費',money(fee(a*n))+'／'+money(fee(b*n))],['證交稅',money(b*n*s)]]}],
