@@ -1,1 +1,18 @@
 .extra-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#tool-form textarea{width:100%;font:inherit;padding:12px;border:1px solid #cbd4e0;border-radius:10px;resize:vertical}#tool-results strong{overflow-wrap:anywhere}#tool-status:empty{display:none}.extra-related{margin-top:20px}.extra-related a{color:#2349b6;text-decoration:underline}.toolbox-banner{margin:24px 0;padding:20px;border:1px solid #cbded3;background:#e1f5e9;border-radius:18px}.toolbox-banner a{font-weight:700;text-decoration:underline;color:#174e43}
+/* Keep mode and input together. The mode-specific help remains linked by aria-describedby. */
+@media (max-width: 700px) {
+  body:has(#kana-choice) header { padding-block: 8px; gap: 6px; }
+  body:has(#kana-choice) #gt-return:not([open]) { padding-block: 0; margin-block: 4px; }
+  main:has(#kana-choice) .crumb { padding-block: 6px; }
+  main:has(#kana-choice) h1 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 6px; }
+  main:has(#kana-choice) > p { margin-bottom: 0; line-height: 1.5; }
+  section:has(#kana-choice) { margin-top: 12px; }
+  #tool-form:has(#kana-choice) { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+  #tool-form:has(#kana-choice) > label { margin: 0; }
+  #tool-form:has(#kana-choice) textarea { display: block; height: 5.5em; min-height: 4em; line-height: 1.5; }
+  #tool-form:has(#kana-choice) .extra-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; }
+  #tool-form:has(#kana-choice) .extra-actions button:first-child { grid-column: 1 / -1; }
+  #tool-form:has(#kana-choice) .extra-actions button { margin: 0; padding: 9px; min-height: 44px; }
+  #tool-form > div:has(> #kana-choice) { order: 1; line-height: 1.5; }
+  #kana-choice { margin: 6px 0 0; }
+}

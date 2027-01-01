@@ -364,3 +364,29 @@ git diff --check
 ### 2027-01-01 Codex 首頁收斂
 - feature/home-focus 認領繁中首頁 4 個情境與 16 項精選，搜尋、生成器及回歸測試，保留完整工具目錄和多語入口。
 - 繁中首頁 336 → 37 個靜態連結，4 情境 16 工具，291 個搜尋項目。完整目錄增加常用計算機。獨立複核發現重建重複腳本，已修正並加入檢查。兩次生成一致、472 頁可達、428 sitemap、44 次搜尋、無 JS、收藏及隱私測試通過。若導覽異常，回復本批 PR 並重新驗收。
+
+### 2027-01-01 Codex PDF 預檢
+- 認領 extras/pdf-studio.html、js 與預檢回歸測試。
+- 合併前檢查順序、總頁數、重複檔與錯誤。Chrome 360px 實測輸出 3 頁順序、無效範圍、加密標記、清除與網站稽核通過。未測實機。待 PR 驗收。
+
+### 2027-01-01 Codex 照片目標容量
+- 認領 extras/image-studio.html、js 與快選回歸測試。
+- Chrome 360px，超過 1MB 照片 100、200 及 150 KB 快選／手動、實際位元組、透明與補白、無法達標阻擋及全站檢查通過。未測實機。待 PR 驗收。
+
+### 2027-01-01 Codex 假名輸入首屏
+- feature/mobile-kana 認領 daily-tools/extras.css 與 scripts/kana-mobile-qa.cjs。依六週計畫驗收假名文字框與其他九頁操作入口。
+- 繁中假名頁手機版收緊留白，先給模式與文字框，提示保留於操作之後。Chrome 360×800 文字框底 909 → 561 px。scripts/kana-mobile-qa.cjs 在 320×640、360×800、390×844、1280×900 驗十頁共 40 種首屏，無橫溢、輸入中心可觸。羅馬字轉片假名、模擬剪貼簿與訂房姓名跳轉均通過。audit-site 通過；尚未實機測 Safari，待主線整合 PR，未部署。
+
+### 2027-01-01 Codex 房貸比較
+- 認領 mortgage.html 年期比較、公式驗證與測試。
+- 另含 calc.js、term-check.js 與 scripts/term-check.cjs。依內政部 C1040 核對固定利率試算，無法規生效日。獨立複核發現極端值誤差，已沿用提前清償模組的穩定公式。獨立重測 320px、兩種攤還、零息、1e-15%、100%、寬限超限通過。公式測試及網站稽核通過。異常以 PR 回復本組。
+
+### 2027-01-01 Codex 情境連結
+- feature/kit-next 認領繁中 daily-tools/kits/commute、rent，extras/qingan、kana-converter 與情境導航驗證。
+- 實作由 scripts/build-catalog.cjs 產生，調整 scripts/journeys-qa.cjs，另含 toolbox、area、extras/rent-vs-buy、paint-flooring 與 ac-extra 的導覽。
+- 已補租屋四項選用指南與通勤選用說明，青安結果連租買比較及坪數，假名結果連行李及退稅。兩輪生成一致，audit-site 472 頁、428 筆 Sitemap，Chrome 320px journeys-qa 驗過 16 項目的地與 4 條結果連結，無重複推薦或個人查詢參數。尚未提交或發布，交由主代理整合複核。
+
+### 2027-01-01 Codex 文件工具使用情境
+- 認領繁中 extras/pdf-studio.html、image-studio.html 操作範例與可見功能標記。
+- 擴及 16 項首頁工具的 WebApplication 核對，補齊青安、一般房貸、坪數、加班費與清運查詢。只調整描述資料，不改費率、輸入或計算。
+- 同步假名及所得稅標記名稱、工具目錄與搜尋索引，build-catalog 保留清運標記。16 項名稱、網址、唯一性及功能入口檢查通過，無新增評價。兩輪重建差異一致，472 頁、428 Sitemap、搜尋、手機、房貸、照片和 PDF 測試通過。待發布後確認。
