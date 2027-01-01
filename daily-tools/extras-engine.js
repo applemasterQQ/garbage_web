@@ -49,7 +49,7 @@ function calculate(id,v){
  if(id==='gift-exchange'){let total=a*b+c,per=b?total/b:0;return {totalBudget:total,perPerson:per}}
  if(id==='year-end-bonus'){let wh=a>=b?a*0.05:0;return {withheld:wh,netBonus:a-wh}}
  if(id==='red-envelope'){let total=a*b+c*d;return {totalRed:total,bills1000:Math.floor(total/1000),bills100:Math.ceil((total%1000)/100)}}
- if(id==='cny-leave-planner'){let total=a+b;return {totalDaysOff:total,efficiency:b?total/b:total}}
+ if(id==='cny-leave-planner'){let total=a+b;return {totalDaysOff:total,efficiency:b?total/b:null}}
  if(id==='income-tax-tw'){let net=Math.max(0,a-b-c);let tax=net<=610000?net*0.05:net<=1380000?net*0.12-42700:net<=2770000?net*0.20-153100:net<=5190000?net*0.30-430100:net*0.40-949100;return {taxableIncome:net,estimatedTax:tax,effectiveRate:a?tax/a*100:0}}
  if(id==='dehumidifier-cost'){let kwh=(a*b*c)/1000;return {kwh,elecCost:kwh*d}}
  if(id==='bbq-calculator'){let meat=(a*300+b*150)/1000,total=a*c+b*d,people=a+b;return {meatKg:meat,totalCost:total,perPerson:people?total/people:0}}
