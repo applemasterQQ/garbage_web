@@ -56,7 +56,18 @@ console.log(stats,html.length,urls.length,cfgs.length);for(let [k,v]of Object.en
 
 if(new Set(urls).size!==urls.length)issue('duplicateSitemap')
 if(c.calculate('timezone-planner',[0,14,-12]).destHour!==22)issue('timezone')
-for (const l of ['','en/']) {
+// The compact Chinese homepage has no category tabs. Its dynamic results are
+// exercised in journeys-qa and mobile-qa. Preserve static crawler access here.
+const home = read('index.html')
+for(const script of ['browse.js','home-search.js','filter.js']){
+ if(home.split('src="/'+script+'"').length!==2)issue('home script missing or repeated',script)
+}
+const homeLinks = [...home.matchAll(/<a\b[^>]*\bhref=["'][^"']+["']/g)].length
+if(homeLinks > 60)issue('home link budget',homeLinks)
+if(!graph.get('/')?.includes('/toolbox'))issue('missing static home directory link')
+if(!home.includes('focus-tools') || !home.includes('path-home'))issue('missing static home sections')
+if(/class="(?:tabs|group)"/.test(home))issue('legacy home tabs')
+for (const l of ['en/']) {
   const page = read(l+'index.html')
   const groups = [...page.matchAll(/<div class="group" data-cat="([^"]+)"[^>]*><h2>(.*?)<\/h2>(.*?)(?=<div class="group"|<\/main>|$)/gs)].map(([,cat,textContent,body])=>{
     const cards = [...body.matchAll(/<a [^>]*class="card[^"]*"[^>]*href="([^"]+)"/g)].map(([,pathname])=>({pathname,textContent:pathname}))
@@ -68,7 +79,7 @@ for (const l of ['','en/']) {
   const document = {querySelectorAll:q=>q==='.group'?groups:q==='.tabs button'?buttons:[],querySelector:q=>q==='#empty'?{}:q.includes('input')?input:null}
   vm.runInNewContext(read(l+'browse.js')+'\n'+read('filter.js'),{document})
   const visible=()=>groups.filter(g=>!g.hidden).flatMap(g=>g.cards.filter(x=>!x.hidden))
-  if(visible().length!==(l?25:21))issue('initial cards',l,visible().length)
+  if(visible().length!==25)issue('initial cards',l,visible().length)
   input.value='mortgage';input.oninput()
   if(!visible().some(x=>x.pathname.endsWith('/mortgage')))issue('search',l)
   input.value=''

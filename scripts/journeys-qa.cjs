@@ -7,24 +7,47 @@ const root=path.resolve(__dirname,'../daily-tools')
  p.setDefaultTimeout(2500)
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
- await p.route('**/*',async route=>{
+ const localOnly=async route=>{
  const u=new URL(route.request().url())
  if(u.hostname!=='garbagetools.com')return route.abort()
  const file=path.join(root,u.pathname+(u.pathname.endsWith('/')?'index.html':path.extname(u.pathname)?'':'.html'))
  if(file.startsWith(root+path.sep)&&fs.existsSync(file))return route.fulfill({path:file})
  return route.abort()
- })
+ }
+ await p.route('**/*',localOnly)
+ const checkHome=async page=>{
+   assert(await page.locator('a[href]').count()<=60,'home link budget exceeded')
+   assert.equal(await page.locator('.tabs,.group,.catalog-grid a').count(),0)
+   for (const [selector,total] of [['.path-home a',4],['.focus-tools a.card',16]]) {
+     const urls=await page.locator(selector+':visible').evaluateAll(a=>a.map(l=>l.getAttribute('href')))
+     assert.equal(urls.length,total,selector)
+     assert.equal(new Set(urls).size,total,selector+' duplicates')
+     assert(urls.every(url=>url && url.startsWith('/')),selector+' needs internal links')
+   }
+   assert(await page.locator('a[href="/toolbox"]:visible').count()>0)
+ }
+ const plain=await browser.newPage({viewport:{width:320,height:844},javaScriptEnabled:false,serviceWorkers:'block'})
+ await plain.route('**/*',localOnly)
+ await plain.goto('https://garbagetools.com/')
+ await checkHome(plain)
+ await plain.locator('a[href="/toolbox"]:visible').first().click({timeout:3000})
+ await plain.waitForURL('https://garbagetools.com/toolbox',{timeout:3000})
+ assert(await plain.locator('.catalog-grid a:visible').count()>100,'directory should work without JavaScript')
+ await plain.close()
  const go=async url=>{await p.goto('https://garbagetools.com/'+url)}
 
  const width=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url())
  await go('')
  await width()
- assert.equal(await p.locator('.path-cards a').count(),3)
- for(const [q,slug] of [['日本訂房','kana-converter'],['月票','tpass-compare'],['頭款','savings-target']]){
+ await checkHome(p)
+ for(const [q,slug] of [['日本訂房','kana-converter'],['月票','tpass-compare'],['頭款','savings-target'],['mortgage','mortgage']]){
  await p.locator('.hero input').fill(q)
- assert(await p.locator('#more-tools a[href$="/'+slug+'"]').isVisible(),q)
+ assert(await p.locator('.catalog-grid a[href$="/'+slug+'"]:visible').count()>0,q)
  assert(!await p.locator('.path-home').isVisible())
+ assert(!await p.locator('.focus-tools').isVisible())
  }
+ await p.locator('.hero input').clear()
+ await checkHome(p)
  await go('extras/kana-converter?input=test')
  await p.locator('#gt-return summary').click()
  await p.locator('#gt-return .gt-star').first().click()
