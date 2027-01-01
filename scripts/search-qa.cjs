@@ -6,6 +6,16 @@ const path = require('node:path')
 const root = path.resolve(__dirname, '../daily-tools')
 const origin = 'https://garbagetools.com'
 const examples = [
+  ['新青安月付', '/extras/qingan'],
+  ['新青安房貸', '/extras/qingan'],
+  ['照片小於200K', '/extras/image-studio'],
+  ['大頭照200K', '/extras/image-studio'],
+  ['今天垃圾車幾點', '/live/waste'],
+  ['高鐵改點', '/blog/thsr-2027'],
+  ['春節請假', '/extras/leave-planner'],
+  ['特休怎麼算', '/extras/annual-leave'],
+  ['線上轉盤', '/kits/school#spin'],
+  ['合併檔案', '/extras/pdf-studio'],
   ['照片縮到 200KB', '/extras/image-studio'],
   ['合併兩份 PDF', '/extras/pdf-studio'],
   ['名字轉片假名', '/extras/kana-converter'],
@@ -60,6 +70,13 @@ async function check(browser, width) {
       assert.equal(await results.count(),0,label + ' stale results')
     } else assert(await results.count() > 0, label + ' empty after reset')
 
+    for (const [hint,href] of [['房貸','/mortgage'],['合併 PDF','/extras/pdf-studio'],['打勾','/extras/text-counter#symbols']]) {
+      await input.fill('unknown987')
+      await empty.getByRole('button',{name:hint,exact:true}).click()
+      assert.equal(await input.inputValue(),hint)
+      assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),href)
+      assert(await empty.isHidden())
+    }
     for (const [query, target] of examples) {
       await input.fill(query)
       const first = await results.evaluateAll(links => links.slice(0, 3).map(a => a.pathname + a.hash))
@@ -69,7 +86,12 @@ async function check(browser, width) {
       await results.nth(first.indexOf(target)).click()
       await page.waitForURL(origin + target)
       await page.locator('h1').first().waitFor()
-      if (target.includes('#')) await page.locator('#symbols').waitFor()
+      if (target.includes('#symbols')) {
+        const panel = page.locator('#symbols')
+        await panel.waitFor()
+        const name = {faces:'顏文字',emoji:'Emoji',hearts:'愛心',arrows:'箭頭'}[target.split('#symbols-')[1]]
+        if (name) await panel.getByRole('button',{name,exact:true,pressed:true}).waitFor()
+      } else if (target.includes('#')) await page.locator('#'+target.split('#')[1]).waitFor()
       await checkWidth(label + ' ' + target)
       await page.goto(origin + pagePath)
     }

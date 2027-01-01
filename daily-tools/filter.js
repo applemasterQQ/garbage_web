@@ -56,7 +56,14 @@
   })
   // Match common tasks in both directories, even when a tool lives only on the home page.
   const tasks = [
-    [/(照片|圖片|相片|大頭照|圖檔).*(縮|壓|改大小|轉檔|kb|mb)|壓縮(圖片|照片)|^\d+(kb|mb)$/, '/extras/image-studio', '圖片壓縮與縮放 · 可設定每張容量上限'],
+    [/^(?:試算|計算)?(?:新?青安|新親安)(?:3\.0)?(?:房貸|貸款)?(?:月付金?|每月還款|試算|計算機|怎麼算)?$/, '/extras/qingan', '新青安試算 · 比較寬限期前後月付'],
+    [/^(?:今天|明天)?(?:垃圾車|垃圾清運)(?:幾點(?:來|到)?|時間表?|定位|在哪裡?)$/, '/live/waste', '垃圾車查詢 · 依縣市查時間或位置'],
+    [/^(?:2027)?(?:台灣|台)?高鐵(?:大?改點|白紙改正)$/, '/blog/thsr-2027', '2027 高鐵改點 · 班表變動說明'],
+    [/^(?:2027)?(?:過年|春節|農曆年)(?:連假)?請假(?:攻略|怎麼請|規劃)?$/, '/extras/leave-planner', '連假請假規劃 · 選日期看能連休幾天'],
+    [/^(?:特休|特別休假)(?:天數)?(?:怎麼算|有幾天|幾天|計算機|試算)$/, '/extras/annual-leave', '特休天數 · 依年資試算'],
+    [/^(?:線上|隨機)?(?:抽籤|抽獎)?(?:轉盤|輪盤)(?:抽籤|抽獎)?$/, '/kits/school#spin', '抽籤輪盤 · 每行輸入一個選項'],
+    [/^(?:合併檔案|檔案合併)$/, '/extras/pdf-studio', '合併 PDF 檔案 · 可指定頁碼'],
+    [/(照片|圖片|相片|大頭照|圖檔).*(縮|壓|改大小|轉檔|kb|mb|[0-9]k$)|壓縮(圖片|照片)|^\d+(kb|mb)$/, '/extras/image-studio', '圖片壓縮與縮放 · 可設定每張容量上限'],
     [/pdf.*(合併|合成|拆|分割|擷取)|(?:合併|合成|拆分|分割|擷取).*pdf/, '/extras/pdf-studio', 'PDF 合併與頁面擷取'],
     [/(姓名|名字|日文|中文|漢字).*(假名|片仮名|カナ)|片假名|平假名/, '/extras/kana-converter', '日文假名轉換 · 姓名讀音請再確認'],
     [/(吃什麼|吃甚麼|吃啥|吃哪|午餐|晚餐|早餐|下午茶)/, '/extras/meal-picker', '今天吃什麼 · 隨機選餐'],
@@ -84,7 +91,23 @@
       search.dispatchEvent(new Event('input', {bubbles:true}))
       search.focus()
     }
-    empty.textContent = '找不到工具。試試「房貸」、「合併 PDF」或「打勾」。 '
+    empty.textContent = '找不到工具。換個關鍵字，或直接試試：'
+    for (const hint of ['房貸', '合併 PDF', '打勾']) {
+      const choice = document.createElement('button')
+      choice.type = 'button'
+      choice.className = 'gt-more'
+      choice.textContent = hint
+      choice.onclick = () => {
+        selected = 0
+        search.value = hint
+        search.dispatchEvent(new Event('input', {bubbles:true}))
+        const link = quick.querySelector('a')
+        if (link) link.focus()
+        else search.focus()
+      }
+      empty.append(' ', choice)
+    }
+    empty.append(' ')
     empty.append(clear)
   }
   let selected = 0
