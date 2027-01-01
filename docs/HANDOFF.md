@@ -372,3 +372,7 @@ git diff --check
 ### 2027-01-01 Codex 照片目標容量
 - 認領 extras/image-studio.html、js 與快選回歸測試。
 - Chrome 360px，超過 1MB 照片 100、200 及 150 KB 快選／手動、實際位元組、透明與補白、無法達標阻擋及全站檢查通過。未測實機。待 PR 驗收。
+
+### 2027-01-01 Codex 假名輸入首屏
+- feature/mobile-kana 認領 daily-tools/extras.css 與 scripts/kana-mobile-qa.cjs。依六週計畫驗收假名文字框與其他九頁操作入口。
+- 繁中假名頁手機版收緊留白，先給模式與文字框，提示保留於操作之後。Chrome 360×800 文字框底 909 → 561 px。scripts/kana-mobile-qa.cjs 在 320×640、360×800、390×844、1280×900 驗十頁共 40 種首屏，無橫溢、輸入中心可觸。羅馬字轉片假名、模擬剪貼簿與訂房姓名跳轉均通過。audit-site 通過；尚未實機測 Safari，待主線整合 PR，未部署。
