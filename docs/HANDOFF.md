@@ -368,3 +368,7 @@ git diff --check
 ### 2027-01-01 Codex PDF 預檢
 - 認領 extras/pdf-studio.html、js 與預檢回歸測試。
 - 合併前檢查順序、總頁數、重複檔與錯誤。Chrome 360px 實測輸出 3 頁順序、無效範圍、加密標記、清除與網站稽核通過。未測實機。待 PR 驗收。
+
+### 2027-01-01 Codex 照片目標容量
+- 認領 extras/image-studio.html、js 與快選回歸測試。
+- Chrome 360px，超過 1MB 照片 100、200 及 150 KB 快選／手動、實際位元組、透明與補白、無法達標阻擋及全站檢查通過。未測實機。待 PR 驗收。
