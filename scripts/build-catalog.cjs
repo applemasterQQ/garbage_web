@@ -41,6 +41,13 @@ for (const [i, [lang, prompt, empty, home, tools, guides]] of locales.entries())
     seen.add(id)
   }
   if (!lang) entries.push(...kits)
+  if (!lang) {
+    catalog.basics={labels:['常用計算機'],tools:[]}
+    for(const tool of JSON.parse(read('tools.json')).tools){
+      const url=new URL(tool.url).pathname
+      if(/^\/[a-z-]+$/.test(url)) entries.push(['basics',url,tool.name])
+    }
+  }
   const input = '<label>⌕<input type="search" aria-label="'+prompt+'" placeholder="'+prompt+'"></label>'
   const nav = link(prefix,home) + link(prefix+'toolbox',tools) + (guides ? link(prefix+'guides',guides) : '') + (!lang ? link('/taiwan','優惠') : '')
   for (const name of guides ? ['index','toolbox','guides'] : ['index','toolbox']) {
@@ -48,6 +55,23 @@ for (const [i, [lang, prompt, empty, home, tools, guides]] of locales.entries())
     let s = read(path).replace(/<nav>.*?(?=<details class="locale-list">)/s,()=>'<nav>'+nav)
       .replace(/<!--auto-results-->.*?<!--end-results-->/s,'')
       .replace(/<script src="\/filter.js"><\/script>/g,'')
+    if (!lang && name==='index') {
+      s=s.replace(/<script src="\/(?:browse|home-search)\.js"><\/script>/g,'')
+      const body=require('./home-focus.cjs')()
+      const items=[...body.matchAll(/class="card" href="([^"]+)"><b>([^<]+)/g)]
+      if(items.length!==16)throw Error('Missing featured tools')
+      const schema={'@context':'https://schema.org','@type':'CollectionPage',url:'https://garbagetools.com/',name:'GarbageTools 垃圾工具箱',inLanguage:'zh-Hant-TW',mainEntity:{'@type':'ItemList',itemListElement:items.map(([,url,name],i)=>({'@type':'ListItem',position:i+1,url:'https://garbagetools.com'+url,name}))}}
+      const searchIndex=new Map(entries.map(([,url,name])=>[url,name]))
+      for(const [,url,name] of items)if(!searchIndex.has(url))searchIndex.set(url,name)
+      for(const [slug,title] of Object.entries({waste:'垃圾車定位與清運時刻',weather:'台灣天氣與生活預報',traffic:'交通路況與停車',fx:'即時匯率與旅費換算',facilities:'生活設施地圖'}))searchIndex.set('/live/'+slug,title)
+      write('home-search.js','const homeSearch = '+JSON.stringify([...searchIndex])+'\n')
+      s=s.replace(/<script type="application\/ld\+json">.*?<\/script>/s,()=>'<script type="application/ld+json">'+JSON.stringify(schema)+'</script>')
+        .replace(/(<main><div class="hero">.*?<\/div>).*?<\/main>/s,(_,hero)=>hero+'<p id="empty" role="status" hidden></p><section id="more-tools" hidden><h2>搜尋結果</h2><div class="catalog-grid"></div></section><div class="home-body"><div id="my-shortcuts" hidden></div>'+body+'</div></main>')
+      if(!s.includes('home-body'))throw Error('Missing homepage template')
+      if(!s.includes('/home-focus.css'))s=s.replace('</head>','<link rel="stylesheet" href="/home-focus.css"></head>')
+      write(path,s.replace('</body>','<script src="/browse.js"></script><script src="/home-search.js"></script><script src="/filter.js"></script></body>'))
+      continue
+    }
     if (name === 'toolbox' && i < 3) {
       const first = ['docs','markets','jp'][i]
       const keys = Object.keys(catalog).filter(k=>entries.some(([g])=>k===g))
@@ -136,8 +160,6 @@ function journeyBlock(file,body,anchor){
  if(!s.includes(css))s=s.replace('</head>',css+'</head>')
  write(file,s.replace(anchor,()=> '<!--journey-->'+body+'<!--journey-end-->'+anchor))
 }
-const homeCards=journeys.map(([id,label,title,desc])=>'<a href="/kits/'+id+'#journey-guide"><strong>'+label+' ↗</strong><b>'+title+'</b><small>'+desc+'</small></a>').join('')
-journeyBlock('index.html','<div class="path-home"><div id="my-shortcuts" hidden></div><h2>今天想完成什麼？</h2><div class="path-cards">'+homeCards+'</div></div>','<section class="gt-picks">')
 journeyBlock('toolbox.html','<div class="path-strip"><strong>按情境找</strong>'+journeys.map(([id,label])=>link('/kits/'+id+'#journey-guide',label)).join('')+'</div>','<div class="catalog-links">')
 for(const [id,label,title,desc,steps] of journeys){
  const hub='/kits/'+id+'#journey-guide'

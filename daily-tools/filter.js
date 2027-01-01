@@ -49,6 +49,11 @@
     narrow.addEventListener('change',updateChips)
   }
   const home = document.querySelector('.path-home')
+  const compactHome = document.querySelector('.home-body')
+  const library = typeof homeSearch === 'undefined' ? [] : homeSearch.map(([url,title])=>{
+    const slug=url.split('/').pop().split('#')[0]
+    return {url,title,terms:normalize([title,slug,slug.replaceAll('-',' '),keywords[slug]||'',hints[slug]||''].join(' '))}
+  })
   // Match common tasks in both directories, even when a tool lives only on the home page.
   const tasks = [
     [/(照片|圖片|相片|大頭照|圖檔).*(縮|壓|改大小|轉檔|kb|mb)|壓縮(圖片|照片)|^\d+(kb|mb)$/, '/extras/image-studio', '圖片壓縮與縮放 · 可設定每張容量上限'],
@@ -128,7 +133,20 @@
       if (chip) chip.hidden = section.hidden
       found ||= !section.hidden
     }
-    if (extra) {
+    if (compactHome && extra) {
+      compactHome.hidden = !!input
+      const grid = extra.querySelector('.catalog-grid')
+      grid.replaceChildren()
+      if (input) for (const {url,title,terms} of library) {
+        if ((task && url===task[1].split('#')[0]) || !words.every(w=>terms.includes(w))) continue
+        const a=document.createElement('a')
+        a.href=url
+        a.textContent=title
+        grid.append(a)
+      }
+      extra.hidden = !grid.childElementCount
+      found ||= !input || !extra.hidden
+    } else if (extra) {
       extra.hidden = !input || !!selected || ![...extra.querySelectorAll('a')].map(match).some(Boolean)
       found ||= !extra.hidden
     }
@@ -140,5 +158,6 @@
     if (home && search.value.trim()) selected = 0
     filter()
   }
+  if (compactHome) window.addEventListener('pageshow',filter)
   filter()
 })()
