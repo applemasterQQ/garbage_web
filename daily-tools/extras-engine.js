@@ -49,12 +49,12 @@ function calculate(id,v){
  if(id==='gift-exchange'){let total=a*b+c,per=b?total/b:0;return {totalBudget:total,perPerson:per}}
  if(id==='year-end-bonus'){let wh=a>=b?a*0.05:0;return {withheld:wh,netBonus:a-wh}}
  if(id==='red-envelope'){let total=a*b+c*d;return {totalRed:total,bills1000:Math.floor(total/1000),bills100:Math.ceil((total%1000)/100)}}
- if(id==='cny-leave-planner'){let total=a+b;return {totalDaysOff:total,efficiency:b?total/b:total}}
+ if(id==='cny-leave-planner'){let total=a+b;return {totalDaysOff:total,efficiency:b?total/b:null}}
  if(id==='income-tax-tw'){let net=Math.max(0,a-b-c);let tax=net<=610000?net*0.05:net<=1380000?net*0.12-42700:net<=2770000?net*0.20-153100:net<=5190000?net*0.30-430100:net*0.40-949100;return {taxableIncome:net,estimatedTax:tax,effectiveRate:a?tax/a*100:0}}
  if(id==='dehumidifier-cost'){let kwh=(a*b*c)/1000;return {kwh,elecCost:kwh*d}}
  if(id==='bbq-calculator'){let meat=(a*300+b*150)/1000,total=a*c+b*d,people=a+b;return {meatKg:meat,totalCost:total,perPerson:people?total/people:0}}
  if(id==='promo-cashback'){let blocks=b?Math.floor(a/b):0,voucher=blocks*c,cardBack=a*(d/100),net=Math.max(0,a-voucher-cardBack);return {voucher,cardBack,netSpend:net,effectiveDiscount:a?net/a*10:10}}
- if(id==='nhi-premium'){let mode=Number.isFinite(b)&&v.length>=4?b:0,yr=c===1?1:0,insured=Number.isFinite(d)?d:0,prior=Number.isFinite(e)?e:0;if(mode===2){let cap4=insured*4,before=Math.max(0,prior-cap4),after=Math.max(0,prior+a-cap4),base=Math.min(after-before,10000000),fee=base*0.0211;return {nhiFee:fee,threshold:cap4,netReceived:a-fee}}let thr=mode===1?(yr?30900:29500):(v.length===2?b:20000);let fee=a>=thr?Math.min(a,10000000)*0.0211:0;return {nhiFee:fee,threshold:thr,netReceived:a-fee}}
+ if(id==='nhi-premium'){const premium=base=>Math.round(Math.min(base,10000000)*211/10000);let mode=Number.isFinite(b)&&v.length>=4?b:0,yr=c===1?1:0,insured=Number.isFinite(d)?d:0,prior=Number.isFinite(e)?e:0;if(mode===2){let cap4=insured*4,before=Math.max(0,prior-cap4),after=Math.max(0,prior+a-cap4),base=Math.min(after-before,10000000),fee=premium(base);return {nhiFee:fee,threshold:cap4,netReceived:a-fee}}let thr=mode===1?(yr?30900:29500):(v.length===2?b:20000);let fee=a>=thr?premium(a):0;return {nhiFee:fee,threshold:thr,netReceived:a-fee}}
  if(id==='furusato-nozei'){let base=Math.max(0,Math.min(a*0.4,(b*0.2)/(0.9-(c/100)*1.021)));return {furusatoLimit:base+2000,selfBurden:2000}}
  if(id==='otoshidama'){let total=a*3000+b*5000+c*10000;return {totalYen:total}}
  if(id==='jp-bonus-net'){let social=a*(c/100),tax=(a-social)*(b/100);return {socialIns:social,incomeTax:tax,netPay:a-social-tax}}
