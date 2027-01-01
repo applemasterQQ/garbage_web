@@ -182,3 +182,15 @@ for(const [id,label,title,desc,steps] of journeys){
   journeyBlock(url+'.html','<div class="path-next"><strong>'+label+'</strong>'+actions.map(([href,name])=>link(href,name+' →')).join('')+link(hub,'查看完整流程')+'</div>',anchor)
  })
 }
+
+// The live pages are regenerated above. Keep the waste lookup metadata with its visible title.
+{
+  const file='live/waste.html'
+  const html=read(file)
+  const data={'@context':'https://schema.org','@type':'WebApplication',
+    name:html.match(/<h1>(.*?)<\/h1>/)[1],url:'https://garbagetools.com/live/waste',
+    description:html.match(/<meta name="description" content="([^"]+)/)[1],
+    applicationCategory:'UtilitiesApplication',inLanguage:'zh-Hant-TW',operatingSystem:'Any',
+    offers:{'@type':'Offer',price:'0',priceCurrency:'TWD'}}
+  if(!html.includes('"WebApplication"'))write(file,html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(data)+'</script></head>'))
+}

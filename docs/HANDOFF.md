@@ -385,3 +385,8 @@ git diff --check
 - feature/kit-next 認領繁中 daily-tools/kits/commute、rent，extras/qingan、kana-converter 與情境導航驗證。
 - 實作由 scripts/build-catalog.cjs 產生，調整 scripts/journeys-qa.cjs，另含 toolbox、area、extras/rent-vs-buy、paint-flooring 與 ac-extra 的導覽。
 - 已補租屋四項選用指南與通勤選用說明，青安結果連租買比較及坪數，假名結果連行李及退稅。兩輪生成一致，audit-site 472 頁、428 筆 Sitemap，Chrome 320px journeys-qa 驗過 16 項目的地與 4 條結果連結，無重複推薦或個人查詢參數。尚未提交或發布，交由主代理整合複核。
+
+### 2027-01-01 Codex 文件工具使用情境
+- 認領繁中 extras/pdf-studio.html、image-studio.html 操作範例與可見功能標記。
+- 擴及 16 項首頁工具的 WebApplication 核對，補齊青安、一般房貸、坪數、加班費與清運查詢。只調整描述資料，不改費率、輸入或計算。
+- 同步假名及所得稅標記名稱、工具目錄與搜尋索引，build-catalog 保留清運標記。16 項名稱、網址、唯一性及功能入口檢查通過，無新增評價。兩輪重建差異一致，472 頁、428 Sitemap、搜尋、手機、房貸、照片和 PDF 測試通過。待發布後確認。
