@@ -28,6 +28,13 @@
 }
 const input=document.querySelector('#files'),format=document.querySelector('#format'),quality=document.querySelector('#quality'),qv=document.querySelector('#quality-value'),w=document.querySelector('#width'),h=document.querySelector('#height'),status=document.querySelector('#status'),results=document.querySelector('#results');function reset(){outputs.length=0;zip.hidden=true;results.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));results.replaceChildren()}let files=[];const fmtSize=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(2)} MB`;quality.oninput=()=>qv.value=`${quality.value}%`;
 const queue=document.querySelector('#queue'),target=document.querySelector('#targetKB'),zip=document.querySelector('#zip'),outputs=[]
+const presets=[...document.querySelectorAll('[data-limit]')]
+function highlight(){
+  presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.limit===target.value)))
+}
+highlight()
+target.oninput=()=>{highlight();reset();status.textContent=''}
+presets.forEach(b=>b.onclick=()=>{target.value=b.dataset.limit;target.oninput()})
 function list(){
   queue.replaceChildren()
   files.forEach((file,index)=>{
@@ -61,7 +68,7 @@ zip.onclick=async()=>{
   }catch(e){status.textContent='打包失敗，請分批轉換或逐張下載。'}
   finally{zip.disabled=false}
 }
-document.querySelector('#clear').onclick=()=>{files=[];reset();list();status.textContent='已清除。'};document.querySelector('#convert').onclick=async()=>{if(!target.reportValidity()||!w.reportValidity()||!h.reportValidity())return;reset();if(!files.length){status.textContent='請先選擇圖片。';return}const controls=[...queue.querySelectorAll("button"),input,target,format,quality,w,h,document.querySelector('#clear'),document.querySelector('#convert')];controls.forEach(e=>e.disabled=true);let success=0;try{status.textContent='正在轉換…';for(const file of files){const row=document.createElement('div');row.className='file';results.append(row);try{if(file.size>30*1024*1024)throw Error('檔案超過 30 MB');if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('不支援此圖片格式');const bmp=await createImageBitmap(file);if(bmp.width*bmp.height>48000000){bmp.close();throw Error('圖片超過 4800 萬像素')}let scale=Math.min(1,(Number(w.value)||bmp.width)/bmp.width,(Number(h.value)||bmp.height)/bmp.height);
+document.querySelector('#clear').onclick=()=>{files=[];reset();list();status.textContent='已清除。'};document.querySelector('#convert').onclick=async()=>{if(!target.reportValidity()||!w.reportValidity()||!h.reportValidity())return;reset();if(!files.length){status.textContent='請先選擇圖片。';return}const controls=[...presets,...queue.querySelectorAll("button"),input,target,format,quality,w,h,document.querySelector('#clear'),document.querySelector('#convert')];controls.forEach(e=>e.disabled=true);let success=0;try{status.textContent='正在轉換…';for(const file of files){const row=document.createElement('div');row.className='file';results.append(row);try{if(file.size>30*1024*1024)throw Error('檔案超過 30 MB');if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('不支援此圖片格式');const bmp=await createImageBitmap(file);if(bmp.width*bmp.height>48000000){bmp.close();throw Error('圖片超過 4800 萬像素')}let scale=Math.min(1,(Number(w.value)||bmp.width)/bmp.width,(Number(h.value)||bmp.height)/bmp.height);
 const canvas=document.createElement('canvas')
 const ctx=canvas.getContext('2d')
 let blob
@@ -94,4 +101,7 @@ try {
   }
   if(maxBytes&&blob.size>maxBytes)throw Error('無法達到指定檔案大小，請提高上限')
 } finally { bmp.close() }
-const url=URL.createObjectURL(blob),img=document.createElement('img');img.src=url;img.alt='轉換後預覽';const info=document.createElement('div');info.innerHTML=`<b></b><small>${canvas.width} × ${canvas.height} px · ${fmtSize(file.size)} → ${fmtSize(blob.size)} <span class="result">(${file.size?Math.round((1-blob.size/file.size)*100):0}% )</span></small>`;info.firstChild.textContent=file.name;const a=document.createElement('a');a.href=url;a.download=file.name.replace(/\.[^.]+$/,'')+({ 'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp'}[format.value]);a.textContent='下載';a.addEventListener('click',()=>window.gtMetric?.('file_export'));const preview=document.createElement('a');preview.href=url;preview.target='_blank';preview.rel='noopener';preview.title='開啟完整預覽';preview.append(img);row.append(preview,info,a);outputs.push({blob,name:a.download});success++}catch(e){row.classList.add('error');row.textContent=`${file.name}：${e.message||'無法處理此圖片'}`}}}finally{controls.forEach(e=>e.disabled=false)}zip.hidden=success<2;if(success)window.gtMetric?.("tool_complete");if(success<files.length)window.gtMetric?.("tool_error");status.textContent=`成功 ${success} 張，失敗 ${files.length-success} 張。`}})();
+const url=URL.createObjectURL(blob),img=document.createElement('img');img.src=url;img.alt='轉換後預覽';const info=document.createElement('div');info.innerHTML=`<b></b><small>${canvas.width} × ${canvas.height} px · ${fmtSize(file.size)} → ${fmtSize(blob.size)} <span class="result">(${file.size?Math.round((1-blob.size/file.size)*100):0}% )</span></small>`;info.firstChild.textContent=file.name;
+const bytes=document.createElement('small')
+bytes.textContent=blob.size.toLocaleString('zh-TW')+' 位元組'+(target.value?' ／ 上限 '+(Number(target.value)*1024).toLocaleString('zh-TW')+' 位元組，符合設定':'')
+info.append(bytes);const a=document.createElement('a');a.href=url;a.download=file.name.replace(/\.[^.]+$/,'')+({ 'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp'}[format.value]);a.textContent='下載';a.addEventListener('click',()=>window.gtMetric?.('file_export'));const preview=document.createElement('a');preview.href=url;preview.target='_blank';preview.rel='noopener';preview.title='開啟完整預覽';preview.append(img);row.append(preview,info,a);outputs.push({blob,name:a.download});success++}catch(e){row.classList.add('error');row.textContent=`${file.name}：${e.message||'無法處理此圖片'}`}}}finally{controls.forEach(e=>e.disabled=false)}zip.hidden=success<2;if(success)window.gtMetric?.("tool_complete");if(success<files.length)window.gtMetric?.("tool_error");status.textContent=`成功 ${success} 張，失敗 ${files.length-success} 張。`}})();
