@@ -84,7 +84,8 @@
     "status": "rule-verified",
     "references": [
       "https://www.nhi.gov.tw/ch/cp-3283-34642-2589-1.html",
-      "https://www.mol.gov.tw/1607/1632/1633/102791/"
+      "https://www.mol.gov.tw/1607/1632/1633/102791/",
+      "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0060002"
     ],
     "cases": [
       [
@@ -150,6 +151,45 @@
         {
           "nhiFee": 844,
           "threshold": 160000
+        }
+      ],
+      [
+        [
+          30900,
+          1,
+          1,
+          45800,
+          0
+        ],
+        {
+          "nhiFee": 652,
+          "netReceived": 30248
+        }
+      ],
+      [
+        [
+          35000,
+          1,
+          1,
+          45800,
+          0
+        ],
+        {
+          "nhiFee": 739,
+          "netReceived": 34261
+        }
+      ],
+      [
+        [
+          35000,
+          2,
+          1,
+          40000,
+          160000
+        ],
+        {
+          "nhiFee": 739,
+          "netReceived": 34261
         }
       ]
     ]
