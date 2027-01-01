@@ -61,18 +61,36 @@ const root=path.resolve(__dirname,'../daily-tools')
  await p.locator('#gt-return input[type=checkbox]').uncheck()
  assert.equal(await p.locator('#my-shortcuts a').count(),1)
  assert.equal(await p.evaluate(()=>localStorage.getItem('gt_visits')),null)
- for(let slug of ['flight','commute','money']){
+ const afterResult={
+   '/extras/qingan':['/extras/rent-vs-buy','/area'],
+   '/extras/kana-converter':['/extras/luggage-allowance','/extras/tax-refund']
+ }
+ for(let slug of ['flight','commute','money','rent']){
  await go('kits/'+slug+'#journey-guide')
  await width()
  let targets=await p.locator('.path-guide li a').evaluateAll(a=>a.map(l=>l.pathname))
  assert.equal(targets.length,4)
- for(let target of targets){await go(target.slice(1));await width();assert.equal(await p.locator('.path-next a').count(),2)}
+ assert.equal(new Set(targets).size,4)
+ for(let target of targets){
+   await go(target.slice(1));await width()
+   const links=await p.locator('.path-next a').evaluateAll(a=>a.map(l=>l.getAttribute('href')))
+   assert.equal(links.at(-1),'/kits/'+slug+'#journey-guide')
+   if(!afterResult[target]){assert.equal(links.length,2);continue}
+   assert.deepEqual(links.slice(0,-1),afterResult[target])
+   for(const href of afterResult[target]){
+     assert.equal(await p.locator('main a[href="'+href+'"]').count(),1)
+     await p.locator('.path-next a[href="'+href+'"]').click()
+     await p.waitForURL('https://garbagetools.com'+href)
+     assert(await p.locator('main h1').first().isVisible())
+     await go(target.slice(1))
+   }
+ }
  }
  await go('toolbox')
  await width()
  await p.locator('.hero input').fill('月票')
  assert(await p.locator('.catalog-grid a[href="/extras/tpass-compare"]').first().isVisible())
  assert.deepEqual(errors,[])
- console.log('PASS: search, local shortcuts, opt-out, three journeys and 12 destinations')
+ console.log('PASS: search, local shortcuts, opt-out, four journeys, 16 destinations and four result links')
  }finally{await browser.close()}
 })()

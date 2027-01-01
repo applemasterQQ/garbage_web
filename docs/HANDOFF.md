@@ -380,3 +380,8 @@ git diff --check
 ### 2027-01-01 Codex 房貸比較
 - 認領 mortgage.html 年期比較、公式驗證與測試。
 - 另含 calc.js、term-check.js 與 scripts/term-check.cjs。依內政部 C1040 核對固定利率試算，無法規生效日。獨立複核發現極端值誤差，已沿用提前清償模組的穩定公式。獨立重測 320px、兩種攤還、零息、1e-15%、100%、寬限超限通過。公式測試及網站稽核通過。異常以 PR 回復本組。
+
+### 2027-01-01 Codex 情境連結
+- feature/kit-next 認領繁中 daily-tools/kits/commute、rent，extras/qingan、kana-converter 與情境導航驗證。
+- 實作由 scripts/build-catalog.cjs 產生，調整 scripts/journeys-qa.cjs，另含 toolbox、area、extras/rent-vs-buy、paint-flooring 與 ac-extra 的導覽。
+- 已補租屋四項選用指南與通勤選用說明，青安結果連租買比較及坪數，假名結果連行李及退稅。兩輪生成一致，audit-site 472 頁、428 筆 Sitemap，Chrome 320px journeys-qa 驗過 16 項目的地與 4 條結果連結，無重複推薦或個人查詢參數。尚未提交或發布，交由主代理整合複核。

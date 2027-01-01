@@ -142,11 +142,16 @@ const journeys = [
  ['extras/luggage-allowance','換算行李重量與尺寸','拿機票上的限額對照行李秤'],
  ['extras/tax-refund','估算日本退稅','依收據分開輸入 8% 與 10% 金額'],
  ['extras/currency-split','換算台幣並分帳','依實際入帳金額和旅伴結算']]],
- ['commute','交通出行','通勤與返鄉','比較月票、看改點，再查出發當天的路況。',[
+ ['commute','交通出行','通勤與返鄉','固定搭車先看月票，返鄉先查訂票日與班表。若改開車，到下方用來回里程加上停車費，再按共乘人數分攤。',[
  ['extras/tpass-compare','比較 TPASS 與單程票','用轉乘優惠後的實付金額比較'],
  ['extras/spring-rail','查春節訂票日','先選去程與回程日期'],
  ['blog/thsr-2027','看 2027 高鐵改點','對照新班表與五次增班時程'],
  ['live/traffic','查路況與停車','出門前確認路段方向與更新時間']]],
+ ['rent','租屋搬家','從看房到入住','還在看房？先比較總成本與房間大小。已經選好房子，請到下方估算押金、分攤水電或準備退租點交。',[
+ ['extras/rent-vs-buy','比較租屋與買房','用同一段居住年限試算兩種選擇'],
+ ['area','換算房間坪數','使用房間實測面積，別把公設算進去'],
+ ['extras/ac-extra','估算冷氣增加的電費','比較不同使用時數對帳單的影響'],
+ ['extras/paint-flooring','估算油漆用量','先取得房東同意，再依實際施工面積估算']]],
  ['money','買房理財','從頭款到月付','算存款進度，對照不同貸款的月付變化。',[
  ['extras/savings-target','試算頭期款存多久','輸入存款目標和每月可存金額'],
  ['mortgage','算一般房貸','先確認貸款本金、年限和利率'],
@@ -164,10 +169,16 @@ journeyBlock('toolbox.html','<div class="path-strip"><strong>按情境找</stron
 for(const [id,label,title,desc,steps] of journeys){
  const hub='/kits/'+id+'#journey-guide'
  const cards=steps.map(([url,name,hint])=>'<li><a href="/'+url+'"><b>'+name+' →</b><small>'+hint+'</small></a></li>').join('')
- journeyBlock('kits/'+id+'.html','<section class="path-guide" id="journey-guide"><h2>'+label+' · '+title+'</h2><ol>'+cards+'</ol><a href="#topics">查看本頁所有工具 ↓</a></section>','<div id="topics"')
+ const hint=['rent','commute'].includes(id)?'<p>'+desc+'</p>':''
+ journeyBlock('kits/'+id+'.html','<section class="path-guide" id="journey-guide"><h2>'+label+' · '+title+'</h2>'+hint+'<ol>'+cards+'</ol><a href="#topics">查看本頁所有工具 ↓</a></section>','<div id="topics"')
  steps.forEach(([url],i)=>{
   const next=steps[i+1],prev=steps[i-1]
   const related=next||prev
-  journeyBlock(url+'.html','<div class="path-next"><strong>'+label+'</strong>'+link('/'+related[0],(next?'下一步，':'回頭核對，')+related[1]+' →')+link(hub,'查看完整流程')+'</div>','</main>')
+  const afterResult={
+   'extras/qingan':['<article>', [['/extras/rent-vs-buy','比較租屋與買房'],['/area','換算房屋坪數']]],
+   'extras/kana-converter':['<article class="panel">', [['/extras/luggage-allowance','核對行李尺寸與重量'],['/extras/tax-refund','估算日本購物退稅']]]
+  }[url]
+  const [anchor,actions]=afterResult||['</main>',[['/'+related[0],(next?'下一步，':'回頭核對，')+related[1]]]]
+  journeyBlock(url+'.html','<div class="path-next"><strong>'+label+'</strong>'+actions.map(([href,name])=>link(href,name+' →')).join('')+link(hub,'查看完整流程')+'</div>',anchor)
  })
 }
