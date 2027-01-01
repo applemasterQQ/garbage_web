@@ -376,3 +376,7 @@ git diff --check
 ### 2027-01-01 Codex 假名輸入首屏
 - feature/mobile-kana 認領 daily-tools/extras.css 與 scripts/kana-mobile-qa.cjs。依六週計畫驗收假名文字框與其他九頁操作入口。
 - 繁中假名頁手機版收緊留白，先給模式與文字框，提示保留於操作之後。Chrome 360×800 文字框底 909 → 561 px。scripts/kana-mobile-qa.cjs 在 320×640、360×800、390×844、1280×900 驗十頁共 40 種首屏，無橫溢、輸入中心可觸。羅馬字轉片假名、模擬剪貼簿與訂房姓名跳轉均通過。audit-site 通過；尚未實機測 Safari，待主線整合 PR，未部署。
+
+### 2027-01-01 Codex 房貸比較
+- 認領 mortgage.html 年期比較、公式驗證與測試。
+- 另含 calc.js、term-check.js 與 scripts/term-check.cjs。依內政部 C1040 核對固定利率試算，無法規生效日。獨立複核發現極端值誤差，已沿用提前清償模組的穩定公式。獨立重測 320px、兩種攤還、零息、1e-15%、100%、寬限超限通過。公式測試及網站稽核通過。異常以 PR 回復本組。
