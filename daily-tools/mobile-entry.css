@@ -1,4 +1,4 @@
-/* Loaded only on the five calculator pages checked by entry-qa.cjs. */
+/* Shared by selected calculators and pickers. */
 @media (max-width: 600px) {
   body > header { padding-block: 7px; gap: 5px }
   body > #gt-return { margin-block: 2px 6px }
