@@ -41,6 +41,10 @@ function numeric(){
  if(jp)prepareEra()
  if(!form.checkValidity()){out.replaceChildren();status.textContent=jp?'年を'+form.elements.year.min+'～'+form.elements.year.max+'の整数で入力してください。':L.invalid;return}
 try{let vals=[...form.querySelectorAll('input,select')].map(el=>el.type==='date'?el.value:Number(el.value));let result=calculate(cfg.id,vals);if(jp)displayEra(result,vals[1]===1,vals[2]);if(Object.values(result).some(v=>typeof v==='number'&&!Number.isFinite(v)))throw Error();show(result);status.textContent=''}catch(e){out.replaceChildren();status.textContent=L.invalid}}
+function revealPick(){
+ const box=out.parentElement
+ if(box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'nearest'})
+}
 function button(label,fn,type='button'){let b=document.createElement('button');b.type=type;b.textContent=label;b.onclick=fn;return b}
 if(cfg.id==='kana-converter'||cfg.id==='text-counter'||cfg.id==='number-to-chinese'||cfg.id==='full-half-width'){
  let label=document.createElement('label');label.append(L.input);let input=document.createElement('textarea');input.rows=cfg.id==='number-to-chinese'?2:5;input.maxLength=20000;input.placeholder=cfg.id==='kana-converter'?'你好 / coffee / konnichiwa':cfg.id==='number-to-chinese'?'123456':'';label.append(input);
@@ -78,16 +82,76 @@ if(cfg.id==='kana-converter'||cfg.id==='text-counter'||cfg.id==='number-to-chine
  else if(cfg.id!=='text-counter'){actions.append(button(L.copy,async()=>{let val=out.querySelector('strong')?.textContent||'';if(cfg.id==='number-to-chinese'&&(!val||val==='-')){if(!status.textContent)status.textContent=L.invalid;return}try{await navigator.clipboard.writeText(val);status.textContent=L.copied}catch{status.textContent=L.copyFail}}))}
   input.oninput=e=>{update();if(e.isTrusted&&input.value.trim())window.gtMetric?.(status.textContent?'tool_error':'tool_complete')};form.onsubmit=e=>e.preventDefault();update()
  }
-else if(cfg.id==='random-picker'||cfg.id==='meal-picker'){
+else if(cfg.id==='random-picker'){
+ const mode=document.createElement('select'),input=document.createElement('textarea')
+ const modeLabel=document.createElement('label'),listLabel=document.createElement('label')
+ const unique=['名單抽選（不重複）','List without repeats','リストから重複なしで抽選'][lang]
+ for(const [key,title] of [['listMode',L.listMode],['numMode',L.numMode],['unique',unique]])mode.add(new Option(title,key))
+ modeLabel.append(L.mode,mode)
+ input.rows=4
+ input.value=['牛肉麵\n水餃\n咖哩飯\n便當','Pizza\nSushi\nRamen\nBurger','そば\nカレー\nおにぎり\nラーメン'][lang]
+ listLabel.append(L.input,input)
+ const actions=document.createElement('div')
+ actions.className='extra-actions'
+ const draw=button(L.pick,choose),again=button(['重新開一輪','Restart round','最初からやり直す'][lang],reset)
+ const hint=document.createElement('p')
+ hint.id='draw-help'
+ hint.textContent=['每個名稱每輪只抽一次。同名請加編號，編輯名單會重新開一輪。','Each name is drawn once per round. Number identical names. Editing the list restarts the round.','同じ名前は各回に一度だけ選ばれます。同名の人には番号を付けてください。リストを編集すると最初からになります。'][lang]
+ input.autocomplete='off'
+ actions.append(draw,again)
+ form.append(modeLabel,listLabel,hint,actions)
+ let pool=null
+ function reset(){
+  pool=null
+  listLabel.hidden=mode.value==='numMode'
+  listLabel.style.display=listLabel.hidden?'none':''
+  hint.hidden=again.hidden=mode.value!=='unique'
+  if(hint.hidden)input.removeAttribute('aria-describedby')
+  else input.setAttribute('aria-describedby',hint.id)
+  again.style.display=again.hidden?'none':''
+  draw.disabled=false
+  out.replaceChildren()
+  status.textContent=''
+ }
+ function choose(){
+  if(draw.disabled)return
+  if(mode.value==='numMode')show({picked:Math.floor(Math.random()*100)+1})
+  else{
+   if(!pool){
+    const items=input.value.split(/[\n,，]+/).map(x=>x.trim()).filter(Boolean)
+    if(!items.length){
+     out.replaceChildren()
+     status.textContent=['請先輸入至少一個選項。','Enter at least one option.','候補を一つ以上入力してください。'][lang]
+     revealPick()
+     window.gtMetric?.('tool_error')
+     return
+    }
+    pool=mode.value==='unique'?[...new Set(items)]:items
+   }
+   const i=Math.floor(Math.random()*pool.length)
+   show({picked:pool[i]})
+   if(mode.value==='unique'){
+    pool[i]=pool[pool.length-1]
+    pool.pop()
+    draw.disabled=!pool.length
+    status.textContent=pool.length?['本輪剩餘 '+pool.length+' 個','Remaining: '+pool.length,'残り '+pool.length+' 件'][lang]:['本輪已抽完。','Round complete.','すべて抽選しました。'][lang]
+   }
+  }
+  revealPick()
+  window.gtMetric?.('tool_complete')
+ }
+ mode.onchange=input.oninput=reset
+ form.onsubmit=e=>e.preventDefault()
+ reset()
+}else if(cfg.id==='meal-picker'){
  let ml=document.createElement('label');ml.append(L.mode);let mode=document.createElement('select');
- let opts=cfg.id==='random-picker'?['listMode','numMode']:['breakfast','lunch','tea','dinner'];
+ let opts=['breakfast','lunch','tea','dinner'];
  for(let k of opts){let op=document.createElement('option');op.value=k;op.textContent=L[k];mode.append(op)}
  ml.append(mode);form.append(ml);
- let input;if(cfg.id==='random-picker'){let lb=document.createElement('label');lb.append(L.input);input=document.createElement('textarea');input.rows=4;input.value='Pizza\nSushi\nRamen\nBurger';lb.append(input);form.append(lb)}
  const meals={breakfast:L.mBreakfast,lunch:L.mLunch,tea:L.mTea,dinner:L.mDinner};
- function pick(){if(cfg.id==='random-picker'){if(mode.value==='numMode'){let r=Math.floor(Math.random()*100)+1;show({picked:r});return}let items=input.value.split(/[\n,，]+/).map(x=>x.trim()).filter(Boolean);show({picked:items.length?items[Math.floor(Math.random()*items.length)]:'-'});return}
+ function pick(){
  let arr=(meals[mode.value]||'').split('|').filter(Boolean);show({picked:arr.length?arr[Math.floor(Math.random()*arr.length)]:'-'})}
- let actions=document.createElement('div');actions.className='extra-actions';function choose(){pick();const empty=input&&mode.value!=='numMode'&&!/[^\s,，]/.test(input.value);window.gtMetric?.(empty?'tool_error':'tool_complete')}
+ let actions=document.createElement('div');actions.className='extra-actions';function choose(){pick();revealPick();window.gtMetric?.('tool_complete')}
  actions.append(button(L.pick,choose));form.append(actions);
  mode.onchange=choose;form.onsubmit=e=>e.preventDefault();pick()
 }else{
