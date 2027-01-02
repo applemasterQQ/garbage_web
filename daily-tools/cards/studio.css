@@ -6,7 +6,7 @@
 .preview{position:sticky;top:0;z-index:5;background:#f8f6ef;padding:6px 0 9px;box-shadow:0 5px 8px #10243310}
 canvas{max-height:30vh;max-height:30svh;border-radius:9px}
 .preview .row{gap:7px}.preview button{padding:6px 10px}
-#gallery button,.controls input,.controls select,#categories button{scroll-margin-top:calc(30svh + 92px)}
+.controls button,.controls input,.controls select,#gallery button,#categories button{scroll-margin-top:calc(30svh + 140px)}
 #gallery{max-height:34svh}
 }
 @media(max-height:480px){.preview{position:static}}

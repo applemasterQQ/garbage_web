@@ -3,8 +3,15 @@ const choices=[...document.querySelectorAll('#gallery button')],tabs=[...documen
 const mascot=new Image(),lang=document.documentElement.lang.slice(0,2)
 const failure={ja:'画像を読み込めません。',en:'Unable to load image.',zh:'圖片無法載入，請重新選擇。'}[lang]
 let scene,photo,selected,photoVersion=0,loadingPhoto=false
-function syncExport(){$('download').disabled=$('share').disabled=loadingPhoto||!scene}
+function syncExport(){$('saveHelp').disabled=$('download').disabled=$('share').disabled=loadingPhoto||!scene}
+let revision=0
+function invalidateExport(){
+ revision++
+ if($('saveImage').src)$('saveImage').removeAttribute('src')
+ if($('saveDialog').open)$('saveDialog').close()
+}
 function draw(){
+ invalidateExport()
  if(!scene)return
  const shape=$('layout').value
  const w=canvas.width=shape==='landscape'?1680:1080,h=canvas.height=shape==='story'?1920:1080
@@ -85,7 +92,7 @@ async function choose(btn){
   if(!selected||$(id).value===selected.dataset[key])$(id).value=btn.dataset[key]
  }
  if(selected!==btn&&btn.dataset.ink)$('color').value=btn.dataset.ink;else if(selected?.dataset.i!==btn.dataset.i)$('color').value=btn.dataset.i==='3'?'#762d26':'#ffffff'
- selected=btn;scene=null;$('download').disabled=$('share').disabled=true
+ selected=btn;scene=null;invalidateExport();$('saveHelp').disabled=true;$('download').disabled=$('share').disabled=true
  $('status').textContent='…'
  ctx.clearRect(0,0,canvas.width,canvas.height)
  const im=new Image()
@@ -136,15 +143,43 @@ $('photo').onchange=async e=>{
  }
 }
 $('removePhoto').onclick=()=>clearPhoto()
-$('download').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='GarbageTools-card.png';a.click()}
+const exportError={zh:'無法產生圖片，請再試一次。',en:'Could not create the image. Try again.',ja:'画像を作成できません。もう一度お試しください。'}[lang]
+function png(){
+ const url=canvas.toDataURL('image/png')
+ if(!url.startsWith('data:image/png;'))throw Error()
+ return url
+}
+$('saveDialog').onclose=()=>$('saveImage').removeAttribute('src')
+$('saveHelp').onclick=()=>{
+ try{
+  $('saveImage').src=png()
+  $('saveDialog').showModal()
+ }catch{
+  $('saveImage').removeAttribute('src')
+  $('status').textContent=exportError
+ }
+}
+$('download').onclick=()=>{
+ try{
+  const a=document.createElement('a')
+  a.href=png();a.download='GarbageTools-card.png';a.click()
+ }catch{$('saveHelp').click()}
+}
 $('share').onclick=()=>{
- const version=photoVersion
- canvas.toBlob(async blob=>{
- if(!blob||version!==photoVersion)return
- try{const files=[new File([blob],'card.png',{type:'image/png'})]
- if(navigator.canShare?.({files}))await navigator.share({files});else $('download').click()}
- catch(e){if(version===photoVersion&&e.name!=='AbortError')$('download').click()}
-})
+ const version=revision
+ try{
+  canvas.toBlob(async blob=>{
+   if(version!==revision)return
+   if(!blob)return $('saveHelp').click()
+   try{
+    const files=[new File([blob],'card.png',{type:'image/png'})]
+    if(navigator.canShare?.({files}) && navigator.share)await navigator.share({files})
+    else $('download').click()
+   }catch(e){
+    if(version===revision && e?.name!=='AbortError')$('saveHelp').click()
+   }
+  })
+ }catch{$('saveHelp').click()}
 }
 if(tabs.length)tabs[0].click();else choose(choices[0])
 
