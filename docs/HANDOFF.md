@@ -414,3 +414,7 @@ git diff --check
 ### 2027-01-01 Codex GT025 公開發布紀錄格式
 - feature/gt025-release-record 認領 docs/RELEASE_LOG.md 與交接摘要。只記錄已部署且再驗的功能，不新增網站頁面。
 - 核對 #37、#51、#53 的 main 差異和既有操作測試。首頁、工具目錄、房貸、filter.js、mobile-entry.css、Sitemap 正式回應六份皆 200 且內容一致。GT025 僅規範與三筆正式紀錄，GT026 站內呈現留待後續，沒有新增索引頁。
+
+### 2027-01-02 Codex GT027 官方來源清冊
+- feature/gt027-official-sources 認領 docs/OFFICIAL_SOURCES.md 及交接摘要。核對公告與適用時間，不改費率或網站。
+- 黃級獨立複核三項來源與生效日。台電 12 個單價吻合，發文日待核，不推定 2027 全年。公式、青安邊界及另測健保與電費 8 例通過。靜態稽核 472 頁、428 筆。回復可撤銷文件 PR。下一批先核對賀卡語系回鏈，未發表任何草稿。
