@@ -26,17 +26,70 @@ const {chromium}=require('playwright-core')
  await p.waitForSelector('#merge:enabled')
  assert.match(await p.innerText('#summary'),/共 3 頁/)
  await fits()
- const downloaded=p.waitForEvent('download')
+ const first=p.waitForEvent('download')
  await p.click('#merge')
- const bytes=fs.readFileSync(await (await downloaded).path())
- const widths=await p.evaluate(async arr=>(await PDFLib.PDFDocument.load(Uint8Array.from(arr))).getPages().map(x=>x.getWidth()),Array.from(bytes))
- assert.deepEqual(widths,[301,302,303])
+ const initial=await first
+ assert.equal(initial.suggestedFilename(),'merged.pdf')
+ await checkPages(initial,[301,302,303])
+ await p.waitForSelector('#merge:enabled')
+ // Intercept automatic requests to simulate a blocked download.
+ await p.evaluate(()=>{
+  const schedule=window.setTimeout
+  window.setTimeout=(fn,ms,...args)=>{
+   if(ms===120000)window.expireLink=fn
+   return schedule(fn,ms,...args)
+  }
+  const click=HTMLAnchorElement.prototype.click
+  window.exportCounts=[]
+  window.gtMetric=name=>window.exportCounts.push(name)
+  HTMLAnchorElement.prototype.click=function(){
+   if(this.download && this.href.startsWith('blob:'))return
+   return click.call(this)
+  }
+ })
+ async function retry(id,name,expected){
+  const a=p.locator('#'+id+' a')
+  await a.waitFor()
+  assert.equal(await a.getAttribute('download'),name)
+  assert.match(await a.getAttribute('href'),/^blob:/)
+  const downloaded=p.waitForEvent('download')
+  await a.click()
+  await checkPages(await downloaded,expected)
+  await fits()
+ }
+ async function checkPages(download,expected){
+  const bytes=fs.readFileSync(await download.path())
+  const widths=await p.evaluate(async arr=>(await PDFLib.PDFDocument.load(Uint8Array.from(arr))).getPages().map(x=>x.getWidth()),Array.from(bytes))
+  assert.deepEqual(widths,expected)
+ }
+ await p.click('#merge')
+ await retry('mergeStatus','merged.pdf',[301,302,303])
+ await p.setInputFiles('#single',file)
+ await p.fill('#ranges','2-3')
+ await p.click('#split')
+ await retry('splitStatus','extracted-pages.pdf',[302,303])
+ assert.equal(await p.evaluate(()=>window.exportCounts.filter(x=>x==='file_export').length),2)
+ await p.fill('#ranges','3')
+ assert.equal(await p.locator('#splitStatus a').count(),0)
+ assert.equal(await p.locator('#mergeStatus a').count(),1)
+ await p.click('#split')
+ await p.waitForSelector('#splitStatus a')
+ await p.setInputFiles('#single',file)
+ assert.equal(await p.locator('#splitStatus a').count(),0)
  await p.click('#files .file:first-child [aria-label^="下移"]')
+ assert.equal(await p.locator('#mergeStatus a').count(),0)
  assert.equal(await ranges.first().inputValue(),'3')
  for(const bad of ['4','2-1','1,1']){
    await ranges.first().fill(bad)
    assert(await p.isDisabled('#merge'))
  }
+ await p.click('#split')
+ await p.waitForSelector('#splitStatus a')
+ const old=await p.locator('#splitStatus a').getAttribute('href')
+ assert.equal(await p.evaluate(url=>fetch(url).then(r=>r.ok,()=>false),old),true)
+ await p.evaluate(()=>window.expireLink())
+ assert.match(await p.innerText('#splitStatus'),/到期/)
+ assert.equal(await p.evaluate(url=>fetch(url).then(()=>true,()=>false),old),false)
  await p.click('#clear')
  assert(await p.isHidden('#summary'))
  const protectedBytes=file.buffer.toString('latin1').replace('trailer\n<<','trailer\n<< /Encrypt 1 0 R')
